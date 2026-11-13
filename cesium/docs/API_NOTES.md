@@ -1,5 +1,20 @@
 # 本机 OpenSfM API 核对
 
+## 本次尺度修复补充核对（2026-11-13）
+
+- 本机 `reconstruction.py:311` 使用 `np.argmax(list(map(len, motion_inliers)))`，
+  已把迭代器转成列表。修复文档中提到的 `argmax(map(...))` 问题不适用于本机，未修改 ODM。
+- `two_view_reconstruction_general` 内部直接对传入的 `p1/p2` 调用
+  `camera.pixel_bearing_many`。项目保留同一组归一化图像坐标及内点整数索引，
+  不再把这些坐标额外除以焦距后传给相机。
+- 两视图旋转返回旋转向量，约定为 `x_new = R_rel @ x_ref + t_rel`；
+  本机五点法返回 `Rodrigues(R_curr.T)` 和 `-R_curr.T.dot(t_curr)`，
+  平面法返回其已转换的相机位姿。单应候选在项目内处理，允许 `rel.R` 为 3×3 矩阵。
+- 本机窗口起始像对确实要求旋转模型外点比例至少 0.3，使用
+  `4 * five_point_algo_threshold`。项目默认在至少三张、有 OPK 姿态时才尝试窗口重建。
+- EXIF ASCII NUL 兼容、四返回值 tracking、六参数 tracks manager 均保留。
+  本次没有修改 ODM 安装文件，也没有安装依赖。
+
 2026-11-13；ODM 3.6.2，官方 Windows 安装包。
 源码路径 `D:\opendronemap\odm_win\SuperBuild\install\bin\opensfm\opensfm`。
 安装包没有可用 Git 提交目录，用以下 SHA1 标识实际 Python 文件。

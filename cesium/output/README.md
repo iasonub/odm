@@ -139,6 +139,9 @@ viewer.imageryLayers.addImageryProvider(
 
 ## 实时模式：逐张定向与贴图
 
+本次尺度修复已实现并通过 88 项回归，但 674 张实拍数据的接缝与定向比例尚未通过验收。
+目标照片已出现重叠，仍有约 8.5 米接缝误差；详情见 [实测报告](../docs/BENCHMARK.md#尺度修复复测2026-11-13)。
+
 实时程序直接调用 ODM 附带的 OpenSfM，不运行整套 ODM 工作流。默认监视
 `D:\opendronemap\incoming` 的顶层目录，接受 `.JPG` 和 `.JPEG`，大小写不限，
 不限制文件名前缀或 DJI 后缀。启动时已有的影像也会读取。影像必须带可用的 GPS

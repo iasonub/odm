@@ -1,0 +1,393 @@
+{
+  "session": "scale_pair48_20261113",
+  "accepted": false,
+  "checks": {
+    "strict_json": true,
+    "nonempty_session": true,
+    "session_matches": true,
+    "ground_source_sfm_seam": true,
+    "all_records_complete": true,
+    "pair_aligned_fraction": true,
+    "aligned_frames_have_seams": true,
+    "aligned_seam_median": true,
+    "aligned_seam_p90": true,
+    "X_006_00048_agl": false,
+    "X_006_00048_ground": false,
+    "X_006_00048_agl_consistent": true,
+    "X_006_00049_agl": false,
+    "X_006_00049_ground": false,
+    "X_006_00049_agl_consistent": true,
+    "target_along_track_overlap": true,
+    "target_geometry_available": true,
+    "pair_cache_recomputes_seams": true,
+    "all_frames_rendered": true,
+    "png_files_exist": true,
+    "kml_parseable": true,
+    "png_dimensions_and_alpha": true
+  },
+  "skipped_checks": [],
+  "thresholds": {
+    "agl_m": [
+      118,
+      134
+    ],
+    "ground_alt_enu_m": [
+      4,
+      21
+    ],
+    "along_track_overlap": [
+      0.4,
+      0.5
+    ],
+    "pair_aligned_fraction_min": 0.8,
+    "aligned_frame_seam_median_max_m": 1.5,
+    "aligned_frame_seam_p90_max_m": 3.0
+  },
+  "notes": [
+    "The seam acceptance uses the cross-frame distribution of seam.median_m for pair_aligned/pair_aligned_ref frames, not pooled point errors.",
+    "Footprint approximately 114 x 76 m has no numerical tolerance in the prompt: dimensions and relative deviations are reported without inventing an acceptance gate.",
+    "Ground range 4..21 m interprets the prompt's 12..13 +/-8 m range; all heights use the session ENU axis.",
+    "Run after processing drains; a changing manifest/PNG set is not an atomic validation snapshot."
+  ],
+  "summary": {
+    "session": "scale_pair48_20261113",
+    "total": 2,
+    "counts": {
+      "pair_aligned_ref": 1,
+      "pair_aligned": 1
+    },
+    "prior_within_2s": 2,
+    "pair_aligned_fraction": 1.0,
+    "seam": {
+      "median_m": {
+        "n": 1,
+        "median": 1.0517287212855448,
+        "p90": 1.0517287212855448,
+        "p95": 1.0517287212855448,
+        "max": 1.0517287212855448
+      },
+      "p90_m": {
+        "n": 1,
+        "median": 1.9557369982392114,
+        "p90": 1.9557369982392114,
+        "p95": 1.9557369982392114,
+        "max": 1.9557369982392114
+      },
+      "max_m": {
+        "n": 1,
+        "median": 2.256875292671423,
+        "p90": 2.256875292671423,
+        "p95": 2.256875292671423,
+        "max": 2.256875292671423
+      }
+    },
+    "pair_aligned_seam": {
+      "median_m": {
+        "n": 1,
+        "median": 1.0517287212855448,
+        "p90": 1.0517287212855448,
+        "p95": 1.0517287212855448,
+        "max": 1.0517287212855448
+      },
+      "p90_m": {
+        "n": 1,
+        "median": 1.9557369982392114,
+        "p90": 1.9557369982392114,
+        "p95": 1.9557369982392114,
+        "max": 1.9557369982392114
+      },
+      "max_m": {
+        "n": 1,
+        "median": 2.256875292671423,
+        "p90": 2.256875292671423,
+        "p95": 2.256875292671423,
+        "max": 2.256875292671423
+      }
+    },
+    "ground": {
+      "alt_enu_m": -3.8501017518606444,
+      "src": "sfm_seam",
+      "sample_count": 1,
+      "spread_m": null,
+      "rendered_alt_enu_m": {
+        "n": 2,
+        "median": -3.8501017518606444,
+        "p90": -3.8501017518606444,
+        "p95": -3.8501017518606444,
+        "max": -3.8501017518606444
+      },
+      "agl_m": {
+        "n": 2,
+        "median": 143.15653249353957,
+        "p90": 143.35047708668603,
+        "p95": 143.37472016082933,
+        "max": 143.39896323497263
+      }
+    },
+    "metrics": {
+      "features_ms": {
+        "n": 2,
+        "median": 860.5279000003065,
+        "p90": 1062.6496599994425,
+        "p95": 1087.9148799993345,
+        "max": 1113.1800999992265
+      },
+      "sfm_total_ms": {
+        "n": 2,
+        "median": 1133.3623999989868,
+        "p90": 1553.6218399987774,
+        "p95": 1606.1542699987513,
+        "max": 1658.686699998725
+      },
+      "warp_ms": {
+        "n": 2,
+        "median": 427.85379999986617,
+        "p90": 452.0035599998664,
+        "p95": 455.02227999986644,
+        "max": 458.0409999998665
+      },
+      "prior_latency_s": {
+        "n": 2,
+        "median": 0.7275208234786987,
+        "p90": 0.7556295156478882,
+        "p95": 0.7591431021690369,
+        "max": 0.7626566886901855
+      },
+      "lag_s": {
+        "n": 2,
+        "median": 1.863996148109436,
+        "p90": 2.3140542268753053,
+        "p95": 2.3703114867210386,
+        "max": 2.4265687465667725
+      },
+      "match_ms": {
+        "n": 1,
+        "median": 259.5833000013954,
+        "p90": 259.5833000013954,
+        "p95": 259.5833000013954,
+        "max": 259.5833000013954
+      },
+      "relative_ms": {
+        "n": 1,
+        "median": 267.85670000026585,
+        "p90": 267.85670000026585,
+        "p95": 267.85670000026585,
+        "max": 267.85670000026585
+      }
+    }
+  },
+  "aligned_without_seam": [],
+  "targets": {
+    "X_006_00048": {
+      "id": "X_006_00048",
+      "rev": 2,
+      "status": "pair_aligned_ref",
+      "agl_m": 142.91410175210652,
+      "agl_from_published_pose_m": 142.91410175210652,
+      "ground_alt_enu": -3.8501017518606444,
+      "ground_src": "sfm_seam",
+      "focal_px": 2653.3333333333335,
+      "image_size": [
+        2388,
+        1592
+      ],
+      "footprint_enu_m": [
+        [
+          -6.8623241591325606,
+          81.13794683055036
+        ],
+        [
+          68.77098091138414,
+          -22.857831228776732
+        ],
+        [
+          0.8169962685929077,
+          -73.38157544616867
+        ],
+        [
+          -76.82316685510074,
+          29.54946079842924
+        ]
+      ],
+      "edge_lengths_m": [
+        128.5905077758645,
+        84.67817167710432,
+        128.9294115097889,
+        86.92463058199534
+      ],
+      "mean_width_m": 128.7599596428267,
+      "mean_height_m": 85.80140112954983,
+      "expected_approx_size_m": [
+        114.0,
+        76.0
+      ],
+      "size_relative_deviation": [
+        0.129473330200234,
+        0.12896580433618188
+      ],
+      "seam": null,
+      "rel": [],
+      "msg": "无姿态元数据：先按垂直向下、图像上方朝航向显示，随后由相对定向和 GPS 基线求姿态；地面高程未知，等第一对重叠影像推算出尺度后再贴图"
+    },
+    "X_006_00049": {
+      "id": "X_006_00049",
+      "rev": 2,
+      "status": "pair_aligned",
+      "agl_m": 143.39896323497263,
+      "agl_from_published_pose_m": 143.39896323497263,
+      "ground_alt_enu": -3.8501017518606444,
+      "ground_src": "sfm_seam",
+      "focal_px": 2653.3333333333335,
+      "image_size": [
+        2388,
+        1592
+      ],
+      "footprint_enu_m": [
+        [
+          30.875771475825278,
+          113.5889178424662
+        ],
+        [
+          106.67582778144161,
+          6.533222166855498
+        ],
+        [
+          38.18116992054249,
+          -42.30829804345869
+        ],
+        [
+          -39.52541778923057,
+          59.714345247146085
+        ]
+      ],
+      "edge_lengths_m": [
+        131.1738179383507,
+        84.12497995206988,
+        128.24559843323527,
+        88.64985630142122
+      ],
+      "mean_width_m": 129.70970818579298,
+      "mean_height_m": 86.38741812674556,
+      "expected_approx_size_m": [
+        114.0,
+        76.0
+      ],
+      "size_relative_deviation": [
+        0.13780445777011385,
+        0.1366765542992836
+      ],
+      "seam": {
+        "ref": "X_006_00048.JPG",
+        "median_m": 1.0517287212855448,
+        "p90_m": 1.9557369982392114,
+        "max_m": 2.256875292671423,
+        "n": 175,
+        "ground_ref": -3.8501017518606444,
+        "ground_new": -3.8501017518606444,
+        "measurement": "published_tiles"
+      },
+      "rel": [
+        {
+          "ref": "X_006_00048.JPG",
+          "n_matches": 175,
+          "n_inl": 175,
+          "method": "plane_based",
+          "angle_deg": 57.04088904486271,
+          "geom": {
+            "ok": true,
+            "reason": "",
+            "n_tri": 175,
+            "tri_ratio": 1.0,
+            "parallax_deg": 16.210262624714744,
+            "plane_inlier_ratio": 0.9942857142857143,
+            "plane_tilt_deg": 1.6850696921472836,
+            "baseline_m": 42.02779100602235,
+            "scale_sigma": 0.016824742967938122,
+            "baseline_horizontal_frac": 0.9956071920385118,
+            "up_src": "ground_plane",
+            "scale_m_per_unit": 42.213225599516,
+            "agl_ref": 144.89235439594006,
+            "agl_new": 140.9399881844485,
+            "ground_alt": -3.6097405485153615,
+            "dz_model": -3.952366211491538,
+            "dz_gps": 0.4848614828661084,
+            "tilt_ref_deg": 1.6850696921472836,
+            "tilt_new_deg": 3.953155917029868,
+            "solver": "two_view",
+            "rel_rot_dev_deg": 57.04088904486271,
+            "rel_tilt_dev_deg": 2.9137105126863205,
+            "rejected": []
+          }
+        }
+      ],
+      "msg": "无姿态元数据：先按垂直向下、图像上方朝航向显示，随后由相对定向和 GPS 基线求姿态；地面高程未知，等第一对重叠影像推算出尺度后再贴图"
+    }
+  },
+  "target_overlap": {
+    "horizontal_baseline_m": 42.02779100602235,
+    "gps_along_unit_enu": [
+      0.8394882392739044,
+      0.5433778575915659
+    ],
+    "along_track_lengths_m": [
+      93.74761269315232,
+      93.83678150009364
+    ],
+    "along_track_overlap_m": 46.045660714724164,
+    "along_track_overlap_fraction": 0.4911662216448901,
+    "intersection_along_track_fraction": 0.48830586127109565,
+    "footprint_areas_m2": [
+      11047.34317029592,
+      11201.929178380806
+    ],
+    "intersection_area_m2": 4748.18359375,
+    "area_overlap_fraction": 0.4298032133659891,
+    "definition": "Along-track overlap is intersection of footprint projections onto the GPS baseline, divided by the shorter projected length. Area overlap is polygon intersection area divided by the smaller footprint area; they are different measures."
+  },
+  "target_errors": [],
+  "pair_cache": {
+    "expected": 1,
+    "checked": 1,
+    "errors": [],
+    "mismatches": [],
+    "median_m": {
+      "n": 1,
+      "median": 1.0517287212855448,
+      "p90": 1.0517287212855448,
+      "p95": 1.0517287212855448,
+      "max": 1.0517287212855448
+    },
+    "p90_m": {
+      "n": 1,
+      "median": 1.9557369982392114,
+      "p90": 1.9557369982392114,
+      "p95": 1.9557369982392114,
+      "max": 1.9557369982392114
+    },
+    "max_m": {
+      "n": 1,
+      "median": 2.256875292671423,
+      "p90": 2.256875292671423,
+      "p95": 2.256875292671423,
+      "max": 2.256875292671423
+    },
+    "records": [
+      {
+        "id": "X_006_00049",
+        "ref": "X_006_00048.JPG",
+        "n": 175,
+        "median_m": 1.0517287212855448,
+        "p90_m": 1.9557369982392114,
+        "max_m": 2.256875292671423
+      }
+    ]
+  },
+  "artifacts": {
+    "rendered": 2,
+    "decoded": 2,
+    "kml_parsed": 2,
+    "png_errors": [],
+    "decode_errors": [],
+    "kml_errors": []
+  }
+}
