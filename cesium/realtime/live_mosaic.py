@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import queue
 import re
+import sys
 import threading
 import time
 import traceback
@@ -29,13 +30,70 @@ def parser():
     p.add_argument("--selftest", action="store_true")
     p.add_argument("--pattern", default=Config.pattern)
     p.add_argument("--port", type=int, default=8080)
-    p.add_argument("--feature-type", default="HAHOG")
-    p.add_argument("--feature-process-size", type=int, default=1024)
+    p.add_argument("--feature-type", default=Config.feature_type)
+    p.add_argument("--feature-process-size", type=int, default=Config.feature_process_size)
     p.add_argument("--overlay-max-side", type=int, default=1536)
     p.add_argument("--backlog-policy", choices=("all", "latest"), default="latest")
     p.add_argument("--max-lag-s", type=float, default=5.0)
     p.add_argument("--exit-when-idle", type=float, default=0, help="测试用：队列清空且目录稳定 N 秒后退出")
     return p
+
+
+def restore_work(state, sfm, work, watcher):
+    """Restore completed references and in-flight jobs from durable image copies."""
+    from .pose import Pose
+
+    corrected, jobs, warnings = {}, deque(), []
+    for saved in sorted(state.snapshot_since(0)["items"], key=lambda row: row.get("capture_time", 0)):
+        path = Path(work) / "images" / (saved["id"] + ".JPG")
+        source = Path(saved["source_key"]) if saved.get("source_key") else None
+        complete = saved.get("complete", True)
+        if complete and not saved.get("pose_prior"):
+            continue
+        if not path.exists():
+            if not complete and not (source and source.is_file()):
+                record = copy.deepcopy(saved)
+                record.update(complete=True, rev=record.get("rev", 0) + 1,
+                              status="skipped:gone", msg=record.get("msg", "") + "; 恢复时源图与工作副本均不存在")
+                state.publish(record)
+                watcher.mark_seen(saved.get("source_key"), saved.get("fingerprint"))
+            continue
+        try:
+            name, _, prior, focal = sfm.ingest(path, saved.get("capture_time", 0))
+            # Preserve the original assumed heading, even when arrival and
+            # capture orders differed before the interruption.
+            original = saved.get("pose_prior", {})
+            prior = Pose(original.get("C", prior.C), original.get("R_wc", prior.R),
+                         prior.H, prior.Gs, prior.capture_time, original.get("src", prior.src),
+                         prior.gps_accuracy_m)
+            sfm.priors[name] = prior
+            if complete and sfm.data.features_exist(name):
+                sfm.done.append(name)
+            pose = saved.get("pose", {})
+            corrected[name] = Pose(pose.get("C", prior.C), pose.get("R_wc", prior.R),
+                                   prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
+            if not complete:
+                record = copy.deepcopy(saved)
+                record["resumed_at"] = time.time()
+                record["msg"] = record.get("msg", "") + "; 从工作副本恢复未完成任务"
+                watcher.mark_seen(saved.get("source_key"), saved.get("fingerprint"))
+                jobs.append((record, name, prior, focal, path))
+        except Exception as exc:
+            message = "恢复参考帧失败 " + saved["id"] + ": " + str(exc)
+            LOG.warning(message)
+            warnings.append(message)
+            # If the original still exists, the watcher can copy it again.
+            # Otherwise preserve any previously published prior and finish the
+            # failed job without preventing the rest of the session starting.
+            if not complete and not (source and source.is_file()):
+                record = copy.deepcopy(saved)
+                record.update(complete=True, rev=record.get("rev", 0) + 1,
+                              status="prior" if record.get("png") else "skipped:resume_error",
+                              msg=record.get("msg", "") + "; " + message)
+                state.publish(record)
+                watcher.mark_seen(saved.get("source_key"), saved.get("fingerprint"))
+    state.set_runtime(resume_warnings=warnings, queue_length=len(jobs), busy=bool(jobs))
+    return corrected, jobs
 
 
 def run(args, cfg):
@@ -62,6 +120,11 @@ def run(args, cfg):
     original = {}
     if args.resume and options_path.exists():
         original = json.loads(options_path.read_text(encoding="utf-8"))
+        for key in ("feature_type", "feature_process_size", "feature_min_frames"):
+            saved = original.get("config", {}).get(key, getattr(cfg, key))
+            if "--" + key.replace("_", "-") in args.explicit_options and getattr(cfg, key) != saved:
+                raise ValueError("恢复 session 不能更改特征配置：" + key)
+            setattr(cfg, key, saved)
         if args.ground_alt is None:
             args.ground_alt = original.get("ground_alt")
         elif original.get("ground_alt") != args.ground_alt:
@@ -81,18 +144,10 @@ def run(args, cfg):
             if args.resume and original.get("ground_alt_enu") is not None:
                 sfm.ground_alt = original["ground_alt_enu"]
                 sfm.ground_src = original["ground_src"]
-            corrected, bias = {}, None
-            # Reload prior/corrected poses and cached features in the same worker.
-            for saved in sorted(state.snapshot_since(0)["items"], key=lambda r: r.get("capture_time", 0)):
-                path = work / "images" / (saved["id"] + ".JPG")
-                if not saved.get("complete") or not path.exists() or not saved.get("pose_prior"):
-                    continue
-                name, _, prior, _ = sfm.ingest(path, saved.get("capture_time", 0))
-                if sfm.data.features_exist(name):
-                    sfm.done.append(name)
-                pose = saved.get("pose", {})
-                corrected[name] = Pose(pose.get("C", prior.C), pose.get("R_wc", prior.R), prior.H)
-            jobs = deque()
+            corrected, jobs = restore_work(state, sfm, work, watcher)
+            state.set_runtime(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
+            bias = None
+            retired = []
             ready.set()
 
             def pose_record(prior, C, R):
@@ -115,14 +170,24 @@ def run(args, cfg):
                               quad=[[float(ll[k][1]), float(ll[k][0])] for k in ("ll", "lr", "ur", "ul")],
                               pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R))
                 w, s, e, n = rectangle
-                write_kml(output / "kml" / (record["id"] + ".kml"), record["id"],
+                kml_path = output / "kml" / (record["id"] + ".kml")
+                kml_temp = kml_path.with_suffix(".kml.tmp")
+                write_kml(kml_temp, record["id"],
                           "../overlays/" + filename,
                           {"ll": (w, s), "lr": (e, s), "ur": (e, n), "ul": (w, n)},
                           {"rotation_deg": 0, "image_size": str(size[0]) + "x" + str(size[1])}, mode="box")
+                os.replace(str(kml_temp), str(kml_path))
                 record["kml"] = "/output/live/" + session_id + "/kml/" + record["id"] + ".kml"
                 record["timing_ms"]["warp"] = (time.perf_counter() - start) * 1000
 
             while not stop.is_set() or not incoming.empty() or jobs:
+                while retired and retired[0][0] <= time.monotonic():
+                    _, old_png = retired.pop(0)
+                    try:
+                        old_png.unlink(missing_ok=True)
+                    except OSError:
+                        LOG.warning("旧贴图暂时被占用，稍后重试：%s", old_png)
+                        retired.append((time.monotonic()+30, old_png))
                 # Publish all newly arrived priors before another orientation job.
                 if not incoming.empty():
                     event = incoming.get()
@@ -144,6 +209,7 @@ def run(args, cfg):
                             os.replace(str(temporary), str(options_path))
                         record["pose_prior"] = pose_record(prior, prior.C, prior.R)
                         record.update(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
+                        state.set_runtime(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
                         if prior.src == "nadir_assumed":
                             record["msg"] = "无云台姿态，按垂直向下及 GPS 航向假设"
                         if sfm.ground_src == "gps_minus_30_assumed":
@@ -169,7 +235,7 @@ def run(args, cfg):
                     start = time.perf_counter()
                     state.set_runtime(busy=True, queue_length=incoming.qsize()+len(jobs))
                     try:
-                        lag = time.time() - record["arrival_time"]
+                        lag = time.time() - record.get("resumed_at", record["arrival_time"])
                         if cfg.backlog_policy == "latest" and lag > cfg.max_lag_s:
                             status, C, R = "prior_backlog", prior.C, prior.R
                         else:
@@ -196,14 +262,20 @@ def run(args, cfg):
                     record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
                     record["lag_s"] = time.time() - record["arrival_time"]
                     state.publish(record)
-                    # Only remove an old PNG after its replacement is published.
+                    state.set_runtime(last_timing_ms=record["timing_ms"], lag_s=record["lag_s"])
+                    # Allow in-flight browsers time to fetch the preceding revision.
                     if record.get("png", "").endswith("_r1.png"):
-                        (output / "overlays" / (record["id"] + "_r0.png")).unlink(missing_ok=True)
+                        retired.append((time.monotonic()+30, output / "overlays" / (record["id"] + "_r0.png")))
                     LOG.info("%s %s lag=%.2fs", record["id"], record["status"], record["lag_s"])
                 else:
                     state.set_runtime(busy=False, queue_length=0)
                     stop.wait(.05)
             sfm.matching.clear_cache()
+            for _, old_png in retired:
+                try:
+                    old_png.unlink(missing_ok=True)
+                except OSError:
+                    LOG.warning("停止时保留被占用的旧贴图：%s", old_png)
         except BaseException:
             failure.append(traceback.format_exc())
             ready.set()
@@ -244,6 +316,7 @@ def run(args, cfg):
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    args.explicit_options = {arg.split("=", 1)[0] for arg in (sys.argv[1:] if argv is None else argv) if arg.startswith("--")}
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     try:
         from .odm_env import bootstrap

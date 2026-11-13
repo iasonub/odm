@@ -93,3 +93,14 @@ class WatcherTests(unittest.TestCase):
         valid = [e for e in events if not e.error]
         self.assertEqual([e.id for e in valid], ["second", "first"])
         self.assertEqual([e.error for e in events if e.error], ["not_image"])
+
+    def test_deleted_partial_file_does_not_block_idle_shutdown(self):
+        path = self.jpeg("removed.JPG")
+        watcher = Watcher(self.root, self.cfg)
+        watcher.scan()
+        self.assertEqual(watcher.pending_count, 1)
+        path.unlink()
+        events = watcher.scan()
+        self.assertEqual([e.error for e in events], ["gone"])
+        self.assertEqual(watcher.pending_count, 0)
+        self.assertEqual(watcher.scan(), [])

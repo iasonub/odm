@@ -1,6 +1,7 @@
 odm_win/
 downloads/
 .downloads/
+.playwright-mcp/
 incoming/
 cesium/work/
 cesium/output/live/

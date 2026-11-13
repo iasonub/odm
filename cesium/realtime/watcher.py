@@ -95,6 +95,7 @@ class Watcher:
         if state:
             self._ids.update(i["id"] for i in state.snapshot_since(0)["items"])
         self._arrivals = {}
+        self._pending_marks = {}
         self._versions = {}
         for key, record in self._records.items():
             if record.get("complete", True):
@@ -103,6 +104,15 @@ class Watcher:
     @property
     def pending_count(self):
         return len(self._cache)
+
+    def mark_seen(self, source_key, mark):
+        """Claim an unchanged source already queued from its saved work copy.
+
+        Call during startup before scan() begins. A later overwrite still has a
+        different fingerprint and will be emitted as a new version.
+        """
+        if source_key and mark:
+            self._seen[source_key] = dict(mark)
 
     def _accept(self, path):
         if not path.is_file() or path.name.startswith((".", "~")):
@@ -141,6 +151,17 @@ class Watcher:
 
     def scan(self):
         events = []
+        for path in list(self._cache):
+            if path.exists():
+                continue
+            key = str(path.resolve())
+            mark = self._pending_marks.pop(key, None)
+            self._cache.pop(path, None)
+            if mark is not None:
+                identifier, replaces = self._allocate(path, key, mark)
+                events.append(ImageEvent(identifier, path, key, mark, replaces,
+                                         self._arrivals.get(key, time.time()),
+                                         self._arrivals.get(key, time.time()), "gone"))
         try:
             paths = list(self.directory.iterdir())
         except FileNotFoundError:
@@ -159,18 +180,27 @@ class Watcher:
             if key in self._seen and path not in self._cache:
                 self._arrivals.pop(key, None)
             self._arrivals.setdefault(key, time.time())
+            self._pending_marks[key] = mark
             result = check_complete(path, self._cache, self.cfg)
-            if result not in ("ok", "timeout", "not_image"):
+            if result not in ("ok", "timeout", "not_image", "gone"):
+                continue
+            try:
+                captured = capture_time(path) if result == "ok" else path.stat().st_mtime
+            except FileNotFoundError:
+                result, captured = "gone", self._arrivals[key]
+            except OSError:
+                # A temporary sharing violation must not terminate monitoring.
                 continue
             identifier, replaces = self._allocate(path, key, mark)
             event = ImageEvent(identifier, path, key, mark, replaces,
-                               capture_time(path) if result == "ok" else path.stat().st_mtime,
+                               captured,
                                self._arrivals[key],
                                None if result == "ok" else ("incomplete" if result == "timeout" else result))
             events.append(event)
             self._seen[key] = mark
             self._records[key] = {"id": identifier, "fingerprint": mark, "complete": False}
             self._cache.pop(path, None)
+            self._pending_marks.pop(key, None)
         return sorted(events, key=lambda event: (event.capture_time, event.path.name))
 
 

@@ -128,6 +128,8 @@ class Session:
                             align_orientation_prior="vertical", optimize_camera_parameters=False,
                             triangulation_type="ROBUST", bundle_outlier_filtering_type="AUTO",
                             local_bundle_radius=0, bundle_max_iterations=20)
+        if cfg.feature_type.upper() == "ORB":
+            self.options["matcher_type"] = "BRUTEFORCE"
         defaults = config.default_config()
         unknown = set(self.options) - set(defaults)
         if unknown:
