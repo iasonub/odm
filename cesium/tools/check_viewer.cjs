@@ -11,7 +11,7 @@ function event() {
     return {listeners: [], addEventListener(fn) {this.listeners.push(fn);}};
 }
 function harness(responses) {
-    const layers = [], timers = [], urls = [], flights = [], status = {dataset: {}};
+    const layers = [], timers = [], urls = [], flights = [], status = {dataset: {}}, legend = {hidden: true};
     let serial = 0, created = 0;
     class Provider {
         constructor(options) {this.options = options; this.errorEvent = event(); created++;}
@@ -28,7 +28,8 @@ function harness(responses) {
         Rectangle: {fromDegrees(...values) {return values;}}
     };
     const context = {
-        Cesium, window: {Cesium, OVERLAY_CONFIG: {}}, document: {getElementById() {return status;}},
+        Cesium, window: {Cesium, OVERLAY_CONFIG: {}},
+        document: {getElementById(id) {return id === 'legend' ? legend : status;}},
         location: {protocol: 'http:', search: '?live=1'}, URLSearchParams, AbortController, console,
         setTimeout(fn, delay) {const entry = {id: ++serial, fn, delay}; timers.push(entry); return entry.id;},
         clearTimeout(id) {const i = timers.findIndex(timer => timer.id === id); if (i >= 0) timers.splice(i, 1);},
@@ -36,7 +37,7 @@ function harness(responses) {
             return Promise.resolve({ok: true, json() {return Promise.resolve(body);}});}
     };
     vm.runInNewContext(script, context);
-    return {layers, timers, urls, flights, status, get created() {return created;},
+    return {layers, timers, urls, flights, status, legend, get created() {return created;},
         runTimer(delay) {const index = timers.findLastIndex(timer => timer.delay === delay);
             assert.ok(index >= 0, 'missing timer ' + delay); timers.splice(index, 1)[0].fn();}};
 }
@@ -49,8 +50,8 @@ function item(index, rev = 0, seq = index) {
     const all = Array.from({length: 100}, (_, index) => item(index + 1));
     const test = harness([
         {session: 'a', server_seq: 100, items: all},
-        {session: 'a', server_seq: 101, items: [item(100, 1, 101)]},
-        {session: 'a', server_seq: 101, items: [item(100, 1, 101)]},
+        {session: 'a', server_seq: 101, items: [item(100, 7, 101)]},
+        {session: 'a', server_seq: 101, items: [item(100, 7, 101)]},
         {session: 'b', server_seq: 1, items: []},
         {session: 'b', server_seq: 1, items: [item(1)]}
     ]);
@@ -63,7 +64,7 @@ function item(index, rev = 0, seq = index) {
     assert.equal(test.layers.length, 61);
     assert.equal(test.created, 101);
     assert.equal(test.flights.length, 1, 'follow=false does not move camera on later revisions');
-    assert.equal(test.layers.at(-1).provider.options.url, '/photo100_r1.png');
+    assert.equal(test.layers.at(-1).provider.options.url, '/photo100_r7.png');
     test.runTimer(1000); await flush();
     assert.equal(test.created, 101, 'duplicate revisions do not create layers');
     test.runTimer(1000); await flush();
@@ -83,5 +84,44 @@ function item(index, rev = 0, seq = index) {
     await flush();
     assert.equal(refresh.layers.length, 61);
     assert.equal(refresh.urls[0], '/api/overlays?since=0');
-    console.log('PASS: 100 overlays, cap, revisions, duplicate suppression, session reset, refresh, 3 retries');
+    const waiting = {id: 'photo1', rev: 0, seq: 1, status: 'waiting_scale', ground_alt_enu: null};
+    const aligned = {...item(1, 7, 2), status: 'pair_aligned_ref', ground_alt_enu: 13.25,
+        agl_m: 126.15, seam: {median_m: 0.75, p90_m: 1.25}};
+    const geometry = harness([
+        {session: 'geometry', server_seq: 1, items: [waiting]},
+        {session: 'geometry', server_seq: 2, items: [aligned]},
+        {session: 'geometry', server_seq: 2, items: []},
+        {session: 'geometry', server_seq: 2, items: [item(1, 2, 1)]},
+        {session: 'empty', server_seq: 0, items: []},
+        {session: 'empty', server_seq: 0, items: []}
+    ]);
+    await flush();
+    assert.equal(geometry.layers.length, 1, 'waiting records never create a provider or require a rect');
+    assert.equal(geometry.created, 0);
+    assert.equal(geometry.flights.length, 0);
+    assert.equal(geometry.legend.hidden, false);
+    assert.equal(geometry.status.dataset.state, 'waiting_scale');
+    assert.ok(geometry.status.textContent.includes('等待尺度'));
+    assert.ok(geometry.status.textContent.includes('地面高程（ENU）未知'), 'null height is not zero');
+    geometry.runTimer(1000); await flush();
+    assert.equal(geometry.urls.at(-1), '/api/overlays?since=1', 'waiting records still advance the cursor');
+    assert.equal(geometry.layers.length, 2);
+    assert.equal(geometry.layers.at(-1).provider.options.url, '/photo1_r7.png');
+    assert.equal(geometry.flights.length, 1, 'first usable revision frames the camera');
+    assert.equal(geometry.status.dataset.state, 'pair_aligned_ref');
+    assert.ok(geometry.status.textContent.includes('地面高程（ENU）13.25 m'));
+    assert.ok(geometry.status.textContent.includes('航高 126.15 m'));
+    assert.ok(geometry.status.textContent.includes('接缝中位数 / P90 0.75 m / 1.25 m'));
+    const displayed = geometry.status.textContent;
+    geometry.runTimer(1000); await flush();
+    assert.equal(geometry.status.textContent, displayed, 'empty polls retain the latest geometry metrics');
+    geometry.runTimer(1000); await flush();
+    assert.equal(geometry.created, 1, 'an older revision cannot replace a reprojected tile');
+    assert.equal(geometry.status.textContent, displayed, 'older records do not replace latest metrics');
+    geometry.runTimer(1000); await flush();
+    geometry.runTimer(1000); await flush();
+    assert.equal(geometry.layers.length, 1);
+    assert.equal(geometry.status.dataset.state, '');
+    assert.ok(!geometry.status.textContent.includes('126.15'), 'session reset clears geometry metrics');
+    console.log('PASS: 100 overlays, cap, revisions, duplicate suppression, session reset, refresh, 3 retries, waiting scale, rev 7, geometry metrics');
 })().catch(error => {console.error(error); process.exitCode = 1;});

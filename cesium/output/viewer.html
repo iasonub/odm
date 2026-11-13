@@ -11,13 +11,34 @@
     <style>
         html,body,#cesiumContainer{width:100%;height:100%;margin:0;padding:0;overflow:hidden}
         #status{position:absolute;top:12px;left:12px;z-index:10;max-width:75vw;padding:9px 12px;
-            background:rgba(15,23,42,.85);color:#fff;border-radius:5px;font:14px/1.5 sans-serif}
+            background:rgba(15,23,42,.85);color:#fff;border-radius:5px;font:14px/1.5 sans-serif;
+            border-left:4px solid var(--state-color,#94a3b8)}
         #status[data-error="true"]{background:rgba(145,35,35,.95)}
+        #legend{position:absolute;bottom:36px;left:12px;z-index:10;max-width:75vw;padding:7px 10px;
+            background:rgba(15,23,42,.85);color:#fff;border-radius:5px;font:12px/1.8 sans-serif}
+        #legend span{display:inline-block;margin-right:12px}
+        #legend span::before{content:'●';color:var(--state-color,#94a3b8);margin-right:4px}
+        [data-state="waiting_scale"]{--state-color:#fbbf24}
+        [data-state="pair_aligned"]{--state-color:#4ade80}
+        [data-state="pair_aligned_ref"]{--state-color:#2dd4bf}
+        [data-state="pair_similarity"]{--state-color:#38bdf8}
+        [data-state="pair_similarity_ref"]{--state-color:#a78bfa}
+        [data-state="prior_bias"]{--state-color:#fb923c}
+        [data-state="prior_backlog"]{--state-color:#f472b6}
     </style>
 </head>
 <body>
     <div id="cesiumContainer"></div>
     <div id="status" role="status">正在加载地图…</div>
+    <div id="legend" hidden aria-label="实时定向状态图例">
+        <span data-state="waiting_scale">等待尺度</span>
+        <span data-state="pair_aligned">像对定向</span>
+        <span data-state="pair_aligned_ref">参考帧补定向</span>
+        <span data-state="pair_similarity">相似变换</span>
+        <span data-state="pair_similarity_ref">参考帧相似变换</span>
+        <span data-state="prior_bias">先验偏差修正</span>
+        <span data-state="prior_backlog">积压保留先验</span>
+    </div>
     <script>
     (function () {
         'use strict';
@@ -125,12 +146,31 @@
             return;
         }
 
-        var layers = new Map(), since = 0, flown = false, session = null;
+        document.getElementById('legend').hidden = false;
+        var stateLabels = {waiting_scale:'等待尺度', pair_aligned:'像对定向',
+            pair_aligned_ref:'参考帧补定向', pair_similarity:'相似变换',
+            pair_similarity_ref:'参考帧相似变换', prior_bias:'先验偏差修正',
+            prior_backlog:'积压保留先验', prior:'先验', sfm_window:'窗口定向',
+            relative_chain:'相对定向链', rotation_only:'仅旋转'};
+        var layers = new Map(), since = 0, flown = false, session = null, latestItem = null;
+        function meter(value) { return Number.isFinite(value) ? value.toFixed(2) + ' m' : '未知'; }
+        function liveStatus() {
+            var text = '实时模式 · ' + layers.size + '/' + liveCfg.maxLayers + ' 个图层 · 序号 ' + since;
+            statusNode.dataset.state = latestItem ? latestItem.status || '' : '';
+            if (!latestItem) return text + ' · 等待影像';
+            var seam = latestItem.seam || {};
+            return text + ' · ' + (stateLabels[latestItem.status] || latestItem.status || '未知状态') +
+                ' · 地面高程（ENU）' + meter(latestItem.ground_alt_enu) +
+                ' · 航高 ' + meter(latestItem.agl_m) +
+                ' · 接缝中位数 / P90 ' + meter(seam.median_m) + ' / ' + meter(seam.p90_m);
+        }
         function removeAll() {
             layers.forEach(function(value) { viewer.imageryLayers.remove(value.layer, true); });
-            layers.clear(); since = 0; flown = false;
+            layers.clear(); since = 0; flown = false; latestItem = null;
+            statusNode.dataset.state = '';
         }
         function upsert(item, attempt) {
+            if (!item.png) return;
             attempt = attempt || 0;
             var old = layers.get(item.id);
             if (!attempt && old && old.rev >= item.rev) return;
@@ -188,6 +228,7 @@
                     }
                     session = data.session;
                     data.items.sort(function(a,b) {return a.seq-b.seq;}).forEach(function(item) {
+                        if (!latestItem || item.seq >= latestItem.seq) latestItem = item;
                         if (item.png) upsert(item);
                         since = Math.max(since, item.seq);
                         enforceCap();
@@ -206,8 +247,7 @@
                         flown = true;
                     }
                     since = Math.max(since, data.server_seq || 0);
-                    showStatus('实时模式 · ' + layers.size + '/' + liveCfg.maxLayers + ' 个图层 · ' +
-                        '序号 ' + since + (layers.size ? '' : ' · 等待影像'));
+                    showStatus(liveStatus());
                 }).catch(function(error) {
                     console.warn('poll failed', error);
                     showStatus('连接暂时中断，正在重试：' + error.message, true);

@@ -41,6 +41,29 @@ class StateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             State("wrong-session", self.temp.name, resume=True)
 
+    def test_waiting_scale_and_multiple_reprojections(self):
+        self.state.publish(dict(id="one", rev=0, status="waiting_scale", complete=False))
+        self.assertNotIn("png", self.state.snapshot_since()["items"][0])
+        for rev in (1, 2, 5):
+            self.state.publish(dict(id="one", rev=rev, status="pair_aligned_ref", png="tile_r%d.png" % rev,
+                                    ground_alt_enu=13.2, ground_src="sfm_seam", ground_settled=True, agl_m=126.,
+                                    ground_pairs=[dict(ref="two", ground_alt_enu=13.1)],
+                                    seam=dict(median_m=.8, p90_m=1.3), rel=[dict(geom=dict(ok=True))]))
+        saved = json.loads(self.state.path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["items"][0]["rev"], 5)
+        self.assertEqual(self.state.status()["counts"], {"pair_aligned_ref": 1})
+
+    def test_runtime_json_validation_and_isolation(self):
+        timing = {"warp": 2.0}
+        self.state.set_runtime(ground_pairs=5, ground_spread_m=None, last_timing_ms=timing)
+        timing["warp"] = float("nan")
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.assertRaises(ValueError):
+                self.state.set_runtime(ground_spread_m=bad)
+        self.assertIsNone(self.state.status()["ground_spread_m"])
+        self.assertEqual(self.state.status()["last_timing_ms"], {"warp": 2.0})
+        json.dumps(self.state.status(), allow_nan=False)
+
     def test_concurrent_publish_atomic_manifest(self):
         threads = [threading.Thread(target=self.state.publish,
                                    args=({"id": str(i), "status": "prior"},)) for i in range(12)]

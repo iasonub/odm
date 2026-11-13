@@ -1,11 +1,10 @@
-from types import SimpleNamespace
 import unittest
 import numpy as np
+from realtime.config import Config
 from realtime.pose import Pose, Rel, Bias, R_wc_from_ypr, decide, update_bias, pose_ok
 
 
-CFG = SimpleNamespace(gps_accuracy_m=3, max_dyaw_deg=20, max_tilt_deg=10,
-                      min_rel_inliers=30, bias_max_age_s=30)
+CFG = Config()
 
 
 class DecideTests(unittest.TestCase):
@@ -50,3 +49,23 @@ class DecideTests(unittest.TestCase):
         self.assertAlmostEqual(np.linalg.det(b.dR), 1)
         self.assertAlmostEqual(b.dC[0], .3)
         self.assertTrue(pose_ok(self.p, self.p.C + b.dC, b.dR @ self.p.R, CFG))
+
+    def test_missing_attitude_accepts_mount_direction_but_rejects_excessive_tilt(self):
+        self.p.src = "nadir_assumed"
+        for yaw in (93, 183):
+            rotation = R_wc_from_ypr(yaw, -84, 0)
+            rel = Rel("ref", 70, 40, "homography", np.eye(3),
+                      geom={"ok": True, "solver": "homography", "R_wc_new": rotation})
+            status, center, actual = self.choose(rel=[rel])
+            self.assertEqual(status, "pair_aligned")
+            np.testing.assert_array_equal(center, self.p.C)
+            np.testing.assert_allclose(actual, rotation)
+        rel.geom["R_wc_new"] = R_wc_from_ypr(93, -64, 0)
+        self.assertEqual(self.choose(rel=[rel])[0], "prior")
+
+    def test_opk_pair_still_obeys_metadata_attitude_gate(self):
+        rel = Rel("ref", 70, 40, "homography", np.eye(3),
+                  geom={"ok": True, "solver": "homography", "R_wc_new": R_wc_from_ypr(93, -84, 0)})
+        self.assertEqual(self.choose(rel=[rel])[0], "prior")
+        rel.geom["R_wc_new"] = R_wc_from_ypr(3, -84, 0)
+        self.assertEqual(self.choose(rel=[rel])[0], "pair_aligned")

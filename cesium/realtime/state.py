@@ -81,7 +81,11 @@ class State:
 
     def set_runtime(self, **metrics):
         with self._lock:
-            self._runtime.update(metrics)
+            # Runtime fields are served by the same strict JSON API as records.
+            # Validate before updating, so a bad metric cannot break /api/status.
+            snapshot = copy.deepcopy(metrics)
+            json.dumps(snapshot, allow_nan=False)
+            self._runtime.update(snapshot)
 
     def status(self):
         with self._lock:

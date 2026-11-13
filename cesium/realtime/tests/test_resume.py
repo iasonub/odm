@@ -60,11 +60,15 @@ class ResumeTests(unittest.TestCase):
         state = State("test", self.root / "output", resume=True)
         return state, Watcher(self.watch, self.cfg, state)
 
+    def restore(self, state, session, watcher):
+        self.tiles, self.order = {}, []
+        return restore_work(state, session, self.work, watcher, self.tiles, self.order)
+
     def test_inflight_uses_copy_after_original_removed(self):
         self.add_record("inflight", source_exists=False)
         state, watcher = self.reopen()
         session = FakeSession()
-        corrected, jobs = restore_work(state, session, self.work, watcher)
+        corrected, jobs = self.restore(state, session, watcher)
         self.assertEqual(len(jobs), 1)
         self.assertEqual(jobs[0][1], "inflight.JPG")
         self.assertEqual(jobs[0][0]["rev"], 0)
@@ -72,11 +76,13 @@ class ResumeTests(unittest.TestCase):
         np.testing.assert_allclose(session.priors["inflight.JPG"].R, R_wc_from_ypr(38, -90, 0))
         self.assertEqual(watcher.scan(), [])
         self.assertTrue(state.status()["busy"])
+        self.assertEqual(self.order, ["inflight.JPG"])
+        self.assertEqual(self.tiles["inflight.JPG"]["record"]["png"], "/old_prior.png")
 
     def test_recovered_source_is_not_queued_twice_but_overwrite_is(self):
         source = self.add_record("inflight")
         state, watcher = self.reopen()
-        _, jobs = restore_work(state, FakeSession(), self.work, watcher)
+        _, jobs = self.restore(state, FakeSession(), watcher)
         self.assertEqual(len(jobs), 1)
         self.assertEqual(watcher.scan(), [])
         self.assertEqual(watcher.scan(), [])
@@ -94,7 +100,7 @@ class ResumeTests(unittest.TestCase):
         state, watcher = self.reopen()
         session = FakeSession()
         with self.assertLogs("realtime.live_mosaic", level="WARNING"):
-            corrected, jobs = restore_work(state, session, self.work, watcher)
+            corrected, jobs = self.restore(state, session, watcher)
         self.assertEqual(session.done, ["good.JPG"])
         self.assertEqual(len(jobs), 1)
         self.assertNotIn("broken.JPG", corrected)
@@ -103,7 +109,7 @@ class ResumeTests(unittest.TestCase):
     def test_missing_source_and_copy_finishes_as_gone(self):
         self.add_record("lost", source_exists=False, copy_exists=False)
         state, watcher = self.reopen()
-        _, jobs = restore_work(state, FakeSession(), self.work, watcher)
+        _, jobs = self.restore(state, FakeSession(), watcher)
         self.assertEqual(len(jobs), 0)
         record = state.snapshot_since(0)["items"][0]
         self.assertTrue(record["complete"])

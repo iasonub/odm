@@ -9,6 +9,7 @@ from unittest.mock import patch, MagicMock
 import numpy as np
 
 from realtime.config import Config
+from realtime.ground_model import GroundModel
 from realtime.osfm_session import Session, extract_metadata, xmp_extensions
 from realtime.pose import Pose, R_wc_from_ypr, decide, ypr_from_R_wc
 
@@ -18,6 +19,9 @@ class SessionFallbackTests(unittest.TestCase):
         session = Session.__new__(Session)
         session.owner = threading.get_ident()
         session.cfg = Config()
+        session.ground = GroundModel()
+        session.ground.set_fixed(0., "argument_enu")
+        session.mount = None
         rotation = R_wc_from_ypr(0, -90, 0)
         session.priors = {
             "new": Pose([0, 0, 100], rotation, 100, 200, 3),
@@ -25,8 +29,12 @@ class SessionFallbackTests(unittest.TestCase):
             "bad": Pose([40, 0, 100], rotation, 100, 200, 2),
         }
         session.done = ["ref", "bad"]
-        session.exifs = {name: {"camera": "cam"} for name in session.priors}
+        session.exifs = {name: {"camera": "cam", "width": 2000, "height": 2000} for name in session.priors}
+        session.focals = dict.fromkeys(session.priors, 1000.)
         session.cameras = {"cam": object()}
+        # These cases test pair/window exception isolation. Bearings and metric
+        # georeferencing are tested separately with the real camera API.
+        session._georeference_pair = lambda *args: None
         session.data = SimpleNamespace(
             features_exist=lambda name: True,
             load_features=lambda name: SimpleNamespace(points=np.full((40, 2), 2 if name == "bad" else 1, dtype=float)),
@@ -105,7 +113,10 @@ class SessionFallbackTests(unittest.TestCase):
         session.exif = SimpleNamespace(extract_exif_from_file=lambda *args, **kwargs: metadata,
                                      camera_id=lambda d: "cam")
         session.reference = SimpleNamespace(to_topocentric=lambda lat, lon, alt: (lon, lat, alt))
-        session.ground_alt, session.ground_src = 0., "restored"
+        session.ground = GroundModel()
+        session.ground.set_fixed(0., "argument_enu")
+        session._ground_argument = None
+        session.focals, session.track_yaw_ok = {}, {}
         session.priors = {"previous": Pose([previous_x, 20, 100], R_wc_from_ypr(90, -90, 0), capture_time=previous_time)}
         session.exifs = {}
         return session.ingest(path, shot_time)[2]

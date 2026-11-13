@@ -1,6 +1,6 @@
 # 无人机影像 Cesium 三维球叠加工具包
 
-将带有 **经纬度、高度、姿态角** 元数据的航拍影像叠加到 Cesium 三维地球上的完整解决方案。
+将航拍影像叠加到 Cesium 三维地球。静态模式读取 KML；实时模式使用 GPS、相对定向和地面模型，缺少姿态角时可从重叠像对估计。
 
 ## 目录结构
 
@@ -142,7 +142,9 @@ viewer.imageryLayers.addImageryProvider(
 实时程序直接调用 ODM 附带的 OpenSfM，不运行整套 ODM 工作流。默认监视
 `D:\opendronemap\incoming` 的顶层目录，接受 `.JPG` 和 `.JPEG`，大小写不限，
 不限制文件名前缀或 DJI 后缀。启动时已有的影像也会读取。影像必须带可用的 GPS
-经纬度和高度；没有云台姿态时，按垂直向下和 GPS 航迹方向处理，并在 manifest 中注明假设。
+经纬度和高度。没有姿态角时，垂直向下和 GPS 航迹方向只作为初始猜测；后续用
+重叠照片的相对定向与 GPS 基线估计尺度和相机姿态，位置保留 GPS。
+相机可能朝前、朝后或朝侧安装，无姿态数据时不会用猜测的航向限制像对解。
 
 在 Windows 终端运行：
 
@@ -159,7 +161,10 @@ HTTP 服务仅监听本机 `127.0.0.1:8080`。打开：
 
 [实时查看器](http://127.0.0.1:8080/output/viewer.html?live=1)
 
-默认先发布先验位姿贴图（`rev=0`），定向后发布新版本并替换对应图层。
+**没有可用高度来源时，先发布 `waiting_scale` 记录，不生成 PNG。**
+第一对可用重叠影像确定尺度后，再贴出影像并补画参考帧。已有固定地面高程或
+显式给出临时航高时，可以先显示先验贴图。定向和重投影会继续增加 `rev`，
+浏览器按同一 ID 替换图层，版本不限于 0 和 1；无 PNG 的记录不会创建图层。
 根据本机真实回放，默认特征改为 `AKAZE`、处理尺寸 `1600`。
 可用 `--feature-type HAHOG --feature-process-size 1024` 切回方案初始配置。
 恢复会话会沿用原来的特征配置；显式指定不一致的特征参数会报错，避免混用缓存。
@@ -169,35 +174,66 @@ HTTP 服务仅监听本机 `127.0.0.1:8080`。打开：
 刷新页面会重新获取当前会话；服务器换会话后，页面自动清空旧图层。
 不带 `?live=1` 且 `live.enabled=false` 时仍按原配置读取静态 KML。
 
-地面高程按 `--ground-alt <米>`、首张影像绝对高度减相对高度、
-GPS 高度减 30 米的顺序确定。最后一种属于假设，会在记录中提示。
-`--backlog-policy latest` 是默认策略，积压超过 `--max-lag-s 5` 时保留先验图并跳过该张 SfM；
-使用 `--backlog-policy all` 可要求所有影像都尝试定向，但延迟可能持续增长。
+地面高程来源按以下优先级使用。程序不再自动假设 30 米航高，也不直接把 GPS 高度当作离地高度。
+
+| 来源 | 行为 |
+|---|---|
+| `--ground-alt <米>` → `argument_enu` | 固定地面高程，须与照片 GPS 高度使用同一基准；不会被自动估计覆盖 |
+| 有效的绝对高度减相对高度 → `absolute_minus_relative` | 使用首个有效相对高度确定地面，之后固定；保留 DJI/OPK 数据路径 |
+| 像对接缝闭合高度 → `sfm_seam` | 默认自动估计；取最近 25 个有效像对估计的中位数 |
+| `--assumed-agl <米>` → `assumed_agl` | 可选的计划离地航高，只作临时值；首个有效像对估计出现后自动替换 |
+| 没有以上来源 | 保持未知，等待尺度，不贴图 |
+
+`--ground-alt` 与非零 `--assumed-agl` 不能同时使用；`--assumed-agl` 默认 0，表示不作假设，
+不能为负数。两参数都不填即可自动估计。即使使用固定地面来源，后台仍记录像对估计数量
+`ground_pairs` 和离散程度 `ground_spread_m`，便于发现给定高度与影像几何不一致。
+自动估计累计至少 5 个有效样本后标记 `ground_settled`；这表示达到程序的稳定判定条件，不代表测绘精度保证。
+
+地面估计变化超过 `max(0.5 米, 航高的 1%)` 时，会重画最近 60 张中尚未稳定的贴图；
+姿态修正或首次补图进入强制队列，不受这个年龄范围限制。每轮最多重画 3 张。
+已用稳定地面绘制的贴图保留各自绘制高度，避免持续重复绘制；接缝指标按实际发布版本计算。
+
+`--backlog-policy latest` 是默认策略。延迟超过 `--max-lag-s 5` 秒时，每张只匹配前一帧，
+避免低于 50% 航向重叠的航线因跳帧断链。超过其 3 倍且尺度已稳定时才完全跳过匹配，
+采用已学习的姿态偏差或先验；尺度未稳定前每帧仍尝试定向。
+使用 `--backlog-policy all` 可要求所有影像都尝试正常定向，但延迟可能持续增长。
 
 实时结果位于 `output/live/<session>/`：
 
 - `overlays/*.png`：北朝上、保留透明区域的贴图，默认最长边 1536 像素。
 - `kml/*.kml`：对应 PNG 的地理矩形 KML。
-- `manifest.json`：每张影像的最新版本、原始与矫正位姿、相对定向诊断、各步耗时和处理状态。
+- `manifest.json`：每张影像的最新版本、原始与矫正位姿、相对定向诊断、各步耗时和处理状态；
+  另含 `ground_alt_enu`、`ground_src`、`ground_settled`、`agl_m`、像对估计和 `seam`。
 
 工作副本和 OpenSfM 缓存在 `work/<session>/`，工作影像使用 ASCII 名称。
+`session.json` 保存 `ground_model` 的当前值、来源与样本；`pairs/*.npz` 保存用于接缝测量的
+匹配方位向量，供恢复后重算。`seam.measurement=published_tiles` 表示指标使用两张已发布贴图
+各自的位姿和绘制高度；参考帧重画后，其关联接缝也会更新。
 旧版 PNG 在新版本发布后保留 30 秒，供正在加载的浏览器完成请求，再清理。
 停止后可用 `run_live.bat --watch D:\opendronemap\incoming --session flight01 --resume`
 恢复同一会话。已完成且未被覆盖的影像会跳过；未完成影像继续处理；已有特征可复用。
 同名源文件被覆盖时会生成 `__v2` 等新 ID，并记录 `replaces`，不会静默覆盖历史记录。
+**旧会话的 `ground_src=gps_minus_30_assumed` 会拒绝恢复。必须换一个新的 `--session` 重新处理，**
+不能用 `--resume` 沿用旧尺度。历史会话文件可保留作对照。
 
 | 状态 | 含义 |
 |---|---|
+| `waiting_scale` | 地面高程未知，只发布记录，等待像对确定尺度 |
+| `pair_aligned` | 相对定向与 GPS 基线得到尺度和绝对姿态，并通过几何门限 |
+| `pair_aligned_ref` | 参考帧由有效像对补定向并重贴 |
+| `pair_similarity` | 三维像对解不可用，采用二维相似变换回退 |
+| `pair_similarity_ref` | 参考帧由二维相似变换补定向 |
 | `sfm_window` | 小窗口重建得到位姿，且通过位置、航向和倾斜门限 |
 | `relative_chain` | 用两视图相对旋转和参考帧的位置改正量矫正 |
 | `rotation_only` | 基线较短，使用纯旋转定向 |
-| `prior_bias` | 使用近期成功定向的平滑偏差修正先验 |
+| `prior_bias` | 使用近期成功定向学到的姿态偏差修正先验，可能出现在严重积压时 |
 | `prior` | 使用影像元数据先验，或没有足够匹配 |
-| `prior_backlog` | 因积压跳过 SfM，保留先验贴图 |
+| `prior_backlog` | 尺度已稳定但严重积压，跳过匹配且没有可用姿态偏差，保留先验 |
 | `skipped:*` | 缺少必需元数据、文件不完整或足迹无效，原因写在 `msg` |
 
 API：`GET /api/overlays?since=0` 返回当前会话的所有最新记录；后续传入已收到的
 `server_seq` 获取增量。`GET /api/status` 返回状态计数、队列及运行信息。
+查看器显示状态颜色图例，以及最近发布记录的 ENU 地面高程、离地航高和接缝中位数/P90。
 
 ### 回放和验证
 
@@ -205,10 +241,25 @@ API：`GET /api/overlays?since=0` 返回当前会话的所有最新记录；后�
 
 ```bat
 cd /d D:\opendronemap\cesium
-python tools\replay.py --src D:\yancheng_compressed\wz_flight2 --dst D:\opendronemap\incoming --rate 1 --limit 100
+python tools\replay.py --src D:\yancheng_compressed\wz_flight2 --dst D:\opendronemap\incoming --rate 1 --limit 100 --session flight01
 ```
 
-回放工具只用标准库，可用系统 Python。`--slow-write` 模拟分块慢写，
+此模式只用标准库，可用系统 Python；`--session` 指定已经运行的服务会话，等待本次影像处理完成后打印统计，
+不会停止服务。不传 `--session` 时只复制文件，结束时不输出处理统计。
+
+也可以在**已激活的 ODM Python 环境**中让回放工具启动新会话，完成后自动退出并打印统计：
+
+```bat
+python tools\replay.py --src D:\yancheng_compressed\wz_flight2 --dst D:\opendronemap\incoming_scale_check --rate 1 --limit 100 --run-live --session scale_check01 --port 8081
+```
+
+`--run-live` 必须指定新的 `--session`，使用当前 Python 启动实时程序。
+可传 `--assumed-agl` 或 `--ground-alt`（回放工具要求二者互斥），以及 `--odm-root`；
+这些参数只适用于 `--run-live`，不能修改已经运行的服务。`--port` 默认 8080，须与目标服务一致；
+上例查看地址为 `http://127.0.0.1:8081/output/viewer.html?live=1`，仅在该回放服务运行期间可用。
+`--wait-timeout` 默认 600 秒，用于等待启动和处理结束。验证自动定尺度时不要传任何高度参数。
+
+`--slow-write` 模拟分块慢写，
 `--shuffle` 模拟乱序；`--pattern` 可限制此次回放的文件。工具会覆盖目标目录的同名文件，
 需要全新基准时请使用新监视目录和新 session。
 在已激活的 ODM Python 环境中运行：
@@ -218,12 +269,22 @@ python -m unittest discover -s realtime/tests -v
 python -m realtime.report --session flight01
 ```
 
+查看器逻辑检查在可用 Node.js 的终端运行 `node tools\check_viewer.cjs`。
+
+报告包含所有状态计数、`pair_aligned`/`pair_aligned_ref` 比例、地面估计、航高、每步耗时和延迟。
+`seam.median_m` 与 `seam.p90_m` 分别汇总每帧接缝中位数和 P90 的跨帧分布，
+各含样本数、中位数、P90、P95 和最大值；它们不是合并全部同名点后的误差分布。
+`pair_aligned_seam` 只统计像对定向及补定向状态。真实数据是否达到接缝要求，以
+`docs/BENCHMARK.md` 的实测结果为准，不能只凭定向成功状态判断。
+
 ### 已知限制
 
 此流程采用局部平地假设，不生成稠密点云、三维网格或测绘级正射成果。
 足迹计算暂不补偿镜头畸变；约 2 km 内使用 ENU 平面和经纬度栅格近似。
-元数据高度可能来自不同基准；无云台姿态、低纹理、低重叠和短基线会降低定向质量，
-回退状态须结合 `manifest.json` 判断。小窗口独立平差也可能使相邻贴图略有错位。
+元数据高度可能来自不同基准；低纹理、低重叠、短基线、GPS 噪声及快门时间不同步会降低定向质量，
+回退状态须结合 `manifest.json` 的诊断和接缝判断。无姿态数据默认不尝试窗口重建。
+严重积压时，航带首帧可能保留猜测航向；建筑和树木也不满足单一水平地面模型。
+本次不接入 DEM 或 Cesium World Terrain；改变显示表面不能修正已有贴图四角的水平位置。
 固定图层上限只限制浏览器内存，源文件和特征缓存仍需按会话管理磁盘空间。
 
 Cesium 默认从 CDN 加载、OSM 默认在线访问；离线使用时，将 Cesium 1.117 的
