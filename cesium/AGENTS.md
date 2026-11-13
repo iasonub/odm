@@ -1,0 +1,19 @@
+# 实时影像项目约定
+- 使用中文交流，按根目录方案实施 M0–M6；M7 不在本次范围。
+- 用户已确认方案假设；用户修正：默认接受所有 JPG/JPEG，名称不限。
+- 样例：D:\yancheng_compressed\wz_flight2；监视：D:\opendronemap\incoming。
+- 不修改 ODM 源码或安装目录，不向 ODM 环境 pip install。
+- 依赖仅标准库和 ODM 已有包，测试用 unittest。
+- OpenSfM 只在唯一工作线程调用，复用同一个 DataSet。
+- 不逐张调用 ODM/OpenSfM CLI，不调用批量 extract_metadata。
+- 保留 output/img2kml.py 原 CLI、默认 KML 字段和静态查看模式。
+- Windows 图像读取使用 imdecode/fromfile，写入使用 imencode/tofile。
+- HTTP 只监听 127.0.0.1。
+- 默认地面高程取首张 AbsoluteAltitude − RelativeAltitude。
+- 输出先验图后异步矫正；积压允许 prior_backlog；错误必须写 manifest。
+- 测试：在 cesium 目录，ODM 环境 python -m unittest discover -s realtime/tests -v。
+- 自检：run_live.bat --selftest。
+- 启动：run_live.bat --watch D:\opendronemap\incoming。
+- 页面：http://127.0.0.1:8080/output/viewer.html?live=1。
+- 本机 OpenSfM 源码优先于方案中的 API 签名，差异写入 docs/API_NOTES.md。
+- 每阶段单独提交；运行图片、安装包和缓存不得入库。

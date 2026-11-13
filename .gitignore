@@ -1,0 +1,10 @@
+odm_win/
+downloads/
+.downloads/
+incoming/
+cesium/work/
+cesium/output/live/
+cesium/.test-artifacts/
+__pycache__/
+*.pyc
+*.log
