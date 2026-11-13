@@ -1,0 +1,354 @@
+"""The worker loop of live_mosaic.py, end to end, on a synthetic flight (no OpenSfM, no image files, no browser).
+
+Replaced by stubs: footprint, state, watcher, server, output.img2kml and the OpenSfM calls of Session.
+Real code under test: live_mosaic.run(), pose.py, pair_geometry.py, ground_model.py and the OpenSfM-free
+parts of Session (_init_ground, agl, footprint, _georeference_pair).
+"""
+import argparse
+import copy
+import json
+import shutil
+import sys
+import tempfile
+import threading
+import time
+import types
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import cv2
+import numpy as np
+
+from realtime import live_mosaic, osfm_session
+from realtime import pair_geometry as pg
+from realtime.config import Config
+from realtime.ground_model import GroundModel
+from realtime.pose import Pose, Rel, R_wc_from_ypr, ypr_from_R_wc, select_candidates, rotation_angle
+from realtime.tests.synthetic import Flight, F_PX, bearings
+
+LAT0, LON0 = 33.317, 120.291
+M_LAT, M_LON = 111320.0, 111320.0 * np.cos(np.radians(LAT0))
+
+
+class Reference:
+    lat, lon, alt = LAT0, LON0, 0.0
+
+    def to_lla(self, x, y, z):
+        return LAT0 + y / M_LAT, LON0 + x / M_LON, z
+
+    def to_topocentric(self, lat, lon, alt):
+        return np.array([(lon - LON0) * M_LON, (lat - LAT0) * M_LAT, alt])
+
+
+class FootprintError(Exception):
+    pass
+
+
+def footprint_enu(R, C, ground_alt, focal, w, h, cfg):
+    if C[2] - ground_alt < cfg.min_agl_m:
+        raise FootprintError("agl")
+    corners = {}
+    for key, (u, v) in dict(ul=(-w / 2, -h / 2), ur=(w / 2, -h / 2), lr=(w / 2, h / 2), ll=(-w / 2, h / 2)).items():
+        ray = np.asarray(R).T @ np.array([u / focal, v / focal, 1.0])
+        if ray[2] >= 0:
+            raise FootprintError("ray")
+        k = (C[2] - ground_alt) / -ray[2]
+        corners[key] = (C[0] + k * ray[0], C[1] + k * ray[1])
+    return corners
+
+
+def warp_to_geographic(image, ll, max_side):
+    lat, lon = [v[0] for v in ll.values()], [v[1] for v in ll.values()]
+    return None, (min(lon), min(lat), max(lon), max(lat)), (16, 16)
+
+
+class State:
+    """Keeps every published record; the real state file is JSON, so numpy values, inf and NaN must fail here."""
+    last = None
+
+    def __init__(self, session_id, output, resume=False):
+        self.output = Path(output)
+        self.output.mkdir(parents=True, exist_ok=True)
+        self.file = self.output / "state.json"
+        self.records, self.history, self.runtime = {}, [], {}
+        if resume and self.file.exists():
+            self.records = json.loads(self.file.read_text())
+        State.last = self
+
+    def publish(self, record):
+        text = json.dumps(record, allow_nan=False)
+        self.records[record["id"]] = json.loads(text)
+        self.history.append(json.loads(text))
+        self.file.write_text(json.dumps(self.records))
+
+    def set_runtime(self, **kw):
+        json.dumps(kw, allow_nan=False)
+        self.runtime.update(kw)
+
+    def snapshot_since(self, rev):
+        return {"items": [copy.deepcopy(r) for r in self.records.values()]}
+
+    def status(self):
+        return dict(self.runtime)
+
+
+class Watcher:
+    feed = []
+
+    def __init__(self, watch, cfg, state):
+        pass
+
+    def scan(self):
+        return [Watcher.feed.pop(0)] if Watcher.feed else []
+
+    def mark_seen(self, key, fingerprint):
+        pass
+
+    pending_count = property(lambda self: len(Watcher.feed))
+
+
+def copy_event(event, directory):
+    path = Path(directory) / (event.id + ".JPG")
+    path.write_bytes(b"jpg")
+    return path
+
+
+def stub_modules():
+    def module(name, **members):
+        mod = types.ModuleType(name)
+        mod.__dict__.update(members)
+        return mod
+    server = types.SimpleNamespace(serve_forever=lambda: None, shutdown=lambda: None, server_close=lambda: None)
+    kml = module("output.img2kml", write_kml=lambda path, *a, **k: Path(path).write_text("kml"))
+    return {
+        "realtime.footprint": module("realtime.footprint", footprint_enu=footprint_enu, warp_to_geographic=warp_to_geographic,
+                                     FootprintError=FootprintError, read_image=lambda path: None,
+                                     write_png=lambda path, image: Path(path).write_bytes(b"png")),
+        "realtime.state": module("realtime.state", State=State),
+        "realtime.watcher": module("realtime.watcher", Watcher=Watcher, copy_event=copy_event),
+        "realtime.server": module("realtime.server", make_server=lambda root, state, port: server),
+        "output": module("output", img2kml=kml),
+        "output.img2kml": kml,
+    }
+
+
+class Camera:
+    def pixel_bearing_many(self, points):
+        return bearings(np.asarray(points, dtype=float))
+
+
+class FakeSession(osfm_session.Session):
+    """Session without OpenSfM: metadata and matches come from the synthetic flight."""
+    flight, features, pairs = None, set(), 0
+
+    def __init__(self, directory, cfg, ground_alt=None):
+        self.directory, self.cfg = Path(directory), cfg
+        self.owner = threading.get_ident()
+        self.reference = Reference()
+        self.ground = GroundModel(cfg.ground_window, cfg.reproject_tol_m, cfg.reproject_tol_frac, cfg.ground_stable_pairs)
+        self._ground_argument, self.mount = ground_alt, None
+        self.priors, self.exifs, self.cameras, self.focals, self.track_yaw_ok = {}, {}, {}, {}, {}
+        self.done, self.last_errors = [], []
+        self.matching = types.SimpleNamespace(clear_cache=lambda: None)
+        self.data = types.SimpleNamespace(features_exist=lambda name: name in FakeSession.features)
+
+    def ingest(self, path, capture_time=0):
+        self._check_thread()
+        name = Path(path).name
+        i = self.flight.names.index(name.split(".")[0])
+        center = np.asarray(self.flight.G[i], dtype=float)
+        lat, lon, alt = self.reference.to_lla(*center)
+        self._init_ground(dict(latitude=lat, longitude=lon, altitude=alt), None, center)
+        shot_time = capture_time or self.flight.t[i]
+        yaw, track = 0.0, False
+        if self.priors:                                    # same rule as the real ingest()
+            previous = min(self.priors.values(), key=lambda p: abs(p.capture_time - shot_time))
+            movement = center[:2] - previous.C[:2]
+            if shot_time < previous.capture_time:
+                movement = -movement
+            if np.linalg.norm(movement) > 0.1:
+                yaw = np.degrees(np.arctan2(movement[0], movement[1]))
+                track = abs(previous.capture_time - shot_time) <= self.cfg.strip_gap_s
+            else:
+                yaw = ypr_from_R_wc(previous.R)[0]
+        self.track_yaw_ok[name] = track
+        d = dict(width=2388, height=1592, camera="cam")
+        height = float(center[2] - self.ground.value) if self.ground.known else 0.0
+        prior = Pose(center, R_wc_from_ypr(yaw, -90, 0), height, height * 1592 / F_PX, shot_time, "nadir_assumed", 3.0)
+        self.priors[name], self.exifs[name], self.focals[name] = prior, d, F_PX
+        return name, d, prior, F_PX
+
+    def orient(self, name, yaw_hint=None, max_candidates=None):
+        self._check_thread()
+        self.last_errors = []
+        flight, j = self.flight, self.flight.names.index(name.split(".")[0])
+        FakeSession.features.add(name)
+        candidates = select_candidates(name, self.done, self.priors, self.cfg, footprint=self.footprint(name), yaw_deg=yaw_hint)
+        if max_candidates:
+            candidates = candidates[:max_candidates]
+        FakeSession.pairs += len(candidates)
+        rels, camera = [], Camera()
+        for ref in candidates:
+            i = flight.names.index(ref.split(".")[0])
+            common = np.nonzero(flight.obs[i][1] & flight.obs[j][1])[0][:400]
+            if len(common) < 20:
+                continue
+            p1, p2 = flight.obs[i][0][common], flight.obs[j][0][common]
+            baseline = float(np.linalg.norm(self.priors[ref].C[:2] - self.priors[name].C[:2]))
+            agl = self.agl(name)
+            general = baseline >= self.cfg.min_pair_baseline_m and (agl is None or baseline / max(agl, 1e-6) >= self.cfg.bh_min_rel)
+            R = t = None
+            if general:
+                R, t = flight.relative(i, j)
+                R = cv2.Rodrigues(R)[0].ravel()                # OpenSfM returns a rotation vector
+            rel = Rel(ref, len(common), len(common), "5_point" if general else "rotation_only", R, t, None)
+            if general:
+                self._georeference_pair(rel, ref, name, p1, p2, camera, camera, np.arange(len(common)))
+            rels.append(rel)
+        if name not in self.done:
+            self.done.append(name)
+        return None, rels, {"features": 0.0}
+
+
+class WorkerFlowTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="live_mosaic_test_"))
+        FakeSession.features, FakeSession.pairs = set(), 0
+        self.flight = Flight(1, strips=2, m=7, mount_pitch=6.0, crab=3.0)
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def run_session(self, names, session="t", resume=False, ground_alt=None, assumed_agl=0.0, late=0.0, flight=None):
+        flight = flight or self.flight
+        cfg = Config()
+        cfg.poll_interval_s, cfg.assumed_agl_m = 0.01, assumed_agl
+        FakeSession.flight = flight
+        Watcher.feed = [types.SimpleNamespace(id=n, source_key="/in/" + n + ".JPG", fingerprint="fp" + n, replaces=None,
+                                              capture_time=flight.t[flight.names.index(n)],
+                                              arrival_time=time.time() - late, error=None) for n in names]
+        args = argparse.Namespace(resume=resume, session=session, ground_alt=ground_alt, watch=str(self.root / "in"),
+                                  exit_when_idle=0.4, explicit_options=set(), assumed_agl=assumed_agl)
+        with mock.patch.dict(sys.modules, stub_modules()), mock.patch.object(osfm_session, "Session", FakeSession), \
+                mock.patch.object(live_mosaic, "ROOT", self.root):
+            self.assertEqual(live_mosaic.run(args, cfg), 0)
+        return State.last
+
+    def quality(self, state, flight=None):
+        """Attitude errors and seam errors of the tiles AS PUBLISHED (own pose, own ground height)."""
+        flight = flight or self.flight
+        drawn = {k: r for k, r in state.records.items() if r.get("png")}
+        attitude = [rotation_angle(np.array(r["pose"]["R_wc"]) @ flight.R[flight.names.index(k)].T) for k, r in drawn.items()]
+        along, across, names = [], [], flight.names
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                same = names[i][0] == names[j][0]
+                if not ((same and j == i + 1) or (not same and abs(flight.C[i][0] - flight.C[j][0]) < 1.0)):
+                    continue
+                if names[i] not in drawn or names[j] not in drawn:
+                    continue
+                b1, b2 = flight.match(i, j)
+                if len(b1) < 30:
+                    continue
+                a, b = drawn[names[i]], drawn[names[j]]
+                g1, _ = pg.ground_points(np.array(a["pose"]["R_wc"]), np.array(a["pose"]["C"]), a["ground_alt_enu"], b1)
+                g2, _ = pg.ground_points(np.array(b["pose"]["R_wc"]), np.array(b["pose"]["C"]), b["ground_alt_enu"], b2)
+                (along if same else across).append(float(np.median(np.linalg.norm(g1 - g2, axis=1))))
+        return drawn, np.array(attitude), np.array(along), np.array(across)
+
+    def test_no_height_and_no_attitude_metadata(self):
+        state = self.run_session(self.flight.names)
+        drawn, attitude, along, across = self.quality(state)
+        self.assertEqual(len(drawn), len(self.flight.names))
+        self.assertEqual({r["status"] for r in state.records.values()}, {"pair_aligned", "pair_aligned_ref"})
+        self.assertEqual(state.runtime["ground_src"], "sfm_seam")
+        self.assertAlmostEqual(state.runtime["ground_alt_enu"], self.flight.ground, delta=0.03 * 126)
+        self.assertLess(attitude.max(), 3.0)
+        self.assertLess(np.median(along), 1.5)
+        self.assertLess(np.median(across), 1.5)
+        # Nothing is drawn before the scale is known, and nothing is ever drawn with an invented height.
+        first = [h for h in state.history if h["id"] == self.flight.names[0]]
+        self.assertEqual(first[0]["status"], "waiting_scale")
+        self.assertNotIn("png", first[0])
+        self.assertTrue(all(h["ground_src"] == "sfm_seam" for h in state.history if h.get("png")))
+        self.assertTrue(all(abs(h["agl_m"] - 126) < 8 for h in state.history if h.get("png")))
+        revs = [h["rev"] for h in first]
+        self.assertEqual(revs, sorted(set(revs)))                      # strictly increasing revisions
+        saved = json.loads((self.root / "work" / "t" / "session.json").read_text())
+        self.assertEqual(saved["ground_src"], "sfm_seam")
+        self.assertGreaterEqual(len(saved["ground_model"]["samples"]), 5)
+
+    def test_assumed_agl_is_provisional(self):
+        state = self.run_session(self.flight.names, assumed_agl=100.0)
+        first = [h for h in state.history if h["id"] == self.flight.names[0] and h.get("png")]
+        self.assertEqual(first[0]["ground_src"], "assumed_agl")
+        self.assertAlmostEqual(first[0]["agl_m"], 100.0, delta=1.5)
+        self.assertEqual(first[-1]["ground_src"], "sfm_seam")
+        self.assertAlmostEqual(first[-1]["agl_m"], 126.0, delta=5.0)
+        _, _, along, across = self.quality(state)
+        self.assertLess(np.median(along), 1.5)
+
+    def test_fixed_ground_is_never_overwritten(self):
+        state = self.run_session(self.flight.names, ground_alt=13.0)
+        self.assertEqual(state.runtime["ground_src"], "argument_enu")
+        self.assertEqual({round(r["ground_alt_enu"], 6) for r in state.records.values()}, {13.0})
+        _, attitude, along, across = self.quality(state)
+        self.assertLess(attitude.max(), 3.0)                           # attitude still comes from the pairs
+        self.assertLess(np.median(along), 1.5)
+
+    def test_gps_altitude_as_height_above_ground_is_not_enough(self):
+        """--ground-alt 0 == 'use the GPS altitude as the flight height': about 10 % too large here."""
+        state = self.run_session(self.flight.names, ground_alt=0.0)
+        _, _, along, across = self.quality(state)
+        self.assertGreater(np.median(along), 3.0)
+        self.assertGreater(np.median(across), 3.0)
+
+    def test_resume_keeps_the_ground_model(self):
+        self.run_session(self.flight.names[:6])
+        state = self.run_session(self.flight.names[6:], resume=True)
+        drawn, attitude, along, across = self.quality(state)
+        self.assertEqual(len(drawn), len(self.flight.names))
+        self.assertEqual(state.runtime["ground_src"], "sfm_seam")
+        self.assertLess(np.median(along), 1.5)
+        self.assertLess(np.median(across), 1.5)
+
+    def test_old_session_with_invented_height_is_refused(self):
+        self.run_session(self.flight.names[:3])
+        path = self.root / "work" / "t" / "session.json"
+        saved = json.loads(path.read_text())
+        saved.update(ground_src="gps_minus_30_assumed")
+        path.write_text(json.dumps(saved))
+        with self.assertRaises(ValueError):
+            self.run_session(self.flight.names[3:], resume=True)
+
+    def test_behind_matches_previous_frame_only(self):
+        state = self.run_session(self.flight.names, late=8.0)          # max_lag_s < lag < 3 * max_lag_s
+        self.assertEqual(FakeSession.pairs, len(self.flight.names) - 1)
+        _, attitude, along, _ = self.quality(state)
+        self.assertEqual({r["status"] for r in state.records.values()}, {"pair_aligned", "pair_aligned_ref"})
+        self.assertLess(np.median(along), 1.5)
+
+    def test_far_behind_uses_learned_mount_offset(self):
+        state = self.run_session(self.flight.names, late=100.0)
+        statuses = [state.records[n]["status"] for n in self.flight.names]
+        self.assertIn("prior_bias", statuses)                          # skipped frames: track heading + learned offset
+        self.assertLessEqual(statuses.count("prior_backlog"), 1)       # only the first frame of the second strip
+        errors = [rotation_angle(np.array(state.records[n]["pose"]["R_wc"]) @ self.flight.R[i].T)
+                  for i, n in enumerate(self.flight.names) if state.records[n]["status"] == "prior_bias"]
+        self.assertLess(max(errors), 3.0)
+
+    def test_camera_mounted_backwards_or_sideways(self):
+        for crab in (183.0, 93.0):
+            flight = Flight(2, strips=3, m=8, mount_pitch=6.0, crab=crab)
+            FakeSession.features = set()
+            state = self.run_session(flight.names, session="m" + str(int(crab)), flight=flight)
+            drawn, attitude, along, across = self.quality(state, flight)
+            self.assertEqual(len(drawn), len(flight.names))
+            self.assertLess(attitude.max(), 3.0)
+            self.assertLess(np.median(along), 1.5)
+            self.assertLess(np.median(across), 1.5)
+
+
+if __name__ == "__main__":
+    unittest.main()

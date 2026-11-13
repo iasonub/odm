@@ -24,7 +24,9 @@ def parser():
     p = argparse.ArgumentParser(description="逐张 OpenSfM 定向及 Cesium 实时贴图")
     p.add_argument("--odm-root")
     p.add_argument("--watch", default=str(ROOT.parent / "incoming"))
-    p.add_argument("--ground-alt", type=float)
+    p.add_argument("--ground-alt", type=float, help="地面高程（米，与照片 GPS 高度同一基准）；给定后不再自动估计")
+    p.add_argument("--assumed-agl", type=float, default=0.0,
+                   help="计划航高（米，相对地面）。只在影像推算出地面高程之前临时使用；不给则先不贴图")
     p.add_argument("--session")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--selftest", action="store_true")
@@ -39,8 +41,11 @@ def parser():
     return p
 
 
-def restore_work(state, sfm, work, watcher):
-    """Restore completed references and in-flight jobs from durable image copies."""
+def restore_work(state, sfm, work, watcher, tiles, order):
+    """Restore completed references and in-flight jobs from durable image copies.
+
+    `tiles` / `order` receive every restored image so that it can be re-drawn when the ground moves.
+    """
     from .pose import Pose
 
     corrected, jobs, warnings = {}, deque(), []
@@ -72,8 +77,17 @@ def restore_work(state, sfm, work, watcher):
             pose = saved.get("pose", {})
             corrected[name] = Pose(pose.get("C", prior.C), pose.get("R_wc", prior.R),
                                    prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
+            record = copy.deepcopy(saved)
+            drawn = bool(saved.get("png"))
+            status = saved.get("status", "prior")
+            tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
+                               initial=(corrected[name], "prior" if status == "waiting_scale" else status),
+                               pose_status="prior" if status == "waiting_scale" else status,
+                               drawn=corrected[name] if drawn else None,
+                               ground_used=saved.get("ground_alt_enu") if drawn else None,
+                               settled=drawn and bool(saved.get("ground_settled")))
+            order.append(name)
             if not complete:
-                record = copy.deepcopy(saved)
                 record["resumed_at"] = time.time()
                 record["msg"] = record.get("msg", "") + "; 从工作副本恢复未完成任务"
                 watcher.mark_seen(saved.get("source_key"), saved.get("fingerprint"))
@@ -99,7 +113,9 @@ def restore_work(state, sfm, work, watcher):
 def run(args, cfg):
     import numpy as np
     from .footprint import footprint_enu, warp_to_geographic, read_image, write_png, FootprintError
-    from .pose import Pose, ypr_from_R_wc, pose_delta, decide, update_bias
+    from .ground_model import GroundModel
+    from .pose import (Pose, ypr_from_R_wc, pose_delta, decide_ex, settle_pair, update_bias, rotation_angle,
+                       PRIOR_LIKE)
     from .osfm_session import Session, SkipImage
     from .state import State
     from .watcher import Watcher, copy_event
@@ -125,6 +141,8 @@ def run(args, cfg):
             if "--" + key.replace("_", "-") in args.explicit_options and getattr(cfg, key) != saved:
                 raise ValueError("恢复 session 不能更改特征配置：" + key)
             setattr(cfg, key, saved)
+        if original.get("ground_src") == "gps_minus_30_assumed":
+            raise ValueError("该 session 由旧版本生成：地面高程是“首张 GPS 高度减 30 米”的假设值，贴图尺度不可信。请新建 session 重新处理")
         if args.ground_alt is None:
             args.ground_alt = original.get("ground_alt")
         elif original.get("ground_alt") != args.ground_alt:
@@ -141,14 +159,34 @@ def run(args, cfg):
     def worker():
         try:
             sfm = Session(work / "opensfm", cfg, args.ground_alt)
-            if args.resume and original.get("ground_alt_enu") is not None:
-                sfm.ground_alt = original["ground_alt_enu"]
-                sfm.ground_src = original["ground_src"]
-            corrected, jobs = restore_work(state, sfm, work, watcher)
+            if args.resume and original.get("ground_model"):
+                restored = GroundModel.from_json(original["ground_model"], window=cfg.ground_window,
+                                                 tol_m=cfg.reproject_tol_m, tol_frac=cfg.reproject_tol_frac,
+                                                 stable_pairs=cfg.ground_stable_pairs)
+                if restored.known:
+                    sfm.ground = restored
+            elif args.resume and original.get("ground_src") in GroundModel.FIXED:
+                sfm.ground.set_fixed(original["ground_alt_enu"], original["ground_src"])
+            # name -> dict(record, prior, focal, path,
+            #              initial=(Pose, status) shown before orientation, pose_status=status of corrected[name],
+            #              drawn=Pose of the PNG on disk or None, ground_used, settled)
+            tiles, order = {}, []
+            redraw = deque()                 # tiles to (re)draw whatever their age: new attitude / never drawn
+            corrected, jobs = restore_work(state, sfm, work, watcher, tiles, order)
+            redraw.extend(name for name in order if not tiles[name]["record"].get("png"))
             state.set_runtime(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
             bias = None
             retired = []
             ready.set()
+
+            def save_session():
+                original.update(ground_alt=args.ground_alt, ground_alt_enu=sfm.ground.value,
+                                ground_src=sfm.ground.src, ground_model=sfm.ground.to_json(), config=asdict(cfg))
+                temporary = options_path.with_suffix(".tmp")
+                temporary.write_text(json.dumps(original, indent=2), encoding="utf-8")
+                os.replace(str(temporary), str(options_path))
+                state.set_runtime(ground_src=sfm.ground.src, ground_alt_enu=sfm.ground.value,
+                                  ground_pairs=len(sfm.ground.samples), ground_spread_m=sfm.ground.spread())
 
             def pose_record(prior, C, R):
                 lat, lon, alt = sfm.reference.to_lla(*C)
@@ -168,7 +206,9 @@ def run(args, cfg):
                 record.update(png="/output/live/" + session_id + "/overlays/" + filename,
                               rect=list(rectangle), tile_size=list(size),
                               quad=[[float(ll[k][1]), float(ll[k][0])] for k in ("ll", "lr", "ur", "ul")],
-                              pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R))
+                              pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R),
+                              ground_alt_enu=float(sfm.ground.value), ground_src=sfm.ground.src,
+                              ground_settled=bool(sfm.ground.reliable), agl_m=float(C[2] - sfm.ground.value))
                 w, s, e, n = rectangle
                 kml_path = output / "kml" / (record["id"] + ".kml")
                 kml_temp = kml_path.with_suffix(".kml.tmp")
@@ -179,6 +219,86 @@ def run(args, cfg):
                 os.replace(str(kml_temp), str(kml_path))
                 record["kml"] = "/output/live/" + session_id + "/kml/" + record["id"] + ".kml"
                 record["timing_ms"]["warp"] = (time.perf_counter() - start) * 1000
+
+            def publish_tile(name, draw=True):
+                """Publish the current pose of one image; draw it when the ground height is known."""
+                tile = tiles[name]
+                record, pose = tile["record"], corrected[name]
+                previous_png, previous_rev = record.get("png"), record.get("rev", 0)
+                record["rev"] = previous_rev + 1
+                if draw and sfm.ground.known:
+                    try:
+                        render(record, name, tile["prior"], pose.C, pose.R, tile["focal"], tile["path"])
+                    except Exception:
+                        record["rev"] = previous_rev          # nothing was published under the new number
+                        raise
+                    tile.update(drawn=pose, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
+                    if name in redraw:
+                        redraw.remove(name)
+                # A guessed pose without a picture is shown as "waiting", whatever the guess is called.
+                waiting = not record.get("png") and tile["pose_status"] in PRIOR_LIKE
+                record["status"] = "waiting_scale" if waiting else tile["pose_status"]
+                state.publish(record)
+                # Allow in-flight browsers time to fetch the preceding revision.
+                if previous_png and previous_png != record.get("png"):
+                    retired.append((time.monotonic()+30, output / "overlays" / Path(previous_png).name))
+
+            def reproject_stale(limit):
+                """(Re)draw at most `limit` tiles and return how many were drawn.
+
+                First the tiles queued in `redraw` (attitude changed, or never drawn because the scale was
+                unknown), then the newest tiles that were drawn before the ground estimate had settled and
+                whose height is now out of date. Tiles drawn with a settled estimate keep their own height:
+                over slowly changing terrain the running median follows the aircraft.
+                """
+                if not sfm.ground.known:
+                    return 0
+                drawn = 0
+                for name in list(redraw) + list(reversed(order[-cfg.reproject_last_n:])):
+                    if drawn >= limit:
+                        break
+                    tile, forced = tiles.get(name), name in redraw
+                    if forced:
+                        redraw.remove(name)
+                    if tile is None:
+                        continue
+                    agl = float(corrected[name].C[2] - sfm.ground.value)
+                    if not forced and (tile["settled"] or not sfm.ground.stale(tile["ground_used"], agl)):
+                        continue
+                    try:
+                        publish_tile(name)
+                    except FootprintError as exc:
+                        # Not retried until the ground moves again.
+                        tile["ground_used"], tile["settled"] = sfm.ground.value, sfm.ground.reliable
+                        tile["record"]["msg"] = tile["record"].get("msg", "") + "; 重投影失败: " + str(exc)
+                    drawn += 1
+                return drawn
+
+            def heading_hint(prior):
+                """Image-up azimuth of the georeferenced frame nearest in time; None before the first one."""
+                best = None
+                for other in order[-20:]:
+                    if tiles[other]["pose_status"] in PRIOR_LIKE:
+                        continue
+                    gap = abs(corrected[other].capture_time - prior.capture_time)
+                    if best is None or gap < best[0]:
+                        best = (gap, other)
+                return None if best is None else float(ypr_from_R_wc(corrected[best[1]].R)[0])
+
+            def same_pose(a, b):
+                return (a is not None and float(np.linalg.norm(a.C - b.C)) < 0.01
+                        and rotation_angle(a.R @ b.R.T) < 0.02)
+
+            def usable_bias(name, prior):
+                """The learned offset only means something on top of a real attitude or a real flight direction."""
+                return bias if prior.src == "opk" or sfm.track_yaw_ok.get(name) else None
+
+            def pair_summary(geom):
+                if not isinstance(geom, dict) or not geom.get("ok"):
+                    return {}
+                keys = ("solver", "up_src", "agl_new", "baseline_m", "scale_sigma", "tilt_new_deg",
+                        "plane_inlier_ratio", "parallax_deg")
+                return {"geom": {key: geom[key] for key in keys if key in geom}}
 
             while not stop.is_set() or not incoming.empty() or jobs:
                 while retired and retired[0][0] <= time.monotonic():
@@ -196,31 +316,50 @@ def run(args, cfg):
                                   capture_time=event.capture_time, arrival_time=event.arrival_time,
                                   timing_ms={}, rel=[], msg="", complete=False)
                     state.set_runtime(busy=True, queue_length=incoming.qsize()+len(jobs))
+                    name = None
                     try:
                         if event.error:
                             raise SkipImage(event.error)
                         path = copy_event(event, work / "images")
                         name, d, prior, focal = sfm.ingest(path, event.capture_time)
-                        if not original.get("ground_src"):
-                            original.update(ground_alt=args.ground_alt, ground_alt_enu=sfm.ground_alt,
-                                            ground_src=sfm.ground_src, config=asdict(cfg))
-                            temporary = options_path.with_suffix(".tmp")
-                            temporary.write_text(json.dumps(original, indent=2), encoding="utf-8")
-                            os.replace(str(temporary), str(options_path))
+                        if sfm.ground.src != original.get("ground_src"):
+                            save_session()
                         record["pose_prior"] = pose_record(prior, prior.C, prior.R)
-                        record.update(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
-                        state.set_runtime(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
                         if prior.src == "nadir_assumed":
-                            record["msg"] = "无云台姿态，按垂直向下及 GPS 航向假设"
-                        if sfm.ground_src == "gps_minus_30_assumed":
-                            record["msg"] += "；无相对高度，假设航高 30 m"
-                        render(record, name, prior, prior.C, prior.R, focal, path)
+                            record["msg"] = "无姿态元数据：先按垂直向下、图像上方朝航向显示，随后由相对定向和 GPS 基线求姿态"
+                        initial, status0 = prior, "prior"
+                        if prior.src != "opk":
+                            # No attitude metadata: start from the camera-to-track offset learned from the
+                            # frames already georeferenced (mount tilt, image-up direction, crab angle).
+                            status0, C0, R0, _ = decide_ex(prior, None, [], usable_bias(name, prior), corrected, cfg,
+                                                           priors=sfm.priors)
+                            initial = Pose(C0, R0, prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
+                        record["status"] = status0
+                        corrected[name] = initial
+                        tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
+                                           initial=(initial, status0), pose_status=status0, drawn=None,
+                                           ground_used=None, settled=False)
+                        if sfm.ground.known:
+                            render(record, name, prior, initial.C, initial.R, focal, path)
+                            tiles[name].update(drawn=initial, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
+                            if sfm.ground.src == "assumed_agl":
+                                record["msg"] += "；地面高程暂按 --assumed-agl，影像推算出结果后自动更新"
+                        else:
+                            # No height source yet: publish without a picture instead of inventing a scale.
+                            record["status"] = "waiting_scale"
+                            record["msg"] += "；地面高程未知，等第一对重叠影像推算出尺度后再贴图"
+                            redraw.append(name)
                         record["prior_latency_s"] = time.time() - event.arrival_time
                         record["lag_s"] = record["prior_latency_s"]
                         state.publish(record)
-                        corrected[name] = prior
+                        order.append(name)
                         jobs.append((record, name, prior, focal, path))
                     except Exception as exc:
+                        if name is not None:
+                            tiles.pop(name, None)
+                            corrected.pop(name, None)
+                            if name in redraw:
+                                redraw.remove(name)
                         reason = exc.reason if isinstance(exc, SkipImage) else "footprint" if isinstance(exc, FootprintError) else "gone" if isinstance(exc, FileNotFoundError) else "error"
                         record.update(status="skipped:"+reason, msg=str(exc), complete=True, lag_s=time.time()-event.arrival_time)
                         state.publish(record)
@@ -236,38 +375,85 @@ def run(args, cfg):
                     state.set_runtime(busy=True, queue_length=incoming.qsize()+len(jobs))
                     try:
                         lag = time.time() - record.get("resumed_at", record["arrival_time"])
-                        if cfg.backlog_policy == "latest" and lag > cfg.max_lag_s:
-                            status, C, R = "prior_backlog", prior.C, prior.R
+                        win, rels, used = None, [], None
+                        behind = cfg.backlog_policy == "latest" and lag > cfg.max_lag_s
+                        # Until the scale is reliable every frame is oriented: without it nothing can be drawn.
+                        if behind and lag > cfg.backlog_skip_factor * cfg.max_lag_s and sfm.ground.reliable:
+                            # Hopelessly behind: no matching. Skipped frames are not references afterwards.
+                            status, C, R, used = decide_ex(prior, None, [], usable_bias(name, prior), corrected, cfg,
+                                                           priors=sfm.priors)
+                            if status == "prior":
+                                status = "prior_backlog"
+                            record["msg"] += "；积压：跳过匹配"
                         else:
-                            win, rels, timings = sfm.orient(name)
+                            # Moderately behind: match the previous frame only. With < 50 % forward overlap
+                            # skipping a frame would break the chain, because only neighbours overlap.
+                            win, rels, timings = sfm.orient(name, yaw_hint=heading_hint(prior),
+                                                            max_candidates=1 if behind else None)
                             record["timing_ms"].update(timings)
                             if sfm.last_errors:
                                 record["msg"] += "; " + "; ".join(sfm.last_errors)
-                            record["rel"] = [dict(ref=r.ref, n_matches=r.n_matches, n_inl=r.n_inl, method=r.method, angle_deg=r.angle_deg) for r in rels]
-                            status, C, R = decide(prior, win, rels, bias, corrected, cfg, priors=sfm.priors)
+                            record["rel"] = [dict(ref=r.ref, n_matches=r.n_matches, n_inl=r.n_inl, method=r.method,
+                                                  angle_deg=r.angle_deg, **pair_summary(r.geom)) for r in rels]
+                            status, C, R, used = decide_ex(prior, win, rels, usable_bias(name, prior), corrected, cfg,
+                                                           priors=sfm.priors)
                             if win and status != "sfm_window":
                                 record["msg"] += "；窗口解超出门限，已降级"
-                        record.update(status=status, rev=1, complete=True)
-                        if status in ("sfm_window", "relative_chain", "rotation_only", "prior_bias"):
-                            render(record, name, prior, C, R, focal, path)
-                        if status in ("sfm_window", "relative_chain"):
+                        tile = tiles[name]
+                        corrected[name] = Pose(C, R, prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
+                        statuses = {other: item["pose_status"] for other, item in tiles.items()}
+                        settled = settle_pair(status, C, R, used, rels, corrected, sfm.priors, statuses, sfm.ground, cfg)
+                        for ref, ref_status in settled["realigned"].items():
+                            if ref in tiles:                          # re-draw with the attitude it just received
+                                tiles[ref]["pose_status"] = ref_status
+                                tiles[ref]["record"]["complete"] = True
+                                if ref not in redraw:
+                                    redraw.append(ref)
+                        if settled["ground_pairs"]:
+                            record["ground_pairs"] = settled["ground_pairs"]
+                            save_session()
+                        if settled["seam"]:
+                            record["seam"] = settled["seam"]
+                        tile["pose_status"] = status
+                        record["complete"] = True
+                        record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
+                        record["lag_s"] = time.time() - record["arrival_time"]
+                        if prior.src == "opk":
+                            learn = status in ("sfm_window", "pair_aligned", "relative_chain")
+                        else:
+                            # Camera-to-track offset: only from georeferenced frames whose prior heading is a
+                            # real flight direction (not the first frame of a flight or of a strip).
+                            learn = status in ("sfm_window", "pair_aligned") and bool(sfm.track_yaw_ok.get(name))
+                        if learn:
                             bias = update_bias(bias, prior, C, R)
-                        corrected[name] = Pose(C, R, prior.H, prior.Gs, prior.capture_time, prior.src)
+                            sfm.mount = bias.dR
+                        # Publishing is the last step: a failure before it leaves the previous revision untouched.
+                        agl = float(C[2] - sfm.ground.value) if sfm.ground.known else 0.0
+                        publish_tile(name, draw=not same_pose(tile["drawn"], corrected[name])
+                                     or sfm.ground.stale(tile["ground_used"], agl))
+                        if not record.get("png") and name not in redraw:
+                            redraw.append(name)                       # drawn as soon as the scale is known
                     except Exception as exc:
+                        # Keep what was on screen before this job: the pose shown at ingest and its picture.
                         timings = record["timing_ms"]
                         record = prior_record
                         record["timing_ms"].update(timings)
-                        record.update(status="prior", rev=1, complete=True, msg=record["msg"] + "; SfM: " + str(exc))
+                        tile = tiles[name]
+                        corrected[name], tile["pose_status"] = tile["initial"]
+                        record.update(status=tile["pose_status"] if record.get("png") else "waiting_scale",
+                                      rev=record.get("rev", 0) + 1, complete=True,
+                                      msg=record["msg"] + "; SfM: " + str(exc))
+                        record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
+                        record["lag_s"] = time.time() - record["arrival_time"]
+                        tile["record"] = record
+                        if not same_pose(tile["drawn"], corrected[name]) and name not in redraw:
+                            redraw.append(name)                       # also covers "never drawn"
+                        state.publish(record)
                         LOG.exception("SfM 失败，保留先验 %s", name)
-                    record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
-                    record["lag_s"] = time.time() - record["arrival_time"]
-                    state.publish(record)
                     state.set_runtime(last_timing_ms=record["timing_ms"], lag_s=record["lag_s"])
-                    # Allow in-flight browsers time to fetch the preceding revision.
-                    if record.get("png", "").endswith("_r1.png"):
-                        retired.append((time.monotonic()+30, output / "overlays" / (record["id"] + "_r0.png")))
                     LOG.info("%s %s lag=%.2fs", record["id"], record["status"], record["lag_s"])
-                else:
+                    reproject_stale(cfg.max_reproject_per_cycle)
+                elif not reproject_stale(cfg.max_reproject_per_cycle):
                     state.set_runtime(busy=False, queue_length=0)
                     stop.wait(.05)
             sfm.matching.clear_cache()
@@ -330,6 +516,11 @@ def main(argv=None):
             return 0
         cfg = Config(**{k: getattr(args, k) for k in (
             "pattern", "port", "feature_type", "feature_process_size", "overlay_max_side", "backlog_policy", "max_lag_s")})
+        if args.assumed_agl and args.ground_alt is not None:
+            raise ValueError("--ground-alt 与 --assumed-agl 只能给一个")
+        if args.assumed_agl < 0:
+            raise ValueError("--assumed-agl 不可为负")
+        cfg.assumed_agl_m = float(args.assumed_agl)
         if cfg.feature_process_size < 64 or cfg.overlay_max_side < 2 or cfg.max_lag_s < 0:
             raise ValueError("特征尺寸至少 64，贴图尺寸至少 2，max-lag-s 不可为负")
         return run(args, cfg)

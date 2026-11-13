@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 import cv2
 import numpy as np
 
+from . import pair_geometry
+from .ground_model import GroundModel
 from .pose import Pose, Rel, R_wc_from_ypr, select_candidates
 
 LOG = logging.getLogger(__name__)
@@ -114,9 +116,14 @@ class Session:
         self.owner = threading.get_ident()
         self.data = None
         self.reference = None
-        self.ground_alt = ground_alt
-        self.ground_src = "argument" if ground_alt is not None else None
-        self.priors, self.exifs, self.cameras = {}, {}, {}
+        # Ground height on the reference ENU U axis. Unknown until a source provides it:
+        # --ground-alt, DJI relative altitude, --assumed-agl (provisional) or the image pairs.
+        self.ground = GroundModel(cfg.ground_window, cfg.reproject_tol_m, cfg.reproject_tol_frac,
+                                  cfg.ground_stable_pairs)
+        self._ground_argument = ground_alt      # geographic height from --ground-alt, converted on first ingest
+        self.mount = None                       # learned camera-frame offset (Bias.dR), set by the worker
+        self.priors, self.exifs, self.cameras, self.focals = {}, {}, {}, {}
+        self.track_yaw_ok = {}                  # name -> prior heading really is a flight direction
         self.done = []
         self.last_errors = []
         self.options = dict(processes=1, use_exif_size=False,
@@ -141,6 +148,43 @@ class Session:
     def _check_thread(self):
         if threading.get_ident() != self.owner:
             raise RuntimeError("OpenSfM 只能在唯一工作线程调用")
+
+    @property
+    def ground_alt(self):
+        return self.ground.value
+
+    @property
+    def ground_src(self):
+        return self.ground.src
+
+    def agl(self, name):
+        """Height above the CURRENT ground estimate; None while the scale is unknown."""
+        if not self.ground.known:
+            return None
+        return float(self.priors[name].C[2] - self.ground.value)
+
+    def footprint(self, name):
+        """(agl, gx, gy): ground size along the image x / y axes; None while the scale is unknown."""
+        agl = self.agl(name)
+        if agl is None or agl <= 0:
+            return None
+        d, focal = self.exifs[name], self.focals[name]
+        return agl, agl * d["width"] / focal, agl * d["height"] / focal
+
+    def _init_ground(self, g, relative, center):
+        """First available source wins; called for every image until the ground is known."""
+        if self.ground.known:
+            return
+        if self._ground_argument is not None:
+            # CLI altitude is geographic; the intersection plane uses reference ENU U.
+            self.ground.set_fixed(self.reference.to_topocentric(
+                self.reference.lat, self.reference.lon, self._ground_argument)[2], "argument_enu")
+        elif relative is not None:
+            self.ground.set_fixed(self.reference.to_topocentric(
+                g["latitude"], g["longitude"], g["altitude"] - relative)[2], "absolute_minus_relative")
+        elif self.cfg.assumed_agl_m > 0:
+            self.ground.set_assumed(center[2] - self.cfg.assumed_agl_m)
+        # Otherwise the ground stays unknown until an image pair provides it. Never invent a height.
 
     def ingest(self, path, capture_time=0):
         self._check_thread()
@@ -190,23 +234,14 @@ class Session:
             self.data.init_reference()
             self.reference = self.data.load_reference()
         center = np.asarray(self.reference.to_topocentric(g["latitude"], g["longitude"], g["altitude"]))
-        if self.ground_alt is None:
-            relative = d.get("relative_altitude")
-            altitude = g["altitude"] - (relative if relative is not None else 30.0)
-            self.ground_alt = float(self.reference.to_topocentric(g["latitude"], g["longitude"], altitude)[2])
-            self.ground_src = "absolute_minus_relative" if relative is not None else "gps_minus_30_assumed"
-        elif self.ground_src == "argument":
-            # CLI altitude is geographic; the intersection plane uses reference ENU U.
-            self.ground_alt = float(self.reference.to_topocentric(
-                self.reference.lat, self.reference.lon, self.ground_alt)[2])
-            self.ground_src = "argument_enu"
+        self._init_ground(g, d.get("relative_altitude"), center)
         shot_time = capture_time or d.get("capture_time") or time.time()
         if "opk" in d:
             opk = d["opk"]
             rotation = self.geometry.rotation_from_opk(*np.radians([opk[k] for k in ("omega", "phi", "kappa")]))
             src = "opk"
         else:
-            yaw = 0.0
+            yaw, track = 0.0, False
             if self.priors:
                 previous = min(self.priors.values(), key=lambda p: abs(p.capture_time - shot_time))
                 movement = center[:2] - previous.C[:2]
@@ -214,15 +249,18 @@ class Session:
                     movement = -movement
                 if np.linalg.norm(movement) > 0.1:
                     yaw = np.degrees(np.arctan2(movement[0], movement[1]))
+                    # Across a strip change the "movement" is the jump between strips, not a heading.
+                    track = abs(previous.capture_time - shot_time) <= self.cfg.strip_gap_s
                 else:
                     from .pose import ypr_from_R_wc
                     yaw = ypr_from_R_wc(previous.R)[0]
             rotation, src = R_wc_from_ypr(yaw, -90, 0), "nadir_assumed"
+            self.track_yaw_ok[name] = track
         camera = cams[d["camera"]]
         if camera.projection_type not in ("perspective", "brown", "radial", "simple_radial"):
             raise SkipImage("camera", "足迹暂不支持 " + camera.projection_type)
         focal = float(camera.get_K_in_pixel_coordinates(d["width"], d["height"])[0, 0])
-        height = float(center[2] - self.ground_alt)
+        height = float(center[2] - self.ground.value) if self.ground.known else 0.0   # 0 = unknown
         # OpenSfM stores DJI RTK coordinate standard deviations in metres.
         # Use the largest valid component rather than the generic DOP fallback.
         stds = []
@@ -239,10 +277,39 @@ class Session:
             gps_accuracy = self.cfg.gps_accuracy_m
         prior = Pose(center, rotation, height, height * min(d["width"], d["height"]) / focal,
                      shot_time, src, gps_accuracy)
-        self.priors[name], self.exifs[name] = prior, d
+        self.priors[name], self.exifs[name], self.focals[name] = prior, d, focal
         return name, d, prior, focal
 
-    def orient(self, name):
+    def _georeference_pair(self, rel, ref, name, p1, p2, cam1, cam2, inliers):
+        """Scale, ground height and absolute attitude of one pair (see pair_geometry.py)."""
+        index = np.asarray(inliers, dtype=np.int64).reshape(-1)
+        if rel.R is None or len(index) < self.cfg.min_rel_inliers:
+            index = np.arange(len(p1))          # two-view solver failed: the plane-induced candidates use all matches
+        rel.b_ref = np.asarray(cam1.pixel_bearing_many(p1[index]), dtype=float)
+        rel.b_new = np.asarray(cam2.pixel_bearing_many(p2[index]), dtype=float)
+        prior_ref, prior_new = self.priors[ref], self.priors[name]
+        R_ref, R_new = prior_ref.R, prior_new.R
+        if self.mount is not None:              # priors corrected by the learned mount offset
+            R_ref, R_new = self.mount @ R_ref, self.mount @ R_new
+        attitude = prior_ref.src == "opk" and prior_new.src == "opk"
+        options = {key: getattr(self.cfg, key) for key in (
+            "gps_rel_accuracy_m", "min_pair_baseline_m", "max_pair_scale_sigma", "min_parallax_deg",
+            "min_agl_m", "max_agl_m")}
+        geom = pair_geometry.estimate_pair_geometry(
+            rel.b_ref, rel.b_new, rel.R, rel.t, prior_ref.C, prior_new.C, options,
+            up_ref_prior=R_ref @ np.array([0.0, 0.0, 1.0]) if attitude else None,
+            R_rel_expected=R_new @ R_ref.T)
+        if not geom["ok"]:
+            self.last_errors.append(f"pair {ref}: {geom['reason']}")
+            geom = pair_geometry.similarity_geometry(rel.b_ref, rel.b_new, prior_ref.C, prior_new.C, options)
+        if geom["ok"]:
+            if geom["solver"] == "homography":  # ODM's two-view answer was not admissible on this flat scene
+                rel.R, rel.method = geom["R_rel"], "homography"
+            rel.geom = geom
+
+    def orient(self, name, yaw_hint=None, max_candidates=None):
+        """yaw_hint: image-up azimuth of a georeferenced neighbour (or None). max_candidates: limit the
+        references (1 = nearest capture time only) when the worker is behind; also skips the window."""
         self._check_thread()
         timing = {}
         self.last_errors = []
@@ -250,7 +317,10 @@ class Session:
         if not self.data.features_exist(name):
             self.features_processing.run_features_processing(self.data, [name], False)
         timing["features"] = (time.perf_counter() - start) * 1000
-        candidates = select_candidates(name, self.done, self.priors, self.cfg)
+        candidates = select_candidates(name, self.done, self.priors, self.cfg,
+                                       footprint=self.footprint(name), yaw_deg=yaw_hint)
+        if max_candidates:
+            candidates = candidates[:max_candidates]
         rels, win = [], None
         if candidates:
             start = time.perf_counter()
@@ -270,8 +340,12 @@ class Session:
                     p2 = self.data.load_features(name).points[ni, :2]
                     cam1 = self.cameras[self.exifs[ref]["camera"]]
                     cam2 = self.cameras[self.exifs[name]["camera"]]
-                    bh = np.linalg.norm(self.priors[ref].C[:2] - self.priors[name].C[:2]) / max(self.priors[name].H, 1e-6)
-                    if bh >= self.cfg.bh_min_rel:
+                    baseline = float(np.linalg.norm(self.priors[ref].C[:2] - self.priors[name].C[:2]))
+                    agl = self.agl(name)
+                    # B/H needs a height. While the scale is unknown decide on the metric baseline alone.
+                    general = baseline >= self.cfg.min_pair_baseline_m and (
+                        agl is None or baseline / max(agl, 1e-6) >= self.cfg.bh_min_rel)
+                    if general:
                         R, t, inliers, report = self.reconstruction.two_view_reconstruction_general(
                             p1, p2, cam1, cam2, config["five_point_algo_threshold"],
                             config["five_point_refine_rec_iterations"], config.get("five_point_reversal_check", False),
@@ -286,7 +360,10 @@ class Session:
                         expected = self.priors[name].R @ self.priors[ref].R.T
                         residual = cv2.Rodrigues(np.asarray(R))[0] @ expected.T
                         diagnostic = float(np.degrees(np.arccos(np.clip((np.trace(residual)-1)/2, -1, 1))))
-                    rels.append(Rel(ref, len(matches), len(inliers), method, R, t, diagnostic))
+                    rel = Rel(ref, len(matches), len(inliers), method, R, t, diagnostic)
+                    if general:
+                        self._georeference_pair(rel, ref, name, p1, p2, cam1, cam2, inliers)
+                    rels.append(rel)
                 except Exception as exc:
                     message = f"relative {ref}: {exc}"
                     self.last_errors.append(message)
@@ -294,7 +371,14 @@ class Session:
             timing["relative"] = (time.perf_counter() - start) * 1000
             window = [name] + candidates[:self.cfg.window_size - 1]
             span = max(np.linalg.norm(self.priors[n].C[:2] - self.priors[m].C[:2]) for n in window for m in window)
-            if span >= 1.0 and any(r.method in ("5_point", "plane_based") and r.n_inl >= self.cfg.min_rel_inliers for r in rels):
+            # A two-image window adds nothing to the pair solution above, and OpenSfM only bootstraps from
+            # pairs where >= 30 % of the matches are NOT explained by a pure rotation; narrow lenses over
+            # flat ground never pass that test. Without attitude metadata its alignment also assumes a
+            # perfectly nadir camera, which would disagree with the pair-based tiles.
+            attitude = self.priors[name].src == "opk"
+            if (not max_candidates and len(window) >= self.cfg.window_min_shots
+                    and (attitude or self.cfg.window_without_attitude) and span >= 1.0
+                    and any(r.method in ("5_point", "plane_based") and r.n_inl >= self.cfg.min_rel_inliers for r in rels)):
                 start = time.perf_counter()
                 try:
                     loaded = self.tracking.load_features(self.data, window)
