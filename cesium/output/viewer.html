@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesium 无人机影像叠加查看器</title>
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <script src="config.js"></script>
+    <style>
+        html,body,#cesiumContainer{width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+    </style>
+</head>
+<body>
+    <div id="cesiumContainer"></div>
+    <script>
+        var viewer = new Cesium.Viewer('cesiumContainer', {
+            animation:false,baseLayerPicker:false,fullscreenButton:false,
+            geocoder:false,homeButton:false,infoBox:false,sceneModePicker:false,
+            selectionIndicator:false,timeline:false,navigationHelpButton:false,
+            navigationInstructionsInitiallyVisible:false
+        });
+        viewer.scene.imageryLayers.remove(viewer.scene.imageryLayers.get(0));
+        viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
+        viewer.scene.imageryLayers.addImageryProvider(new Cesium.OpenStreetMapImageryProvider());
+
+        var cfg = window.OVERLAY_CONFIG || {};
+        var basePath = cfg.basePath || '';
+        var kmlFiles = cfg.kmlFiles || [];
+
+        function rotateImage(imgUrl, angleRad) {
+            return new Promise(function(resolve) {
+                var img = new Image();
+                img.onload = function() {
+                    var cosA = Math.abs(Math.cos(angleRad));
+                    var sinA = Math.abs(Math.sin(angleRad));
+                    var cw = img.width * cosA + img.height * sinA;
+                    var ch = img.width * sinA + img.height * cosA;
+                    var smallAngle = Math.abs(angleRad % (Math.PI / 2)) < 0.01;
+                    if (smallAngle) {
+                        var steps = Math.round(angleRad / (Math.PI / 2)) % 4;
+                        cw = (steps % 2 === 0) ? img.width : img.height;
+                        ch = (steps % 2 === 0) ? img.height : img.width;
+                    }
+                    var c = document.createElement('canvas');
+                    c.width = Math.ceil(cw);
+                    c.height = Math.ceil(ch);
+                    var ctx = c.getContext('2d');
+                    ctx.translate(c.width / 2, c.height / 2);
+                    ctx.rotate(angleRad);
+                    ctx.drawImage(img, -img.width / 2, -img.height / 2);
+                    resolve(c.toDataURL('image/png'));
+                };
+                img.src = imgUrl;
+            });
+        }
+
+        var minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+
+        Promise.all(kmlFiles.map(function(kmlName) {
+            return Cesium.Resource.fetchText({url: basePath + kmlName}).then(function(text) {
+                var doc = new DOMParser().parseFromString(text, 'application/xml');
+
+                var rotVal = doc.querySelector('Data[name="rotation_deg"] value');
+                var rotDeg = rotVal ? parseFloat(rotVal.textContent) : 0;
+                var angle = rotDeg * Math.PI / 180;
+
+                var coordsEl = doc.querySelector('LatLonQuad coordinates, gx\\:LatLonQuad coordinates')
+                    || doc.getElementsByTagName('coordinates')[0];
+                var raw = coordsEl.textContent.trim().split(/\s+/);
+                var lons = raw.map(function(s){return parseFloat(s.split(',')[0]);});
+                var lats = raw.map(function(s){return parseFloat(s.split(',')[1]);});
+                var w = Math.min(lons[0],lons[1],lons[2],lons[3]);
+                var e = Math.max(lons[0],lons[1],lons[2],lons[3]);
+                var s = Math.min(lats[0],lats[1],lats[2],lats[3]);
+                var n = Math.max(lats[0],lats[1],lats[2],lats[3]);
+
+                if(w<minLon)minLon=w; if(e>maxLon)maxLon=e;
+                if(s<minLat)minLat=s; if(n>maxLat)maxLat=n;
+
+                var hrefVal = doc.querySelector('Icon > href, Icon href');
+                var imgFile = hrefVal ? hrefVal.textContent.trim() : null;
+                var imgUrl = imgFile ? (basePath + imgFile) : null;
+                if (!imgUrl) return;
+
+                return rotateImage(imgUrl, angle).then(function(dataUrl) {
+                    viewer.imageryLayers.addImageryProvider(new Cesium.SingleTileImageryProvider({
+                        url: dataUrl,
+                        rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n)
+                    }));
+                });
+            });
+        })).then(function() {
+            if (isFinite(minLon)) {
+                viewer.camera.flyTo({
+                    destination: Cesium.Rectangle.fromDegrees(minLon, minLat, maxLon, maxLat)
+                });
+            }
+        }).catch(function(err){console.error(err);});
+    </script>
+</body>
+</html>
