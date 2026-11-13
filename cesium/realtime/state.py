@@ -40,7 +40,21 @@ class State:
             json.dump(body, stream, ensure_ascii=False, indent=2, allow_nan=False)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(str(temp), str(self.path))
+        # Windows readers (including antivirus/indexers) can briefly hold the
+        # destination without FILE_SHARE_DELETE. Keep the previous manifest
+        # intact and retry its atomic replacement for at most half a second.
+        deadline = time.monotonic() + .5
+        delay = .01
+        while True:
+            try:
+                os.replace(str(temp), str(self.path))
+                break
+            except PermissionError:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise
+                time.sleep(min(delay, remaining))
+                delay = min(delay * 2, .1)
 
     def publish(self, item):
         """Publish the latest revision; complete=False marks work needing resume."""
@@ -53,6 +67,7 @@ class State:
             previous = self._items.get(record["id"])
             if previous and record.get("rev", 0) < previous.get("rev", 0):
                 raise ValueError("overlay revision cannot go backwards")
+            previous_items, previous_sources, previous_seq = self._items.copy(), self._sources.copy(), self._seq
             self._seq += 1
             record["seq"] = self._seq
             record.setdefault("updated_at", time.time())
@@ -65,7 +80,13 @@ class State:
                     "complete": record["complete"],
                     "capture_time": record.get("capture_time"),
                 }
-            self._save()
+            try:
+                self._save()
+            except Exception:
+                # API readers must only see durable publications. A failed
+                # replacement must not advance their cursor or dedupe sources.
+                self._items, self._sources, self._seq = previous_items, previous_sources, previous_seq
+                raise
             return copy.deepcopy(record)
 
     def snapshot_since(self, since=0):

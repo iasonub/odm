@@ -1,8 +1,10 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 from realtime.state import State
 
@@ -63,6 +65,42 @@ class StateTests(unittest.TestCase):
         self.assertIsNone(self.state.status()["ground_spread_m"])
         self.assertEqual(self.state.status()["last_timing_ms"], {"warp": 2.0})
         json.dumps(self.state.status(), allow_nan=False)
+
+    def test_transient_manifest_lock_retries_atomic_replace(self):
+        replace = os.replace
+        calls = []
+        def temporarily_locked(source, destination):
+            calls.append((source, destination))
+            if len(calls) == 1:
+                raise PermissionError("manifest temporarily open without share-delete")
+            return replace(source, destination)
+        with patch("realtime.state.os.replace", side_effect=temporarily_locked), \
+                patch("realtime.state.time.sleep") as sleep:
+            published = self.state.publish(dict(id="one", rev=0, status="waiting_scale"))
+        self.assertEqual(len(calls), 2)
+        sleep.assert_called_once_with(.01)
+        saved = json.loads(self.state.path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["items"], [published])
+        self.assertFalse(self.state.path.with_suffix(".json.tmp").exists())
+
+    def test_persistent_manifest_lock_rolls_back_memory_cursor_and_sources(self):
+        self.state.publish(dict(id="one", rev=0, source_key="one.JPG", fingerprint={"sha1": "old"}))
+        before = self.state.snapshot_since()
+        sources = self.state.source_records()
+        manifest = self.state.path.read_bytes()
+        with patch("realtime.state.os.replace", side_effect=PermissionError("locked")) as replace, \
+                patch("realtime.state.time.monotonic", side_effect=[0., 0., .1, .3, .5]), \
+                patch("realtime.state.time.sleep") as sleep:
+            with self.assertRaises(PermissionError):
+                self.state.publish(dict(id="two", rev=1, source_key="two.JPG", fingerprint={"sha1": "new"}))
+        self.assertEqual(replace.call_count, 4)
+        self.assertLessEqual(sum(call.args[0] for call in sleep.call_args_list), .5)
+        self.assertEqual(self.state.snapshot_since(), before)
+        self.assertEqual(self.state.source_records(), sources)
+        self.assertEqual(self.state.path.read_bytes(), manifest)
+        # The failed publication neither consumes a sequence nor prevents a retry.
+        published = self.state.publish(dict(id="two", rev=1, source_key="two.JPG", fingerprint={"sha1": "new"}))
+        self.assertEqual(published["seq"], 2)
 
     def test_concurrent_publish_atomic_manifest(self):
         threads = [threading.Thread(target=self.state.publish,

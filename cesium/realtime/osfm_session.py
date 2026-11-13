@@ -172,14 +172,14 @@ class Session:
         return agl, agl * d["width"] / focal, agl * d["height"] / focal
 
     def _init_ground(self, g, relative, center):
-        """First available source wins; called for every image until the ground is known."""
-        if self.ground.known:
+        """Keep fixed sources; allow measured relative altitude to replace estimates."""
+        if self.ground.fixed:
             return
         if self._ground_argument is not None:
             # CLI altitude is geographic; the intersection plane uses reference ENU U.
             self.ground.set_fixed(self.reference.to_topocentric(
                 self.reference.lat, self.reference.lon, self._ground_argument)[2], "argument_enu")
-        elif relative is not None:
+        elif relative is not None and np.isfinite(relative) and relative > 0:
             self.ground.set_fixed(self.reference.to_topocentric(
                 g["latitude"], g["longitude"], g["altitude"] - relative)[2], "absolute_minus_relative")
         elif self.cfg.assumed_agl_m > 0:
@@ -302,10 +302,10 @@ class Session:
         if not geom["ok"]:
             self.last_errors.append(f"pair {ref}: {geom['reason']}")
             geom = pair_geometry.similarity_geometry(rel.b_ref, rel.b_new, prior_ref.C, prior_new.C, options)
+        rel.geom = geom
         if geom["ok"]:
             if geom["solver"] == "homography":  # ODM's two-view answer was not admissible on this flat scene
                 rel.R, rel.method = geom["R_rel"], "homography"
-            rel.geom = geom
 
     def orient(self, name, yaw_hint=None, max_candidates=None):
         """yaw_hint: image-up azimuth of a georeferenced neighbour (or None). max_candidates: limit the

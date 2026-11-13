@@ -5,6 +5,7 @@ from collections import deque
 from dataclasses import asdict
 import json
 import logging
+import math
 import os
 from pathlib import Path
 import queue
@@ -13,11 +14,32 @@ import sys
 import threading
 import time
 import traceback
+import zipfile
 
 from .config import Config
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger(__name__)
+
+
+def save_pair_bearings(path, ref, b_ref, b_new):
+    """Replace the optional seam cache only after the complete archive is durable."""
+    import numpy as np
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".npz.tmp")
+    try:
+        with temporary.open("wb") as stream:
+            np.savez_compressed(stream, ref=ref, b_ref=b_ref, b_new=b_new)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(str(temporary), str(path))
+    finally:
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            LOG.warning("像对缓存临时文件暂时无法清理：%s", temporary)
 
 
 def parser():
@@ -114,6 +136,7 @@ def run(args, cfg):
     import numpy as np
     from .footprint import footprint_enu, warp_to_geographic, read_image, write_png, FootprintError
     from .ground_model import GroundModel
+    from .pair_geometry import ground_points
     from .pose import (Pose, ypr_from_R_wc, pose_delta, decide_ex, settle_pair, update_bias, rotation_angle,
                        PRIOR_LIKE)
     from .osfm_session import Session, SkipImage
@@ -179,6 +202,53 @@ def run(args, cfg):
             retired = []
             ready.set()
 
+            def refresh_seam(name):
+                """Measure the two PNGs with their own published poses and ground planes."""
+                tile = tiles[name]
+                record = tile["record"]
+                pair = tile.get("seam_pair")
+                if pair is None and not tile.get("seam_cache_failed"):
+                    pair_path = work / "pairs" / (Path(name).stem + ".npz")
+                    if pair_path.is_file():
+                        try:
+                            with np.load(pair_path, allow_pickle=False) as data:
+                                ref = str(data["ref"].item())
+                                b_ref = np.asarray(data["b_ref"], dtype=float)
+                                b_new = np.asarray(data["b_new"], dtype=float)
+                            if (b_ref.ndim != 2 or b_ref.shape[1] != 3 or b_new.shape != b_ref.shape
+                                    or not np.all(np.isfinite(b_ref)) or not np.all(np.isfinite(b_new))):
+                                raise ValueError("invalid bearing arrays")
+                            pair = (ref, b_ref, b_new)
+                            tile["seam_pair"] = pair
+                        except (OSError, ValueError, KeyError, EOFError, zipfile.BadZipFile) as exc:
+                            tile["seam_cache_failed"] = True
+                            record.pop("seam", None)
+                            record["msg"] = record.get("msg", "") + "; 接缝缓存读取失败: " + str(exc)
+                            LOG.warning("接缝缓存读取失败，保留影像 %s: %s", name, exc)
+                            return True
+                if pair is None:
+                    return False
+                ref, b_ref, b_new = pair
+                other = tiles.get(ref)
+                seam = None
+                if other and tile["drawn"] is not None and other["drawn"] is not None:
+                    a, b = other["drawn"], tile["drawn"]
+                    g1, ok1 = ground_points(a.R, a.C, other["ground_used"], b_ref)
+                    g2, ok2 = ground_points(b.R, b.C, tile["ground_used"], b_new)
+                    errors = np.linalg.norm(g1 - g2, axis=1)
+                    errors = errors[ok1 & ok2 & np.isfinite(errors)]
+                    if len(errors):
+                        seam = dict(ref=ref, median_m=float(np.median(errors)),
+                                    p90_m=float(np.percentile(errors, 90)), max_m=float(errors.max()),
+                                    n=len(errors), ground_ref=other["ground_used"],
+                                    ground_new=tile["ground_used"], measurement="published_tiles")
+                changed = record.get("seam") != seam
+                if seam is None:
+                    record.pop("seam", None)
+                else:
+                    record["seam"] = seam
+                return changed
+
             def save_session():
                 original.update(ground_alt=args.ground_alt, ground_alt_enu=sfm.ground.value,
                                 ground_src=sfm.ground.src, ground_model=sfm.ground.to_json(), config=asdict(cfg))
@@ -203,7 +273,7 @@ def run(args, cfg):
                 image, rectangle, size = warp_to_geographic(read_image(path), ll, cfg.overlay_max_side)
                 filename = record["id"] + "_r" + str(record["rev"]) + ".png"
                 write_png(output / "overlays" / filename, image)
-                record.update(png="/output/live/" + session_id + "/overlays/" + filename,
+                rendered = dict(png="/output/live/" + session_id + "/overlays/" + filename,
                               rect=list(rectangle), tile_size=list(size),
                               quad=[[float(ll[k][1]), float(ll[k][0])] for k in ("ll", "lr", "ur", "ul")],
                               pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R),
@@ -217,7 +287,11 @@ def run(args, cfg):
                           {"ll": (w, s), "lr": (e, s), "ur": (e, n), "ul": (w, n)},
                           {"rotation_deg": 0, "image_size": str(size[0]) + "x" + str(size[1])}, mode="box")
                 os.replace(str(kml_temp), str(kml_path))
-                record["kml"] = "/output/live/" + session_id + "/kml/" + record["id"] + ".kml"
+                # Preserve the old record until both artifacts have been written.
+                # In particular a KML error must not publish a new PNG/pose while
+                # the tile's drawn pose still describes the preceding revision.
+                rendered["kml"] = "/output/live/" + session_id + "/kml/" + record["id"] + ".kml"
+                record.update(rendered)
                 record["timing_ms"]["warp"] = (time.perf_counter() - start) * 1000
 
             def publish_tile(name, draw=True):
@@ -225,23 +299,51 @@ def run(args, cfg):
                 tile = tiles[name]
                 record, pose = tile["record"], corrected[name]
                 previous_png, previous_rev = record.get("png"), record.get("rev", 0)
-                record["rev"] = previous_rev + 1
-                if draw and sfm.ground.known:
-                    try:
+                previous_record = copy.deepcopy(record)
+                previous_drawn = {key: tile[key] for key in ("drawn", "ground_used", "settled")}
+                try:
+                    record["rev"] = previous_rev + 1
+                    if draw and sfm.ground.known:
                         render(record, name, tile["prior"], pose.C, pose.R, tile["focal"], tile["path"])
-                    except Exception:
-                        record["rev"] = previous_rev          # nothing was published under the new number
-                        raise
-                    tile.update(drawn=pose, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
-                    if name in redraw:
-                        redraw.remove(name)
-                # A guessed pose without a picture is shown as "waiting", whatever the guess is called.
-                waiting = not record.get("png") and tile["pose_status"] in PRIOR_LIKE
-                record["status"] = "waiting_scale" if waiting else tile["pose_status"]
-                state.publish(record)
-                # Allow in-flight browsers time to fetch the preceding revision.
+                        tile.update(drawn=pose, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
+                    # A guessed pose without a picture is shown as "waiting", whatever the guess is called.
+                    waiting = not record.get("png") and tile["pose_status"] in PRIOR_LIKE
+                    record["status"] = "waiting_scale" if waiting else tile["pose_status"]
+                    refresh_seam(name)
+                    state.publish(record)
+                except Exception:
+                    # Keep aliases held by the pending job and tiles in sync.
+                    record.clear()
+                    record.update(previous_record)
+                    tile.update(previous_drawn)
+                    raise
+                if draw and sfm.ground.known and name in redraw:
+                    redraw.remove(name)
+                # The current tile is committed. Later diagnostic errors must
+                # never send it through the orientation rollback path.
                 if previous_png and previous_png != record.get("png"):
                     retired.append((time.monotonic()+30, output / "overlays" / Path(previous_png).name))
+                # A reference redraw changes the measured seam of its dependants, too.
+                for other_name, other in tiles.items():
+                    seam_ref = other.get("seam_pair", (other["record"].get("seam", {}).get("ref"),))[0]
+                    if other_name != name and seam_ref == name:
+                        refreshed = False
+                        try:
+                            changed = refresh_seam(other_name)
+                            refreshed = True
+                            if changed:
+                                other["record"]["rev"] += 1
+                                state.publish(other["record"])
+                        except Exception as exc:
+                            if not refreshed:
+                                other["record"].pop("seam", None)
+                            other["record"]["msg"] = other["record"].get("msg", "") + "; 接缝更新失败: " + str(exc)
+                            other["record"]["rev"] += 1
+                            try:
+                                state.publish(other["record"])
+                            except Exception:
+                                LOG.exception("接缝诊断暂时无法发布 %s", other_name)
+                            LOG.warning("接缝更新失败，保留已发布贴图 %s: %s", name, exc)
 
             def reproject_stale(limit):
                 """(Re)draw at most `limit` tiles and return how many were drawn.
@@ -263,14 +365,18 @@ def run(args, cfg):
                     if tile is None:
                         continue
                     agl = float(corrected[name].C[2] - sfm.ground.value)
+                    if not forced and tile.get("failed_ground") == sfm.ground.value:
+                        continue
                     if not forced and (tile["settled"] or not sfm.ground.stale(tile["ground_used"], agl)):
                         continue
                     try:
                         publish_tile(name)
-                    except FootprintError as exc:
+                    except (FootprintError, OSError) as exc:
                         # Not retried until the ground moves again.
-                        tile["ground_used"], tile["settled"] = sfm.ground.value, sfm.ground.reliable
+                        tile["failed_ground"] = sfm.ground.value
                         tile["record"]["msg"] = tile["record"].get("msg", "") + "; 重投影失败: " + str(exc)
+                        tile["record"]["rev"] += 1
+                        state.publish(tile["record"])
                     drawn += 1
                 return drawn
 
@@ -294,11 +400,12 @@ def run(args, cfg):
                 return bias if prior.src == "opk" or sfm.track_yaw_ok.get(name) else None
 
             def pair_summary(geom):
-                if not isinstance(geom, dict) or not geom.get("ok"):
+                if not isinstance(geom, dict):
                     return {}
-                keys = ("solver", "up_src", "agl_new", "baseline_m", "scale_sigma", "tilt_new_deg",
-                        "plane_inlier_ratio", "parallax_deg")
-                return {"geom": {key: geom[key] for key in keys if key in geom}}
+                # Keep failures and scalar diagnostics; rotation arrays stay in memory.
+                return {"geom": {key: value for key, value in geom.items()
+                                 if isinstance(value, (str, bool, int, float, list))
+                                 and (not isinstance(value, float) or math.isfinite(value))}}
 
             while not stop.is_set() or not incoming.empty() or jobs:
                 while retired and retired[0][0] <= time.monotonic():
@@ -412,8 +519,15 @@ def run(args, cfg):
                         if settled["ground_pairs"]:
                             record["ground_pairs"] = settled["ground_pairs"]
                             save_session()
-                        if settled["seam"]:
-                            record["seam"] = settled["seam"]
+                        if used is not None and used.b_ref is not None:
+                            tile["seam_pair"] = (used.ref, used.b_ref, used.b_new)
+                            tile.pop("seam_cache_failed", None)
+                            try:
+                                save_pair_bearings(work / "pairs" / (Path(name).stem + ".npz"),
+                                                   used.ref, used.b_ref, used.b_new)
+                            except OSError as exc:
+                                record["msg"] += "; 接缝缓存保存失败: " + str(exc)
+                                LOG.warning("接缝缓存保存失败，保留本次定向 %s: %s", name, exc)
                         tile["pose_status"] = status
                         record["complete"] = True
                         record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
@@ -518,8 +632,10 @@ def main(argv=None):
             "pattern", "port", "feature_type", "feature_process_size", "overlay_max_side", "backlog_policy", "max_lag_s")})
         if args.assumed_agl and args.ground_alt is not None:
             raise ValueError("--ground-alt 与 --assumed-agl 只能给一个")
-        if args.assumed_agl < 0:
+        if not math.isfinite(args.assumed_agl) or args.assumed_agl < 0:
             raise ValueError("--assumed-agl 不可为负")
+        if args.ground_alt is not None and not math.isfinite(args.ground_alt):
+            raise ValueError("--ground-alt 必须为有限数值")
         cfg.assumed_agl_m = float(args.assumed_agl)
         if cfg.feature_process_size < 64 or cfg.overlay_max_side < 2 or cfg.max_lag_s < 0:
             raise ValueError("特征尺寸至少 64，贴图尺寸至少 2，max-lag-s 不可为负")

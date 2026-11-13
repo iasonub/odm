@@ -31,7 +31,7 @@ def distribution(values):
 def seam_summary(items):
     # These are distributions of per-frame summaries, not pooled point errors.
     seams = [item["seam"] for item in items if isinstance(item.get("seam"), dict)]
-    return {key: distribution(seam.get(key) for seam in seams) for key in ("median_m", "p90_m")}
+    return {key: distribution(seam.get(key) for seam in seams) for key in ("median_m", "p90_m", "max_m")}
 
 
 def summarize(manifest, session=None):
