@@ -41,6 +41,10 @@ GPS 纬度 33.3222649，经度 120.2977469，高度 142.737 m。
 `win32env.bat` 设置 VIRTUAL_ENV、PATH、GDAL/PROJ 路径；我们的启动器调用它后运行项目模块。
 `SuperBuild/install/bin/opensfm/opensfm`、`opendm/context.py` 全部存在。
 实际 numpy 2.3.2、OpenCV 4.12.0；没有执行 pip install，也没有修改 ODM 源码。
+完整运行时核验：Python 3.12.9、SciPy 1.16.1、Pillow 11.3.0、pyproj 3.7.1、
+ExifRead 3.5.1、PyYAML 6.0.2、networkx 3.6.1。lxml 不在该安装包中，实时流程使用标准库 XML。
+GPU 为 NVIDIA GeForce RTX 4070 Laptop GPU，驱动 617.42；OpenSfM `pypopsift` 与
+`pyfeatures.dspsift` 绑定可导入。OpenCV 未构建 `xfeatures2d`，SURF 不可用。
 
 验证命令（在 `cesium`）：`run_live.bat --selftest`，退出码 0，输出 `SELFTEST OK`。
 已成功导入 `pymap`、`pygeometry`、`pysfm` 和所有要求的 Python 模块。

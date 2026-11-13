@@ -8,8 +8,8 @@ class Config:
     stable_polls: int = 2
     write_timeout_s: float = 30.0
     gps_accuracy_m: float = 3.0
-    feature_type: str = "HAHOG"
-    feature_process_size: int = 1024
+    feature_type: str = "AKAZE"
+    feature_process_size: int = 1600
     feature_min_frames: int = 4000
     k_candidates: int = 5
     window_size: int = 6

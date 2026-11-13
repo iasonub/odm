@@ -4,99 +4,219 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cesium 无人机影像叠加查看器</title>
+    <link rel="icon" href="data:,">
     <script src="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Cesium.js"></script>
     <link href="https://cesium.com/downloads/cesiumjs/releases/1.117/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
     <script src="config.js"></script>
     <style>
         html,body,#cesiumContainer{width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+        #status{position:absolute;top:12px;left:12px;z-index:10;max-width:75vw;padding:9px 12px;
+            background:rgba(15,23,42,.85);color:#fff;border-radius:5px;font:14px/1.5 sans-serif}
+        #status[data-error="true"]{background:rgba(145,35,35,.95)}
     </style>
 </head>
 <body>
     <div id="cesiumContainer"></div>
+    <div id="status" role="status">正在加载地图…</div>
     <script>
+    (function () {
+        'use strict';
+        var statusNode = document.getElementById('status');
+        function showStatus(text, error) {
+            statusNode.textContent = text;
+            statusNode.dataset.error = error ? 'true' : 'false';
+        }
+        if (location.protocol === 'file:') {
+            showStatus('请先启动 HTTP 服务，再打开 http://127.0.0.1:8080/output/viewer.html。不能直接双击本文件。', true);
+            return;
+        }
+        if (!window.Cesium) {
+            showStatus('Cesium 加载失败，请检查网络能否访问 cesium.com，或按 README 配置本地 Cesium。', true);
+            return;
+        }
         var viewer = new Cesium.Viewer('cesiumContainer', {
+            baseLayer: false,
             animation:false,baseLayerPicker:false,fullscreenButton:false,
             geocoder:false,homeButton:false,infoBox:false,sceneModePicker:false,
             selectionIndicator:false,timeline:false,navigationHelpButton:false,
-            navigationInstructionsInitiallyVisible:false
+            navigationInstructionsInitiallyVisible:false,
+            terrainProvider: new Cesium.EllipsoidTerrainProvider()
         });
-        viewer.scene.imageryLayers.remove(viewer.scene.imageryLayers.get(0));
-        viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider();
-        viewer.scene.imageryLayers.addImageryProvider(new Cesium.OpenStreetMapImageryProvider());
+        var baseProvider = new Cesium.OpenStreetMapImageryProvider({maximumLevel: 19});
+        baseProvider.errorEvent.addEventListener(function () {
+            showStatus('OSM 底图加载失败，请检查网络；已加载的航拍图仍可查看。', true);
+        });
+        viewer.imageryLayers.addImageryProvider(baseProvider);
 
         var cfg = window.OVERLAY_CONFIG || {};
-        var basePath = cfg.basePath || '';
-        var kmlFiles = cfg.kmlFiles || [];
+        var liveCfg = Object.assign({enabled:false, apiUrl:'/api/overlays', pollMs:1000,
+            maxLayers:60, follow:false}, cfg.live || {});
+        liveCfg.maxLayers = Math.max(1, Number(liveCfg.maxLayers) || 60);
+        liveCfg.pollMs = Math.max(100, Number(liveCfg.pollMs) || 1000);
+        var LIVE = liveCfg.enabled || new URLSearchParams(location.search).has('live');
 
-        function rotateImage(imgUrl, angleRad) {
-            return new Promise(function(resolve) {
+        function rotateImage(imgUrl, angleRad, maxSide) {
+            return new Promise(function(resolve, reject) {
                 var img = new Image();
                 img.onload = function() {
                     var cosA = Math.abs(Math.cos(angleRad));
                     var sinA = Math.abs(Math.sin(angleRad));
-                    var cw = img.width * cosA + img.height * sinA;
-                    var ch = img.width * sinA + img.height * cosA;
+                    var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    var width = img.width * scale, height = img.height * scale;
+                    var cw = width * cosA + height * sinA;
+                    var ch = width * sinA + height * cosA;
                     var smallAngle = Math.abs(angleRad % (Math.PI / 2)) < 0.01;
                     if (smallAngle) {
                         var steps = Math.round(angleRad / (Math.PI / 2)) % 4;
-                        cw = (steps % 2 === 0) ? img.width : img.height;
-                        ch = (steps % 2 === 0) ? img.height : img.width;
+                        cw = (steps % 2 === 0) ? width : height;
+                        ch = (steps % 2 === 0) ? height : width;
                     }
                     var c = document.createElement('canvas');
-                    c.width = Math.ceil(cw);
-                    c.height = Math.ceil(ch);
+                    c.width = Math.ceil(cw); c.height = Math.ceil(ch);
                     var ctx = c.getContext('2d');
                     ctx.translate(c.width / 2, c.height / 2);
                     ctx.rotate(angleRad);
-                    ctx.drawImage(img, -img.width / 2, -img.height / 2);
-                    resolve(c.toDataURL('image/png'));
+                    ctx.drawImage(img, -width / 2, -height / 2, width, height);
+                    try { resolve(c.toDataURL('image/png')); }
+                    catch (error) { reject(error); }
                 };
+                img.onerror = function () { reject(new Error('图片加载失败：' + imgUrl)); };
+                img.crossOrigin = 'anonymous';
                 img.src = imgUrl;
             });
         }
 
-        var minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
-
-        Promise.all(kmlFiles.map(function(kmlName) {
-            return Cesium.Resource.fetchText({url: basePath + kmlName}).then(function(text) {
-                var doc = new DOMParser().parseFromString(text, 'application/xml');
-
-                var rotVal = doc.querySelector('Data[name="rotation_deg"] value');
-                var rotDeg = rotVal ? parseFloat(rotVal.textContent) : 0;
-                var angle = rotDeg * Math.PI / 180;
-
-                var coordsEl = doc.querySelector('LatLonQuad coordinates, gx\\:LatLonQuad coordinates')
-                    || doc.getElementsByTagName('coordinates')[0];
-                var raw = coordsEl.textContent.trim().split(/\s+/);
-                var lons = raw.map(function(s){return parseFloat(s.split(',')[0]);});
-                var lats = raw.map(function(s){return parseFloat(s.split(',')[1]);});
-                var w = Math.min(lons[0],lons[1],lons[2],lons[3]);
-                var e = Math.max(lons[0],lons[1],lons[2],lons[3]);
-                var s = Math.min(lats[0],lats[1],lats[2],lats[3]);
-                var n = Math.max(lats[0],lats[1],lats[2],lats[3]);
-
-                if(w<minLon)minLon=w; if(e>maxLon)maxLon=e;
-                if(s<minLat)minLat=s; if(n>maxLat)maxLat=n;
-
-                var hrefVal = doc.querySelector('Icon > href, Icon href');
-                var imgFile = hrefVal ? hrefVal.textContent.trim() : null;
-                var imgUrl = imgFile ? (basePath + imgFile) : null;
-                if (!imgUrl) return;
-
-                return rotateImage(imgUrl, angle).then(function(dataUrl) {
-                    viewer.imageryLayers.addImageryProvider(new Cesium.SingleTileImageryProvider({
-                        url: dataUrl,
-                        rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n)
-                    }));
+        if (!LIVE) {
+            var basePath = cfg.basePath || '';
+            var kmlFiles = cfg.kmlFiles || [];
+            var minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+            Promise.all(kmlFiles.map(function(kmlName) {
+                return Cesium.Resource.fetchText({url: basePath + kmlName}).then(function(text) {
+                    var doc = new DOMParser().parseFromString(text, 'application/xml');
+                    var rotVal = doc.querySelector('Data[name="rotation_deg"] value');
+                    var rotDeg = rotVal ? parseFloat(rotVal.textContent) : 0;
+                    var coordsEl = doc.querySelector('LatLonQuad coordinates, gx\\:LatLonQuad coordinates')
+                        || doc.getElementsByTagName('coordinates')[0];
+                    if (!coordsEl) throw new Error('KML 缺少四角坐标：' + kmlName);
+                    var raw = coordsEl.textContent.trim().split(/\s+/);
+                    var lons = raw.map(function(s){return parseFloat(s.split(',')[0]);});
+                    var lats = raw.map(function(s){return parseFloat(s.split(',')[1]);});
+                    var w = Math.min.apply(null, lons), e = Math.max.apply(null, lons);
+                    var s = Math.min.apply(null, lats), n = Math.max.apply(null, lats);
+                    if (![w, s, e, n].every(Number.isFinite)) throw new Error('KML 坐标无效：' + kmlName);
+                    minLon = Math.min(minLon, w); maxLon = Math.max(maxLon, e);
+                    minLat = Math.min(minLat, s); maxLat = Math.max(maxLat, n);
+                    var hrefVal = doc.querySelector('Icon > href, Icon href');
+                    var imgFile = hrefVal ? hrefVal.textContent.trim() : null;
+                    if (!imgFile) return;
+                    return rotateImage(basePath + imgFile, rotDeg * Math.PI / 180, cfg.staticMaxSide || 4096)
+                        .then(function(dataUrl) {
+                            return Cesium.SingleTileImageryProvider.fromUrl(dataUrl, {
+                                rectangle: Cesium.Rectangle.fromDegrees(w, s, e, n)
+                            });
+                        }).then(function(provider) { viewer.imageryLayers.addImageryProvider(provider); });
                 });
-            });
-        })).then(function() {
-            if (isFinite(minLon)) {
-                viewer.camera.flyTo({
+            })).then(function() {
+                if (isFinite(minLon)) viewer.camera.flyTo({
                     destination: Cesium.Rectangle.fromDegrees(minLon, minLat, maxLon, maxLat)
                 });
+                showStatus('静态模式 · ' + kmlFiles.length + ' 张影像');
+            }).catch(function(err) { console.error(err); showStatus(err.message, true); });
+            return;
+        }
+
+        var layers = new Map(), since = 0, flown = false, session = null;
+        function removeAll() {
+            layers.forEach(function(value) { viewer.imageryLayers.remove(value.layer, true); });
+            layers.clear(); since = 0; flown = false;
+        }
+        function upsert(item, attempt) {
+            attempt = attempt || 0;
+            var old = layers.get(item.id);
+            if (!attempt && old && old.rev >= item.rev) return;
+            if (!Array.isArray(item.rect) || item.rect.length !== 4 || !item.rect.every(Number.isFinite) ||
+                !Array.isArray(item.tile_size) || item.tile_size.length !== 2 ||
+                !item.tile_size.every(function(n) { return Number.isFinite(n) && n > 0; })) {
+                throw new Error('贴图坐标或尺寸无效：' + item.id);
             }
-        }).catch(function(err){console.error(err);});
+            var rect = Cesium.Rectangle.fromDegrees.apply(null, item.rect);
+            var url = item.png + (attempt ? (item.png.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now() : '');
+            var provider = new Cesium.SingleTileImageryProvider({
+                url: url, rectangle: rect, tileWidth: item.tile_size[0], tileHeight: item.tile_size[1]
+            });
+            var layer = viewer.imageryLayers.addImageryProvider(provider);
+            var entry = {layer:layer, rev:item.rev, seq:item.seq, bounds:item.rect};
+            layers.set(item.id, entry);
+            if (old) viewer.imageryLayers.remove(old.layer, true);
+            var retryScheduled = false;
+            provider.errorEvent.addEventListener(function () {
+                if (layers.get(item.id) !== entry || retryScheduled) return;
+                if (attempt >= 3) {
+                    showStatus('贴图加载失败（已重试 3 次）：' + item.id, true);
+                    return;
+                }
+                retryScheduled = true;
+                setTimeout(function () {
+                    if (layers.get(item.id) === entry) upsert(item, attempt + 1);
+                }, 500 * (attempt + 1));
+            });
+            if (liveCfg.follow && !attempt) {
+                viewer.camera.flyTo({destination:rect}); flown = true;
+            }
+        }
+        function enforceCap() {
+            var entries = Array.from(layers.entries()).sort(function(a,b) {return a[1].seq-b[1].seq;});
+            while (entries.length > liveCfg.maxLayers) {
+                var entry = entries.shift();
+                viewer.imageryLayers.remove(entry[1].layer, true);
+                layers.delete(entry[0]);
+            }
+        }
+        function poll() {
+            var controller = new AbortController();
+            var timeout = setTimeout(function () {controller.abort();}, 10000);
+            fetch(liveCfg.apiUrl + (liveCfg.apiUrl.indexOf('?') < 0 ? '?' : '&') + 'since=' + since,
+                {cache:'no-store', signal:controller.signal})
+                .then(function(response) {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return response.json();
+                }).then(function(data) {
+                    if (session !== null && session !== data.session) {
+                        removeAll(); session = data.session;
+                        showStatus('会话已切换，正在读取新会话…');
+                        return;
+                    }
+                    session = data.session;
+                    data.items.sort(function(a,b) {return a.seq-b.seq;}).forEach(function(item) {
+                        if (item.png) upsert(item);
+                        since = Math.max(since, item.seq);
+                        enforceCap();
+                    });
+                    // A full refresh can evict the first records in this response. Frame an
+                    // image that survived the cap, otherwise the camera points at an empty area.
+                    if (!flown && layers.size) {
+                        var bounds = [Infinity, Infinity, -Infinity, -Infinity];
+                        layers.forEach(function(entry) {
+                            bounds[0] = Math.min(bounds[0], entry.bounds[0]);
+                            bounds[1] = Math.min(bounds[1], entry.bounds[1]);
+                            bounds[2] = Math.max(bounds[2], entry.bounds[2]);
+                            bounds[3] = Math.max(bounds[3], entry.bounds[3]);
+                        });
+                        viewer.camera.flyTo({destination:Cesium.Rectangle.fromDegrees.apply(null, bounds)});
+                        flown = true;
+                    }
+                    since = Math.max(since, data.server_seq || 0);
+                    showStatus('实时模式 · ' + layers.size + '/' + liveCfg.maxLayers + ' 个图层 · ' +
+                        '序号 ' + since + (layers.size ? '' : ' · 等待影像'));
+                }).catch(function(error) {
+                    console.warn('poll failed', error);
+                    showStatus('连接暂时中断，正在重试：' + error.message, true);
+                }).finally(function() {
+                    clearTimeout(timeout); setTimeout(poll, liveCfg.pollMs);
+                });
+        }
+        poll();
+    }());
     </script>
 </body>
 </html>

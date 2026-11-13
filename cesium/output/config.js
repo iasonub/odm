@@ -7,5 +7,13 @@ window.OVERLAY_CONFIG = {
     kmlFiles: [
         'DJI_20230720175812_0001_V.kml',
         'DJI_20230720175814_0002_V.kml'
-    ]
+    ],
+    staticMaxSide: 4096,
+    live: {
+        enabled: false,
+        apiUrl: '/api/overlays',
+        pollMs: 1000,
+        maxLayers: 60,
+        follow: false
+    }
 };
