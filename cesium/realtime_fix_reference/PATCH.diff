@@ -1,0 +1,889 @@
+--- a/realtime/pose.py
++++ b/realtime/pose.py
+@@ -5,6 +5,16 @@
+ import cv2
+ import numpy as np
+ 
++from .pair_geometry import seam_closing_ground, seam_error
++
++PRIOR_LIKE = ("waiting_scale", "prior", "prior_bias", "prior_backlog")
++GEOREFERENCED = ("sfm_window", "pair_aligned", "pair_similarity")
++
++
++def is_georeferenced(status):
++    """True when the attitude comes from image geometry + GPS, not from a guess or a chain of guesses."""
++    return isinstance(status, str) and (status in GEOREFERENCED or status.endswith("_ref"))
++
+ 
+ @dataclass
+ class Pose:
+@@ -30,6 +40,9 @@
+     R: object
+     t: object = None
+     angle_deg: object = None
++    geom: object = None      # pair_geometry result (dict) or None; never serialised
++    b_ref: object = None     # inlier bearings in the reference / new image, (N, 3)
++    b_new: object = None
+ 
+ 
+ @dataclass
+@@ -85,39 +98,64 @@
+     else:
+         R = R_wc_from_ypr(last_track_yaw or 0.0, -90.0, 0.0)
+         source = "nadir_assumed"
+-    return C, R, float(C[2] - ground_alt), source
++    return C, R, (float(C[2] - ground_alt) if ground_alt is not None else 0.0), source
+ 
+ 
+ def baseline_ratio(ref, new):
+     return float(np.linalg.norm(ref.C[:2] - new.C[:2]) / max(new.H, 1e-6))
+ 
+ 
+-def select_candidates(new, done, poses, cfg):
+-    """Keep the nearest capture time, then useful baselines and adjacent strips."""
++def overlap_fraction(delta_en, yaw_deg, gx, gy):
++    """Area overlap of two equal footprints whose centres differ by delta_en (east, north).
++
++    gx / gy are the ground sizes along the image x (width) / y (height) axes and yaw is the
++    azimuth of the image-up axis, so forward and side overlap use the correct side of the frame.
++    """
++    y = np.radians(yaw_deg)
++    up = np.array([np.sin(y), np.cos(y)])
++    right = np.array([np.cos(y), -np.sin(y)])
++    ox = max(0.0, 1.0 - abs(float(delta_en @ right)) / max(gx, 1e-6))
++    oy = max(0.0, 1.0 - abs(float(delta_en @ up)) / max(gy, 1e-6))
++    return ox * oy
++
++
++def select_candidates(new, done, poses, cfg, footprint=None, yaw_deg=None):
++    """Keep the nearest capture time, then frames that really overlap.
++
++    footprint = (agl, gx, gy) in metres for the CURRENT ground estimate, or None while the scale is
++    unknown. With an unknown scale nothing is excluded on the basis of a guessed footprint: the
++    nearest frames are matched and the matcher decides. yaw_deg is the image-up azimuth when it is
++    trustworthy (aligned neighbour or attitude metadata), else None.
++    """
+     current = poses[new]
+     eligible = [im for im in done[-cfg.search_last_n:] if im != new and im in poses]
+     if not eligible or cfg.k_candidates <= 0:
+         return []
+     # Arrival order need not equal capture order. Ties favor the latest arrival.
+     previous = min(reversed(eligible), key=lambda im: abs(poses[im].capture_time - current.capture_time))
+-    out = [previous]
+-    scored = []
++    out, scored = [previous], []
+     for im in reversed(eligible):
+-        other = poses[im]
+-        baseline = float(np.linalg.norm(other.C[:2] - current.C[:2]))
+-        if 1.0 - baseline / max(current.Gs, 1e-6) < cfg.min_overlap:
+-            continue
+-        ratio = baseline / max(current.H, 1e-6)
+-        gap = abs(other.capture_time - current.capture_time)
+-        if cfg.bh_min <= ratio <= cfg.bh_max:
+-            scored.append((abs(ratio - cfg.bh_target), gap, im))
+-        elif gap > cfg.strip_gap_s:
+-            scored.append((ratio + 1.0, gap, im))
+-    for _, _, im in sorted(scored):
++        if im == previous:
++            continue
++        delta = poses[im].C[:2] - current.C[:2]
++        baseline = float(np.linalg.norm(delta))
++        if footprint is None:
++            if baseline <= cfg.unknown_scale_max_dist_m:
++                scored.append(((1, baseline), im))
++            continue
++        agl, gx, gy = footprint
++        if yaw_deg is None:
++            overlap = max(0.0, 1.0 - baseline / max(gx, gy, 1e-6))
++        else:
++            overlap = overlap_fraction(delta, yaw_deg, gx, gy)
++        if overlap < cfg.min_overlap:
++            continue
++        ratio = baseline / max(agl, 1e-6)
++        scored.append(((0 if cfg.bh_min <= ratio <= cfg.bh_max else 1, abs(ratio - cfg.bh_target)), im))
++    for _, im in sorted(scored, key=lambda item: item[0]):
+         if len(out) >= cfg.k_candidates:
+             break
+-        if im not in out:
+-            out.append(im)
++        out.append(im)
+     return out
+ 
+ 
+@@ -145,17 +183,51 @@
+     return R if R.shape == (3, 3) else cv2.Rodrigues(R.reshape(3))[0]
+ 
+ 
+-def decide(prior, win, rel, bias, corrected, cfg, priors=None, now=None):
+-    """sfm_window -> relative_chain -> rotation_only -> prior_bias -> prior.
++def absolute_pose_ok(C, R, cfg):
++    """Gate for a pose that does not lean on the prior attitude: valid rotation, near-nadir."""
++    C, R = np.asarray(C), np.asarray(R)
++    if C.shape != (3,) or R.shape != (3, 3) or not np.all(np.isfinite(C)) or not np.all(np.isfinite(R)):
++        return False
++    if not np.allclose(R @ R.T, np.eye(3), atol=1e-5) or not np.isclose(np.linalg.det(R), 1, atol=1e-5):
++        return False
++    return angle(R[2], [0.0, 0.0, -1.0]) <= cfg.max_abs_tilt_deg
++
++
++def _gate(prior, C, R, cfg):
++    # With real attitude metadata the prior is evidence, so keep the conservative comparison.
++    # Without it the prior heading/tilt is only "nadir + track direction": comparing against that
++    # guess would reject correct solutions (crab angle, hard-mounted tilted camera, first frame).
++    return pose_ok(prior, C, R, cfg) if prior.src == "opk" else absolute_pose_ok(C, R, cfg)
+ 
+-    Every correction, including a cached bias, passes the same pose gate.
+-    Relative translations have no metric scale: transfer only the reference
+-    correction to the new GPS center as required by the streaming design.
++
++def decide_ex(prior, win, rel, bias, corrected, cfg, priors=None, now=None):
++    """sfm_window -> pair_aligned -> pair_similarity -> relative_chain -> rotation_only -> prior_bias -> prior.
++
++    Returns (status, C, R, used_rel). used_rel is the Rel whose matches justify the pose (None for
++    prior-like results); the caller uses its inlier bearings for the seam-closing ground estimate.
+     """
+     now = time.time() if now is None else now
+-    if win and pose_ok(prior, win["C"], win["R_wc"], cfg):
+-        return "sfm_window", np.asarray(win["C"]), np.asarray(win["R_wc"])
++    with_bearings = sorted((r for r in rel if r.b_ref is not None and r.method in ("5_point", "plane_based", "homography")),
++                           key=lambda r: r.n_inl, reverse=True)
++    if win and _gate(prior, win["C"], win["R_wc"], cfg):
++        return "sfm_window", np.asarray(win["C"]), np.asarray(win["R_wc"]), (with_bearings[0] if with_bearings else None)
++    # Georeferenced pair: attitude from relative orientation + the two GPS fixes; the position stays on
++    # GPS. Prefer the admissible pair closest in capture time: every image is then oriented in the same
++    # role (as the NEW image of the pair with its predecessor), so a systematic bias of the relative
++    # orientation (e.g. un-modelled lens distortion) cancels between neighbouring tiles.
+     priors = {} if priors is None else priors
++    def _time_gap(r):
++        return abs(priors[r.ref].capture_time - prior.capture_time) if r.ref in priors else float("inf")
++    geoms = sorted((r for r in rel if isinstance(r.geom, dict) and r.geom.get("ok")),
++                   key=lambda r: (_time_gap(r), -r.n_inl))
++    for r in geoms:
++        if r.geom.get("solver") == "similarity":
++            status, R = "pair_similarity", R_wc_from_ypr(r.geom["yaw_new"], -90.0, 0.0)
++        else:
++            status, R = "pair_aligned", np.asarray(r.geom["R_wc_new"], dtype=float)
++        C = prior.C.copy()
++        if _gate(prior, C, R, cfg):
++            return status, C, R, r
+     usable = sorted((r for r in rel if r.R is not None and r.n_inl >= cfg.min_rel_inliers
+                      and r.n_inl / max(r.n_matches, 1) >= getattr(cfg, "min_rel_inlier_ratio", 0.2)),
+                     key=lambda r: (r.n_inl, r.n_inl / max(r.n_matches, 1)), reverse=True)
+@@ -164,19 +236,75 @@
+             continue
+         R = _rel_rotation(r) @ corrected[r.ref].R
+         C = prior.C + corrected[r.ref].C - priors[r.ref].C
+-        if pose_ok(prior, C, R, cfg):
+-            return "relative_chain", C, R
++        if _gate(prior, C, R, cfg):
++            return "relative_chain", C, R, r
+     for r in usable:
+         if r.method != "rotation_only" or r.ref not in corrected:
+             continue
+         R = _rel_rotation(r) @ corrected[r.ref].R
+-        if pose_ok(prior, prior.C, R, cfg):
+-            return "rotation_only", prior.C.copy(), R
++        if _gate(prior, prior.C, R, cfg):
++            return "rotation_only", prior.C.copy(), R, None
+     if bias and 0 <= now - bias.updated_at <= cfg.bias_max_age_s:
+         C, R = prior.C + bias.dC, bias.dR @ prior.R
+-        if pose_ok(prior, C, R, cfg):
+-            return "prior_bias", C, R
+-    return "prior", prior.C.copy(), prior.R.copy()
++        if _gate(prior, C, R, cfg):
++            return "prior_bias", C, R, None
++    return "prior", prior.C.copy(), prior.R.copy(), None
++
++
++def decide(prior, win, rel, bias, corrected, cfg, priors=None, now=None):
++    """Backward-compatible wrapper: (status, C, R)."""
++    return decide_ex(prior, win, rel, bias, corrected, cfg, priors=priors, now=now)[:3]
++
++
++def _pair_ref_rotation(geom):
++    if geom.get("solver") == "similarity":
++        return R_wc_from_ypr(geom["yaw_ref"], -90.0, 0.0)
++    return np.asarray(geom["R_wc_ref"], dtype=float)
++
++
++def settle_pair(status, C, R, used, rels, corrected, priors, statuses, ground, cfg):
++    """Bookkeeping after decide_ex() for a georeferenced result. Pure (no I/O), so it is unit-tested.
++
++    1. Every matched reference that is not georeferenced yet (still on its prior, or chained from
++       one) takes the attitude its own pair implies for it. This is how the first image of a
++       flight / of a strip gets a heading and a tilt.
++    2. The ground model is fed, for every georeferenced reference, with the height that closes the
++       seam between the two poses that are actually going to be rendered.
++    3. The seam error against the reference that justified the pose is measured (QA).
++    `statuses` maps image name -> last published status. Mutates `corrected` and `ground`.
++    Returns dict(realigned={name: new_status}, ground_pairs=[dict], seam=dict|None).
++    """
++    out = dict(realigned={}, ground_pairs=[], seam=None)
++    if status not in GEOREFERENCED:
++        return out
++    C, R = np.asarray(C, dtype=float), np.asarray(R, dtype=float)
++    pairs = [r for r in rels if r.b_ref is not None and r.ref in corrected and isinstance(r.geom, dict) and r.geom.get("ok")]
++    for r in pairs:
++        if is_georeferenced(statuses.get(r.ref)) or r.ref in out["realigned"] or r.ref not in priors:
++            continue
++        p, R_ref = priors[r.ref], _pair_ref_rotation(r.geom)
++        if _gate(p, p.C, R_ref, cfg):
++            corrected[r.ref] = Pose(p.C, R_ref, p.H, p.Gs, p.capture_time, p.src, p.gps_accuracy_m)
++            out["realigned"][r.ref] = ("pair_similarity_ref" if r.geom.get("solver") == "similarity"
++                                       else "pair_aligned_ref")
++    for r in pairs:
++        if not is_georeferenced(statuses.get(r.ref)) and r.ref not in out["realigned"]:
++            continue                                     # that tile's pose is still a guess
++        ref_pose = corrected[r.ref]
++        closing = seam_closing_ground(ref_pose.R, ref_pose.C, R, C, r.b_ref, r.b_new)
++        if closing is None or closing["n"] < cfg.min_rel_inliers:
++            continue
++        agl = float(C[2] - closing["ground_alt"])
++        if cfg.min_agl_m <= agl <= cfg.max_agl_m:
++            ground.observe(closing["ground_alt"])
++            out["ground_pairs"].append(dict(ref=r.ref, ground_alt_enu=closing["ground_alt"], agl_m=agl,
++                                            n=closing["n"], across_m=closing["across_m"], spread_m=closing["spread_m"]))
++    if ground.known and used is not None and used.b_ref is not None and used.ref in corrected:
++        ref_pose = corrected[used.ref]
++        seam = seam_error(ref_pose.R, ref_pose.C, R, C, ground.value, used.b_ref, used.b_new)
++        if seam["n"] > 0:                                # never publish inf/NaN: the state file is JSON
++            out["seam"] = dict(ref=used.ref, median_m=seam["median"], p90_m=seam["p90"], n=seam["n"])
++    return out
+ 
+ 
+ def update_bias(bias, prior, C, R, now=None, alpha=0.3):
+--- a/realtime/config.py
++++ b/realtime/config.py
+@@ -17,7 +17,7 @@
+     bh_target: float = 0.3
+     bh_max: float = 0.5
+     bh_min_rel: float = 0.12
+-    min_overlap: float = 0.5
++    min_overlap: float = 0.2          # AREA overlap of the two footprints (was 0.5 of the short side)
+     strip_gap_s: float = 20.0
+     search_last_n: int = 300
+     min_rel_inliers: int = 30
+@@ -32,3 +32,23 @@
+     max_lag_s: float = 5.0
+     publish_prior_first: bool = True
+     port: int = 8080
++    # --- scale / ground height -----------------------------------------------------------------
++    assumed_agl_m: float = 0.0        # optional planned flight height; 0 = make no assumption
++    ground_window: int = 25           # running median over this many pair estimates
++    ground_stable_pairs: int = 5     # pairs before the estimate counts as settled
++    reproject_tol_m: float = 0.5      # re-render a tile when the ground moved by more than
++    reproject_tol_frac: float = 0.01  # max(reproject_tol_m, reproject_tol_frac * AGL)
++    reproject_last_n: int = 60        # only the newest unsettled tiles are re-rendered when the ground moves
++    max_reproject_per_cycle: int = 3
++    # --- pair geometry (relative orientation + two GPS fixes) ----------------------------------
++    gps_rel_accuracy_m: float = 0.5   # frame-to-frame GPS noise, not the absolute accuracy
++    min_pair_baseline_m: float = 5.0
++    max_pair_scale_sigma: float = 0.08
++    min_parallax_deg: float = 2.0
++    max_abs_tilt_deg: float = 25.0
++    max_agl_m: float = 3000.0
++    unknown_scale_max_dist_m: float = 400.0
++    # --- window reconstruction -----------------------------------------------------------------
++    backlog_skip_factor: float = 3.0  # lag > factor * max_lag_s: no matching at all; in between: previous frame only
++    window_min_shots: int = 3
++    window_without_attitude: bool = False
+--- a/realtime/osfm_session.py
++++ b/realtime/osfm_session.py
+@@ -10,6 +10,8 @@
+ import cv2
+ import numpy as np
+ 
++from . import pair_geometry
++from .ground_model import GroundModel
+ from .pose import Pose, Rel, R_wc_from_ypr, select_candidates
+ 
+ LOG = logging.getLogger(__name__)
+@@ -114,9 +116,14 @@
+         self.owner = threading.get_ident()
+         self.data = None
+         self.reference = None
+-        self.ground_alt = ground_alt
+-        self.ground_src = "argument" if ground_alt is not None else None
+-        self.priors, self.exifs, self.cameras = {}, {}, {}
++        # Ground height on the reference ENU U axis. Unknown until a source provides it:
++        # --ground-alt, DJI relative altitude, --assumed-agl (provisional) or the image pairs.
++        self.ground = GroundModel(cfg.ground_window, cfg.reproject_tol_m, cfg.reproject_tol_frac,
++                                  cfg.ground_stable_pairs)
++        self._ground_argument = ground_alt      # geographic height from --ground-alt, converted on first ingest
++        self.mount = None                       # learned camera-frame offset (Bias.dR), set by the worker
++        self.priors, self.exifs, self.cameras, self.focals = {}, {}, {}, {}
++        self.track_yaw_ok = {}                  # name -> prior heading really is a flight direction
+         self.done = []
+         self.last_errors = []
+         self.options = dict(processes=1, use_exif_size=False,
+@@ -142,6 +149,43 @@
+         if threading.get_ident() != self.owner:
+             raise RuntimeError("OpenSfM 只能在唯一工作线程调用")
+ 
++    @property
++    def ground_alt(self):
++        return self.ground.value
++
++    @property
++    def ground_src(self):
++        return self.ground.src
++
++    def agl(self, name):
++        """Height above the CURRENT ground estimate; None while the scale is unknown."""
++        if not self.ground.known:
++            return None
++        return float(self.priors[name].C[2] - self.ground.value)
++
++    def footprint(self, name):
++        """(agl, gx, gy): ground size along the image x / y axes; None while the scale is unknown."""
++        agl = self.agl(name)
++        if agl is None or agl <= 0:
++            return None
++        d, focal = self.exifs[name], self.focals[name]
++        return agl, agl * d["width"] / focal, agl * d["height"] / focal
++
++    def _init_ground(self, g, relative, center):
++        """First available source wins; called for every image until the ground is known."""
++        if self.ground.known:
++            return
++        if self._ground_argument is not None:
++            # CLI altitude is geographic; the intersection plane uses reference ENU U.
++            self.ground.set_fixed(self.reference.to_topocentric(
++                self.reference.lat, self.reference.lon, self._ground_argument)[2], "argument_enu")
++        elif relative is not None:
++            self.ground.set_fixed(self.reference.to_topocentric(
++                g["latitude"], g["longitude"], g["altitude"] - relative)[2], "absolute_minus_relative")
++        elif self.cfg.assumed_agl_m > 0:
++            self.ground.set_assumed(center[2] - self.cfg.assumed_agl_m)
++        # Otherwise the ground stays unknown until an image pair provides it. Never invent a height.
++
+     def ingest(self, path, capture_time=0):
+         self._check_thread()
+         path = Path(path).resolve()
+@@ -190,23 +234,14 @@
+             self.data.init_reference()
+             self.reference = self.data.load_reference()
+         center = np.asarray(self.reference.to_topocentric(g["latitude"], g["longitude"], g["altitude"]))
+-        if self.ground_alt is None:
+-            relative = d.get("relative_altitude")
+-            altitude = g["altitude"] - (relative if relative is not None else 30.0)
+-            self.ground_alt = float(self.reference.to_topocentric(g["latitude"], g["longitude"], altitude)[2])
+-            self.ground_src = "absolute_minus_relative" if relative is not None else "gps_minus_30_assumed"
+-        elif self.ground_src == "argument":
+-            # CLI altitude is geographic; the intersection plane uses reference ENU U.
+-            self.ground_alt = float(self.reference.to_topocentric(
+-                self.reference.lat, self.reference.lon, self.ground_alt)[2])
+-            self.ground_src = "argument_enu"
++        self._init_ground(g, d.get("relative_altitude"), center)
+         shot_time = capture_time or d.get("capture_time") or time.time()
+         if "opk" in d:
+             opk = d["opk"]
+             rotation = self.geometry.rotation_from_opk(*np.radians([opk[k] for k in ("omega", "phi", "kappa")]))
+             src = "opk"
+         else:
+-            yaw = 0.0
++            yaw, track = 0.0, False
+             if self.priors:
+                 previous = min(self.priors.values(), key=lambda p: abs(p.capture_time - shot_time))
+                 movement = center[:2] - previous.C[:2]
+@@ -214,15 +249,18 @@
+                     movement = -movement
+                 if np.linalg.norm(movement) > 0.1:
+                     yaw = np.degrees(np.arctan2(movement[0], movement[1]))
++                    # Across a strip change the "movement" is the jump between strips, not a heading.
++                    track = abs(previous.capture_time - shot_time) <= self.cfg.strip_gap_s
+                 else:
+                     from .pose import ypr_from_R_wc
+                     yaw = ypr_from_R_wc(previous.R)[0]
+             rotation, src = R_wc_from_ypr(yaw, -90, 0), "nadir_assumed"
++            self.track_yaw_ok[name] = track
+         camera = cams[d["camera"]]
+         if camera.projection_type not in ("perspective", "brown", "radial", "simple_radial"):
+             raise SkipImage("camera", "足迹暂不支持 " + camera.projection_type)
+         focal = float(camera.get_K_in_pixel_coordinates(d["width"], d["height"])[0, 0])
+-        height = float(center[2] - self.ground_alt)
++        height = float(center[2] - self.ground.value) if self.ground.known else 0.0   # 0 = unknown
+         # OpenSfM stores DJI RTK coordinate standard deviations in metres.
+         # Use the largest valid component rather than the generic DOP fallback.
+         stds = []
+@@ -239,10 +277,39 @@
+             gps_accuracy = self.cfg.gps_accuracy_m
+         prior = Pose(center, rotation, height, height * min(d["width"], d["height"]) / focal,
+                      shot_time, src, gps_accuracy)
+-        self.priors[name], self.exifs[name] = prior, d
++        self.priors[name], self.exifs[name], self.focals[name] = prior, d, focal
+         return name, d, prior, focal
+ 
+-    def orient(self, name):
++    def _georeference_pair(self, rel, ref, name, p1, p2, cam1, cam2, inliers):
++        """Scale, ground height and absolute attitude of one pair (see pair_geometry.py)."""
++        index = np.asarray(inliers, dtype=np.int64).reshape(-1)
++        if rel.R is None or len(index) < self.cfg.min_rel_inliers:
++            index = np.arange(len(p1))          # two-view solver failed: the plane-induced candidates use all matches
++        rel.b_ref = np.asarray(cam1.pixel_bearing_many(p1[index]), dtype=float)
++        rel.b_new = np.asarray(cam2.pixel_bearing_many(p2[index]), dtype=float)
++        prior_ref, prior_new = self.priors[ref], self.priors[name]
++        R_ref, R_new = prior_ref.R, prior_new.R
++        if self.mount is not None:              # priors corrected by the learned mount offset
++            R_ref, R_new = self.mount @ R_ref, self.mount @ R_new
++        attitude = prior_ref.src == "opk" and prior_new.src == "opk"
++        options = {key: getattr(self.cfg, key) for key in (
++            "gps_rel_accuracy_m", "min_pair_baseline_m", "max_pair_scale_sigma", "min_parallax_deg",
++            "min_agl_m", "max_agl_m")}
++        geom = pair_geometry.estimate_pair_geometry(
++            rel.b_ref, rel.b_new, rel.R, rel.t, prior_ref.C, prior_new.C, options,
++            up_ref_prior=R_ref @ np.array([0.0, 0.0, 1.0]) if attitude else None,
++            R_rel_expected=R_new @ R_ref.T)
++        if not geom["ok"]:
++            self.last_errors.append(f"pair {ref}: {geom['reason']}")
++            geom = pair_geometry.similarity_geometry(rel.b_ref, rel.b_new, prior_ref.C, prior_new.C, options)
++        if geom["ok"]:
++            if geom["solver"] == "homography":  # ODM's two-view answer was not admissible on this flat scene
++                rel.R, rel.method = geom["R_rel"], "homography"
++            rel.geom = geom
++
++    def orient(self, name, yaw_hint=None, max_candidates=None):
++        """yaw_hint: image-up azimuth of a georeferenced neighbour (or None). max_candidates: limit the
++        references (1 = nearest capture time only) when the worker is behind; also skips the window."""
+         self._check_thread()
+         timing = {}
+         self.last_errors = []
+@@ -250,7 +317,10 @@
+         if not self.data.features_exist(name):
+             self.features_processing.run_features_processing(self.data, [name], False)
+         timing["features"] = (time.perf_counter() - start) * 1000
+-        candidates = select_candidates(name, self.done, self.priors, self.cfg)
++        candidates = select_candidates(name, self.done, self.priors, self.cfg,
++                                       footprint=self.footprint(name), yaw_deg=yaw_hint)
++        if max_candidates:
++            candidates = candidates[:max_candidates]
+         rels, win = [], None
+         if candidates:
+             start = time.perf_counter()
+@@ -270,8 +340,12 @@
+                     p2 = self.data.load_features(name).points[ni, :2]
+                     cam1 = self.cameras[self.exifs[ref]["camera"]]
+                     cam2 = self.cameras[self.exifs[name]["camera"]]
+-                    bh = np.linalg.norm(self.priors[ref].C[:2] - self.priors[name].C[:2]) / max(self.priors[name].H, 1e-6)
+-                    if bh >= self.cfg.bh_min_rel:
++                    baseline = float(np.linalg.norm(self.priors[ref].C[:2] - self.priors[name].C[:2]))
++                    agl = self.agl(name)
++                    # B/H needs a height. While the scale is unknown decide on the metric baseline alone.
++                    general = baseline >= self.cfg.min_pair_baseline_m and (
++                        agl is None or baseline / max(agl, 1e-6) >= self.cfg.bh_min_rel)
++                    if general:
+                         R, t, inliers, report = self.reconstruction.two_view_reconstruction_general(
+                             p1, p2, cam1, cam2, config["five_point_algo_threshold"],
+                             config["five_point_refine_rec_iterations"], config.get("five_point_reversal_check", False),
+@@ -286,7 +360,10 @@
+                         expected = self.priors[name].R @ self.priors[ref].R.T
+                         residual = cv2.Rodrigues(np.asarray(R))[0] @ expected.T
+                         diagnostic = float(np.degrees(np.arccos(np.clip((np.trace(residual)-1)/2, -1, 1))))
+-                    rels.append(Rel(ref, len(matches), len(inliers), method, R, t, diagnostic))
++                    rel = Rel(ref, len(matches), len(inliers), method, R, t, diagnostic)
++                    if general:
++                        self._georeference_pair(rel, ref, name, p1, p2, cam1, cam2, inliers)
++                    rels.append(rel)
+                 except Exception as exc:
+                     message = f"relative {ref}: {exc}"
+                     self.last_errors.append(message)
+@@ -294,7 +371,14 @@
+             timing["relative"] = (time.perf_counter() - start) * 1000
+             window = [name] + candidates[:self.cfg.window_size - 1]
+             span = max(np.linalg.norm(self.priors[n].C[:2] - self.priors[m].C[:2]) for n in window for m in window)
+-            if span >= 1.0 and any(r.method in ("5_point", "plane_based") and r.n_inl >= self.cfg.min_rel_inliers for r in rels):
++            # A two-image window adds nothing to the pair solution above, and OpenSfM only bootstraps from
++            # pairs where >= 30 % of the matches are NOT explained by a pure rotation; narrow lenses over
++            # flat ground never pass that test. Without attitude metadata its alignment also assumes a
++            # perfectly nadir camera, which would disagree with the pair-based tiles.
++            attitude = self.priors[name].src == "opk"
++            if (not max_candidates and len(window) >= self.cfg.window_min_shots
++                    and (attitude or self.cfg.window_without_attitude) and span >= 1.0
++                    and any(r.method in ("5_point", "plane_based") and r.n_inl >= self.cfg.min_rel_inliers for r in rels)):
+                 start = time.perf_counter()
+                 try:
+                     loaded = self.tracking.load_features(self.data, window)
+--- a/realtime/live_mosaic.py
++++ b/realtime/live_mosaic.py
+@@ -24,7 +24,9 @@
+     p = argparse.ArgumentParser(description="逐张 OpenSfM 定向及 Cesium 实时贴图")
+     p.add_argument("--odm-root")
+     p.add_argument("--watch", default=str(ROOT.parent / "incoming"))
+-    p.add_argument("--ground-alt", type=float)
++    p.add_argument("--ground-alt", type=float, help="地面高程（米，与照片 GPS 高度同一基准）；给定后不再自动估计")
++    p.add_argument("--assumed-agl", type=float, default=0.0,
++                   help="计划航高（米，相对地面）。只在影像推算出地面高程之前临时使用；不给则先不贴图")
+     p.add_argument("--session")
+     p.add_argument("--resume", action="store_true")
+     p.add_argument("--selftest", action="store_true")
+@@ -39,8 +41,11 @@
+     return p
+ 
+ 
+-def restore_work(state, sfm, work, watcher):
+-    """Restore completed references and in-flight jobs from durable image copies."""
++def restore_work(state, sfm, work, watcher, tiles, order):
++    """Restore completed references and in-flight jobs from durable image copies.
++
++    `tiles` / `order` receive every restored image so that it can be re-drawn when the ground moves.
++    """
+     from .pose import Pose
+ 
+     corrected, jobs, warnings = {}, deque(), []
+@@ -72,8 +77,17 @@
+             pose = saved.get("pose", {})
+             corrected[name] = Pose(pose.get("C", prior.C), pose.get("R_wc", prior.R),
+                                    prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
++            record = copy.deepcopy(saved)
++            drawn = bool(saved.get("png"))
++            status = saved.get("status", "prior")
++            tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
++                               initial=(corrected[name], "prior" if status == "waiting_scale" else status),
++                               pose_status="prior" if status == "waiting_scale" else status,
++                               drawn=corrected[name] if drawn else None,
++                               ground_used=saved.get("ground_alt_enu") if drawn else None,
++                               settled=drawn and bool(saved.get("ground_settled")))
++            order.append(name)
+             if not complete:
+-                record = copy.deepcopy(saved)
+                 record["resumed_at"] = time.time()
+                 record["msg"] = record.get("msg", "") + "; 从工作副本恢复未完成任务"
+                 watcher.mark_seen(saved.get("source_key"), saved.get("fingerprint"))
+@@ -99,7 +113,9 @@
+ def run(args, cfg):
+     import numpy as np
+     from .footprint import footprint_enu, warp_to_geographic, read_image, write_png, FootprintError
+-    from .pose import Pose, ypr_from_R_wc, pose_delta, decide, update_bias
++    from .ground_model import GroundModel
++    from .pose import (Pose, ypr_from_R_wc, pose_delta, decide_ex, settle_pair, update_bias, rotation_angle,
++                       PRIOR_LIKE)
+     from .osfm_session import Session, SkipImage
+     from .state import State
+     from .watcher import Watcher, copy_event
+@@ -125,6 +141,8 @@
+             if "--" + key.replace("_", "-") in args.explicit_options and getattr(cfg, key) != saved:
+                 raise ValueError("恢复 session 不能更改特征配置：" + key)
+             setattr(cfg, key, saved)
++        if original.get("ground_src") == "gps_minus_30_assumed":
++            raise ValueError("该 session 由旧版本生成：地面高程是“首张 GPS 高度减 30 米”的假设值，贴图尺度不可信。请新建 session 重新处理")
+         if args.ground_alt is None:
+             args.ground_alt = original.get("ground_alt")
+         elif original.get("ground_alt") != args.ground_alt:
+@@ -141,15 +159,35 @@
+     def worker():
+         try:
+             sfm = Session(work / "opensfm", cfg, args.ground_alt)
+-            if args.resume and original.get("ground_alt_enu") is not None:
+-                sfm.ground_alt = original["ground_alt_enu"]
+-                sfm.ground_src = original["ground_src"]
+-            corrected, jobs = restore_work(state, sfm, work, watcher)
++            if args.resume and original.get("ground_model"):
++                restored = GroundModel.from_json(original["ground_model"], window=cfg.ground_window,
++                                                 tol_m=cfg.reproject_tol_m, tol_frac=cfg.reproject_tol_frac,
++                                                 stable_pairs=cfg.ground_stable_pairs)
++                if restored.known:
++                    sfm.ground = restored
++            elif args.resume and original.get("ground_src") in GroundModel.FIXED:
++                sfm.ground.set_fixed(original["ground_alt_enu"], original["ground_src"])
++            # name -> dict(record, prior, focal, path,
++            #              initial=(Pose, status) shown before orientation, pose_status=status of corrected[name],
++            #              drawn=Pose of the PNG on disk or None, ground_used, settled)
++            tiles, order = {}, []
++            redraw = deque()                 # tiles to (re)draw whatever their age: new attitude / never drawn
++            corrected, jobs = restore_work(state, sfm, work, watcher, tiles, order)
++            redraw.extend(name for name in order if not tiles[name]["record"].get("png"))
+             state.set_runtime(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
+             bias = None
+             retired = []
+             ready.set()
+ 
++            def save_session():
++                original.update(ground_alt=args.ground_alt, ground_alt_enu=sfm.ground.value,
++                                ground_src=sfm.ground.src, ground_model=sfm.ground.to_json(), config=asdict(cfg))
++                temporary = options_path.with_suffix(".tmp")
++                temporary.write_text(json.dumps(original, indent=2), encoding="utf-8")
++                os.replace(str(temporary), str(options_path))
++                state.set_runtime(ground_src=sfm.ground.src, ground_alt_enu=sfm.ground.value,
++                                  ground_pairs=len(sfm.ground.samples), ground_spread_m=sfm.ground.spread())
++
+             def pose_record(prior, C, R):
+                 lat, lon, alt = sfm.reference.to_lla(*C)
+                 yaw, pitch, roll = ypr_from_R_wc(R)
+@@ -168,7 +206,9 @@
+                 record.update(png="/output/live/" + session_id + "/overlays/" + filename,
+                               rect=list(rectangle), tile_size=list(size),
+                               quad=[[float(ll[k][1]), float(ll[k][0])] for k in ("ll", "lr", "ur", "ul")],
+-                              pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R))
++                              pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R),
++                              ground_alt_enu=float(sfm.ground.value), ground_src=sfm.ground.src,
++                              ground_settled=bool(sfm.ground.reliable), agl_m=float(C[2] - sfm.ground.value))
+                 w, s, e, n = rectangle
+                 kml_path = output / "kml" / (record["id"] + ".kml")
+                 kml_temp = kml_path.with_suffix(".kml.tmp")
+@@ -180,6 +220,86 @@
+                 record["kml"] = "/output/live/" + session_id + "/kml/" + record["id"] + ".kml"
+                 record["timing_ms"]["warp"] = (time.perf_counter() - start) * 1000
+ 
++            def publish_tile(name, draw=True):
++                """Publish the current pose of one image; draw it when the ground height is known."""
++                tile = tiles[name]
++                record, pose = tile["record"], corrected[name]
++                previous_png, previous_rev = record.get("png"), record.get("rev", 0)
++                record["rev"] = previous_rev + 1
++                if draw and sfm.ground.known:
++                    try:
++                        render(record, name, tile["prior"], pose.C, pose.R, tile["focal"], tile["path"])
++                    except Exception:
++                        record["rev"] = previous_rev          # nothing was published under the new number
++                        raise
++                    tile.update(drawn=pose, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
++                    if name in redraw:
++                        redraw.remove(name)
++                # A guessed pose without a picture is shown as "waiting", whatever the guess is called.
++                waiting = not record.get("png") and tile["pose_status"] in PRIOR_LIKE
++                record["status"] = "waiting_scale" if waiting else tile["pose_status"]
++                state.publish(record)
++                # Allow in-flight browsers time to fetch the preceding revision.
++                if previous_png and previous_png != record.get("png"):
++                    retired.append((time.monotonic()+30, output / "overlays" / Path(previous_png).name))
++
++            def reproject_stale(limit):
++                """(Re)draw at most `limit` tiles and return how many were drawn.
++
++                First the tiles queued in `redraw` (attitude changed, or never drawn because the scale was
++                unknown), then the newest tiles that were drawn before the ground estimate had settled and
++                whose height is now out of date. Tiles drawn with a settled estimate keep their own height:
++                over slowly changing terrain the running median follows the aircraft.
++                """
++                if not sfm.ground.known:
++                    return 0
++                drawn = 0
++                for name in list(redraw) + list(reversed(order[-cfg.reproject_last_n:])):
++                    if drawn >= limit:
++                        break
++                    tile, forced = tiles.get(name), name in redraw
++                    if forced:
++                        redraw.remove(name)
++                    if tile is None:
++                        continue
++                    agl = float(corrected[name].C[2] - sfm.ground.value)
++                    if not forced and (tile["settled"] or not sfm.ground.stale(tile["ground_used"], agl)):
++                        continue
++                    try:
++                        publish_tile(name)
++                    except FootprintError as exc:
++                        # Not retried until the ground moves again.
++                        tile["ground_used"], tile["settled"] = sfm.ground.value, sfm.ground.reliable
++                        tile["record"]["msg"] = tile["record"].get("msg", "") + "; 重投影失败: " + str(exc)
++                    drawn += 1
++                return drawn
++
++            def heading_hint(prior):
++                """Image-up azimuth of the georeferenced frame nearest in time; None before the first one."""
++                best = None
++                for other in order[-20:]:
++                    if tiles[other]["pose_status"] in PRIOR_LIKE:
++                        continue
++                    gap = abs(corrected[other].capture_time - prior.capture_time)
++                    if best is None or gap < best[0]:
++                        best = (gap, other)
++                return None if best is None else float(ypr_from_R_wc(corrected[best[1]].R)[0])
++
++            def same_pose(a, b):
++                return (a is not None and float(np.linalg.norm(a.C - b.C)) < 0.01
++                        and rotation_angle(a.R @ b.R.T) < 0.02)
++
++            def usable_bias(name, prior):
++                """The learned offset only means something on top of a real attitude or a real flight direction."""
++                return bias if prior.src == "opk" or sfm.track_yaw_ok.get(name) else None
++
++            def pair_summary(geom):
++                if not isinstance(geom, dict) or not geom.get("ok"):
++                    return {}
++                keys = ("solver", "up_src", "agl_new", "baseline_m", "scale_sigma", "tilt_new_deg",
++                        "plane_inlier_ratio", "parallax_deg")
++                return {"geom": {key: geom[key] for key in keys if key in geom}}
++
+             while not stop.is_set() or not incoming.empty() or jobs:
+                 while retired and retired[0][0] <= time.monotonic():
+                     _, old_png = retired.pop(0)
+@@ -196,31 +316,50 @@
+                                   capture_time=event.capture_time, arrival_time=event.arrival_time,
+                                   timing_ms={}, rel=[], msg="", complete=False)
+                     state.set_runtime(busy=True, queue_length=incoming.qsize()+len(jobs))
++                    name = None
+                     try:
+                         if event.error:
+                             raise SkipImage(event.error)
+                         path = copy_event(event, work / "images")
+                         name, d, prior, focal = sfm.ingest(path, event.capture_time)
+-                        if not original.get("ground_src"):
+-                            original.update(ground_alt=args.ground_alt, ground_alt_enu=sfm.ground_alt,
+-                                            ground_src=sfm.ground_src, config=asdict(cfg))
+-                            temporary = options_path.with_suffix(".tmp")
+-                            temporary.write_text(json.dumps(original, indent=2), encoding="utf-8")
+-                            os.replace(str(temporary), str(options_path))
++                        if sfm.ground.src != original.get("ground_src"):
++                            save_session()
+                         record["pose_prior"] = pose_record(prior, prior.C, prior.R)
+-                        record.update(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
+-                        state.set_runtime(ground_src=sfm.ground_src, ground_alt_enu=sfm.ground_alt)
+                         if prior.src == "nadir_assumed":
+-                            record["msg"] = "无云台姿态，按垂直向下及 GPS 航向假设"
+-                        if sfm.ground_src == "gps_minus_30_assumed":
+-                            record["msg"] += "；无相对高度，假设航高 30 m"
+-                        render(record, name, prior, prior.C, prior.R, focal, path)
++                            record["msg"] = "无姿态元数据：先按垂直向下、图像上方朝航向显示，随后由相对定向和 GPS 基线求姿态"
++                        initial, status0 = prior, "prior"
++                        if prior.src != "opk":
++                            # No attitude metadata: start from the camera-to-track offset learned from the
++                            # frames already georeferenced (mount tilt, image-up direction, crab angle).
++                            status0, C0, R0, _ = decide_ex(prior, None, [], usable_bias(name, prior), corrected, cfg,
++                                                           priors=sfm.priors)
++                            initial = Pose(C0, R0, prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
++                        record["status"] = status0
++                        corrected[name] = initial
++                        tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
++                                           initial=(initial, status0), pose_status=status0, drawn=None,
++                                           ground_used=None, settled=False)
++                        if sfm.ground.known:
++                            render(record, name, prior, initial.C, initial.R, focal, path)
++                            tiles[name].update(drawn=initial, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
++                            if sfm.ground.src == "assumed_agl":
++                                record["msg"] += "；地面高程暂按 --assumed-agl，影像推算出结果后自动更新"
++                        else:
++                            # No height source yet: publish without a picture instead of inventing a scale.
++                            record["status"] = "waiting_scale"
++                            record["msg"] += "；地面高程未知，等第一对重叠影像推算出尺度后再贴图"
++                            redraw.append(name)
+                         record["prior_latency_s"] = time.time() - event.arrival_time
+                         record["lag_s"] = record["prior_latency_s"]
+                         state.publish(record)
+-                        corrected[name] = prior
++                        order.append(name)
+                         jobs.append((record, name, prior, focal, path))
+                     except Exception as exc:
++                        if name is not None:
++                            tiles.pop(name, None)
++                            corrected.pop(name, None)
++                            if name in redraw:
++                                redraw.remove(name)
+                         reason = exc.reason if isinstance(exc, SkipImage) else "footprint" if isinstance(exc, FootprintError) else "gone" if isinstance(exc, FileNotFoundError) else "error"
+                         record.update(status="skipped:"+reason, msg=str(exc), complete=True, lag_s=time.time()-event.arrival_time)
+                         state.publish(record)
+@@ -236,38 +375,85 @@
+                     state.set_runtime(busy=True, queue_length=incoming.qsize()+len(jobs))
+                     try:
+                         lag = time.time() - record.get("resumed_at", record["arrival_time"])
+-                        if cfg.backlog_policy == "latest" and lag > cfg.max_lag_s:
+-                            status, C, R = "prior_backlog", prior.C, prior.R
++                        win, rels, used = None, [], None
++                        behind = cfg.backlog_policy == "latest" and lag > cfg.max_lag_s
++                        # Until the scale is reliable every frame is oriented: without it nothing can be drawn.
++                        if behind and lag > cfg.backlog_skip_factor * cfg.max_lag_s and sfm.ground.reliable:
++                            # Hopelessly behind: no matching. Skipped frames are not references afterwards.
++                            status, C, R, used = decide_ex(prior, None, [], usable_bias(name, prior), corrected, cfg,
++                                                           priors=sfm.priors)
++                            if status == "prior":
++                                status = "prior_backlog"
++                            record["msg"] += "；积压：跳过匹配"
+                         else:
+-                            win, rels, timings = sfm.orient(name)
++                            # Moderately behind: match the previous frame only. With < 50 % forward overlap
++                            # skipping a frame would break the chain, because only neighbours overlap.
++                            win, rels, timings = sfm.orient(name, yaw_hint=heading_hint(prior),
++                                                            max_candidates=1 if behind else None)
+                             record["timing_ms"].update(timings)
+                             if sfm.last_errors:
+                                 record["msg"] += "; " + "; ".join(sfm.last_errors)
+-                            record["rel"] = [dict(ref=r.ref, n_matches=r.n_matches, n_inl=r.n_inl, method=r.method, angle_deg=r.angle_deg) for r in rels]
+-                            status, C, R = decide(prior, win, rels, bias, corrected, cfg, priors=sfm.priors)
++                            record["rel"] = [dict(ref=r.ref, n_matches=r.n_matches, n_inl=r.n_inl, method=r.method,
++                                                  angle_deg=r.angle_deg, **pair_summary(r.geom)) for r in rels]
++                            status, C, R, used = decide_ex(prior, win, rels, usable_bias(name, prior), corrected, cfg,
++                                                           priors=sfm.priors)
+                             if win and status != "sfm_window":
+                                 record["msg"] += "；窗口解超出门限，已降级"
+-                        record.update(status=status, rev=1, complete=True)
+-                        if status in ("sfm_window", "relative_chain", "rotation_only", "prior_bias"):
+-                            render(record, name, prior, C, R, focal, path)
+-                        if status in ("sfm_window", "relative_chain"):
++                        tile = tiles[name]
++                        corrected[name] = Pose(C, R, prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
++                        statuses = {other: item["pose_status"] for other, item in tiles.items()}
++                        settled = settle_pair(status, C, R, used, rels, corrected, sfm.priors, statuses, sfm.ground, cfg)
++                        for ref, ref_status in settled["realigned"].items():
++                            if ref in tiles:                          # re-draw with the attitude it just received
++                                tiles[ref]["pose_status"] = ref_status
++                                tiles[ref]["record"]["complete"] = True
++                                if ref not in redraw:
++                                    redraw.append(ref)
++                        if settled["ground_pairs"]:
++                            record["ground_pairs"] = settled["ground_pairs"]
++                            save_session()
++                        if settled["seam"]:
++                            record["seam"] = settled["seam"]
++                        tile["pose_status"] = status
++                        record["complete"] = True
++                        record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
++                        record["lag_s"] = time.time() - record["arrival_time"]
++                        if prior.src == "opk":
++                            learn = status in ("sfm_window", "pair_aligned", "relative_chain")
++                        else:
++                            # Camera-to-track offset: only from georeferenced frames whose prior heading is a
++                            # real flight direction (not the first frame of a flight or of a strip).
++                            learn = status in ("sfm_window", "pair_aligned") and bool(sfm.track_yaw_ok.get(name))
++                        if learn:
+                             bias = update_bias(bias, prior, C, R)
+-                        corrected[name] = Pose(C, R, prior.H, prior.Gs, prior.capture_time, prior.src)
++                            sfm.mount = bias.dR
++                        # Publishing is the last step: a failure before it leaves the previous revision untouched.
++                        agl = float(C[2] - sfm.ground.value) if sfm.ground.known else 0.0
++                        publish_tile(name, draw=not same_pose(tile["drawn"], corrected[name])
++                                     or sfm.ground.stale(tile["ground_used"], agl))
++                        if not record.get("png") and name not in redraw:
++                            redraw.append(name)                       # drawn as soon as the scale is known
+                     except Exception as exc:
++                        # Keep what was on screen before this job: the pose shown at ingest and its picture.
+                         timings = record["timing_ms"]
+                         record = prior_record
+                         record["timing_ms"].update(timings)
+-                        record.update(status="prior", rev=1, complete=True, msg=record["msg"] + "; SfM: " + str(exc))
++                        tile = tiles[name]
++                        corrected[name], tile["pose_status"] = tile["initial"]
++                        record.update(status=tile["pose_status"] if record.get("png") else "waiting_scale",
++                                      rev=record.get("rev", 0) + 1, complete=True,
++                                      msg=record["msg"] + "; SfM: " + str(exc))
++                        record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
++                        record["lag_s"] = time.time() - record["arrival_time"]
++                        tile["record"] = record
++                        if not same_pose(tile["drawn"], corrected[name]) and name not in redraw:
++                            redraw.append(name)                       # also covers "never drawn"
++                        state.publish(record)
+                         LOG.exception("SfM 失败，保留先验 %s", name)
+-                    record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
+-                    record["lag_s"] = time.time() - record["arrival_time"]
+-                    state.publish(record)
+                     state.set_runtime(last_timing_ms=record["timing_ms"], lag_s=record["lag_s"])
+-                    # Allow in-flight browsers time to fetch the preceding revision.
+-                    if record.get("png", "").endswith("_r1.png"):
+-                        retired.append((time.monotonic()+30, output / "overlays" / (record["id"] + "_r0.png")))
+                     LOG.info("%s %s lag=%.2fs", record["id"], record["status"], record["lag_s"])
+-                else:
++                    reproject_stale(cfg.max_reproject_per_cycle)
++                elif not reproject_stale(cfg.max_reproject_per_cycle):
+                     state.set_runtime(busy=False, queue_length=0)
+                     stop.wait(.05)
+             sfm.matching.clear_cache()
+@@ -330,6 +516,11 @@
+             return 0
+         cfg = Config(**{k: getattr(args, k) for k in (
+             "pattern", "port", "feature_type", "feature_process_size", "overlay_max_side", "backlog_policy", "max_lag_s")})
++        if args.assumed_agl and args.ground_alt is not None:
++            raise ValueError("--ground-alt 与 --assumed-agl 只能给一个")
++        if args.assumed_agl < 0:
++            raise ValueError("--assumed-agl 不可为负")
++        cfg.assumed_agl_m = float(args.assumed_agl)
+         if cfg.feature_process_size < 64 or cfg.overlay_max_side < 2 or cfg.max_lag_s < 0:
+             raise ValueError("特征尺寸至少 64，贴图尺寸至少 2，max-lag-s 不可为负")
+         return run(args, cfg)
