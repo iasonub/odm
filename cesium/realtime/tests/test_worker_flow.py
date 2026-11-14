@@ -546,6 +546,30 @@ class WorkerFlowTest(unittest.TestCase):
         self.assertIn("reprojection", current["msg"])
         self.assertTrue(current["complete"])
 
+    def test_fallback_reference_attitude_reaches_the_next_ba_solve(self):
+        observed = []
+
+        def reject_without_solving(engine, *args, **kwargs):
+            if len(engine.order) == 3:
+                ref = engine.order[0]
+                published = State.last.records[Path(ref).stem]
+                observed.append(dict(engine=engine.frames[ref]["R"].copy(),
+                                     published=np.asarray(published["pose"]["R_wc"]),
+                                     prior=np.asarray(published["pose_prior"]["R_wc"]),
+                                     status=published["status"], adjusted=engine.frames[ref]["adjusted"]))
+            return dict(ok=False, reason="reprojection", ground=None, ground_pairs=0, changed={})
+
+        # The second frame falls back to pair geometry and improves the first
+        # frame's attitude. Inspect the third BA call without running its solver.
+        with mock.patch.object(window_ba.BaEngine, "solve", reject_without_solving):
+            self.run_session(self.flight.names[:3], ba_enabled=True, backlog_policy="all")
+        self.assertEqual(len(observed), 1)
+        snapshot = observed[0]
+        self.assertEqual(snapshot["status"], "pair_aligned_ref")
+        self.assertFalse(snapshot["adjusted"])
+        self.assertGreater(rotation_angle(snapshot["published"] @ snapshot["prior"].T), 1.0)
+        np.testing.assert_array_equal(snapshot["engine"], snapshot["published"])
+
     def test_ba_resume_tolerates_missing_and_corrupt_tracks(self):
         self.run_session(self.flight.names[:6], ba_enabled=True, backlog_policy="all")
         tracks = self.root / "work/t/tracks"

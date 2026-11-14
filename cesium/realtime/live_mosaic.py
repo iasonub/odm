@@ -706,6 +706,10 @@ def run(args, cfg):
                             settled = settle_pair(status, C, R, used, rels, corrected, sfm.priors, statuses, sfm.ground, cfg)
                             for ref, ref_status in settled["realigned"].items():
                                 if ref in tiles:                          # re-draw with the attitude it just received
+                                    if cfg.ba_enabled and (sfm.priors[ref].src != "opk" or cfg.ba_with_attitude):
+                                        ref_engine = sfm.ba_engine(tiles[ref]["focal"], camera=sfm.exifs[ref]["camera"])
+                                        if ref in ref_engine.frames:
+                                            ref_engine.set_attitude(ref, corrected[ref].R)
                                     tiles[ref]["pose_status"] = ref_status
                                     tiles[ref]["record"]["complete"] = True
                                     if ref not in redraw:

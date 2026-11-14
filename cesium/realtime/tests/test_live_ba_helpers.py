@@ -103,6 +103,17 @@ class LiveBaHelpersTest(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), previous)
         self.assertFalse(self.path.with_suffix(".npz.tmp").exists())
 
+    def test_updated_attitude_preserves_an_already_adjusted_pose_and_ground(self):
+        engine = self.engine()
+        frame = engine.frames["a"]
+        frame.update(adjusted=True, R=R_wc_from_ypr(94, -86, -2), C=np.array([1.0, 2.0, 140.0]), ground=12.5)
+        saved_R, saved_C, saved_ground = frame["R"].copy(), frame["C"].copy(), frame["ground"]
+        engine.set_attitude("a", R_wc_from_ypr(80, -90, 0))
+        np.testing.assert_array_equal(frame["R"], saved_R)
+        np.testing.assert_array_equal(frame["C"], saved_C)
+        self.assertEqual(frame["ground"], saved_ground)
+        self.assertTrue(frame["adjusted"])
+
 
 if __name__ == "__main__":
     unittest.main()
