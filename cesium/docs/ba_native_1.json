@@ -1,0 +1,652 @@
+{
+  "session": "ba674_20261114",
+  "target": "X_006_00012",
+  "repeats": 3,
+  "limitations": [
+    "This process performs only the listed small BA and warp trials. No live/session/reference file is modified.",
+    "Historical pre-solve poses, mount history, and process scheduling were not persisted; the historical wall time is context, not a reproduced baseline.",
+    "Only thread settings differ between fresh-process runs when input_sha256 matches. Compare accepted/reason/RMS/pose hashes as well as timings.",
+    "The first BA trial includes cold library/cache effects; every trial is retained, and the median of later trials is reported separately.",
+    "Warp timings exclude decode, PNG encoding, disk I/O, and KML; they are not directly comparable to the worker's complete timing_ms.warp field.",
+    "Small sample timings are evidence for this fixed window and host state, not proof of the full replay's slowdown cause.",
+    "MAX_THREADS in NumPy build metadata is a compile-time limit; threadpool_info reports the runtime pool configuration."
+  ],
+  "runtime": {
+    "python": "D:\\opendronemap\\odm_win\\venv\\Scripts\\python.exe",
+    "numpy": "2.3.2",
+    "opencv": "4.12.0",
+    "logical_cpu_count": 28,
+    "requested_openblas_threads": "1",
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OPENBLAS_DEFAULT_NUM_THREADS": null,
+      "GOTO_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "numpy_build": {
+      "Compilers": {
+        "c": {
+          "name": "msvc",
+          "linker": "link",
+          "version": "19.44.35213",
+          "commands": "cl"
+        },
+        "cython": {
+          "name": "cython",
+          "linker": "cython",
+          "version": "3.1.2",
+          "commands": "cython"
+        },
+        "c++": {
+          "name": "msvc",
+          "linker": "link",
+          "version": "19.44.35213",
+          "commands": "cl"
+        }
+      },
+      "Machine Information": {
+        "host": {
+          "cpu": "x86_64",
+          "family": "x86_64",
+          "endian": "little",
+          "system": "windows"
+        },
+        "build": {
+          "cpu": "x86_64",
+          "family": "x86_64",
+          "endian": "little",
+          "system": "windows"
+        }
+      },
+      "Build Dependencies": {
+        "blas": {
+          "name": "scipy-openblas",
+          "found": true,
+          "version": "0.3.30",
+          "detection method": "pkgconfig",
+          "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+          "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+          "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24",
+          "pc file directory": "D:/a/numpy/numpy/.openblas"
+        },
+        "lapack": {
+          "name": "scipy-openblas",
+          "found": true,
+          "version": "0.3.30",
+          "detection method": "pkgconfig",
+          "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+          "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+          "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24",
+          "pc file directory": "D:/a/numpy/numpy/.openblas"
+        }
+      },
+      "Python Information": {
+        "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\build-env-8hs1bp3b\\Scripts\\python.exe",
+        "version": "3.12"
+      },
+      "SIMD Extensions": {
+        "baseline": [
+          "SSE",
+          "SSE2",
+          "SSE3"
+        ],
+        "found": [
+          "SSSE3",
+          "SSE41",
+          "POPCNT",
+          "SSE42",
+          "AVX",
+          "F16C",
+          "FMA3",
+          "AVX2"
+        ],
+        "not found": [
+          "AVX512F",
+          "AVX512CD",
+          "AVX512_SKX",
+          "AVX512_CLX",
+          "AVX512_CNL",
+          "AVX512_ICL"
+        ]
+      }
+    },
+    "opencv_original_threads": 28,
+    "opencv_build_parallel_lines": [
+      "Parallel framework:            Concurrency",
+      "Intel IPP:                   2022.1.0 [2022.1.0]",
+      "Intel IPP IW:                sources (2022.1.0)"
+    ],
+    "threadpools_before": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\opendronemap\\odm_win\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-860d95b1c38e637ce4509f5fa24fbf2a.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ],
+    "threadpools_after": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\opendronemap\\odm_win\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-860d95b1c38e637ce4509f5fa24fbf2a.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "input": {
+    "names": [
+      "X_006_00005.JPG",
+      "X_006_00006.JPG",
+      "X_006_00007.JPG",
+      "X_006_00008.JPG",
+      "X_006_00009.JPG",
+      "X_006_00010.JPG",
+      "X_006_00011.JPG",
+      "X_006_00012.JPG"
+    ],
+    "n_cameras": 8,
+    "n_free": 8,
+    "n_points": 3388,
+    "n_obs": 6975,
+    "observations_per_camera": [
+      403,
+      593,
+      587,
+      1023,
+      1278,
+      1289,
+      1253,
+      549
+    ],
+    "historical_ba_record": {
+      "ok": true,
+      "reason": "",
+      "ground": 6.356567297748839,
+      "ground_pairs": 8,
+      "rms_px": 0.49354459062929396,
+      "iterations": 8,
+      "n_points": 3388,
+      "n_cameras": 8,
+      "n_free": 8,
+      "gps_shift_m": 3.587115783645038,
+      "current_adjusted": true
+    },
+    "historical_timing_ms_ba": 1421.1574000000837,
+    "observation_size_matches_record": true,
+    "historical_initial_conditions_recovered": false,
+    "initial_pose_source": "latest published manifest poses",
+    "mount_source": "median down-vector XY of those fixed initial poses",
+    "ground": 6.356567297748839,
+    "mount": [
+      0.08100378517633114,
+      0.035867976642549274
+    ],
+    "focal_px": 2653.3333333333335,
+    "k1": 0.0,
+    "cfg": {
+      "sigma_px": 1.5,
+      "huber_px": 2.5,
+      "sigma_gps_xy": 1.0,
+      "sigma_gps_z": 2.0,
+      "sigma_ground_m": 0.15,
+      "sigma_height_m": 0.01,
+      "huber_ground": 1000000.0,
+      "sigma_tilt_deg": 5.0,
+      "sigma_k1": 0.0,
+      "max_iterations": 10,
+      "min_points": 30,
+      "min_obs_per_camera": 20,
+      "max_rms_px": 4.0,
+      "max_tilt_deg": 25.0,
+      "max_gps_sigmas": 12.0,
+      "min_agl_m": 5.0,
+      "max_agl_m": 3000.0
+    },
+    "input_sha256": "6db02beab2f398999e9e5ee78b2d128ea666a0e9c41127a392bb1304282718e1",
+    "tracks_cache": [
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00004.npz",
+        "sha256": "ed29e72c5b191cc2c26864302d66793f717cae5487968b67439d7922863ace29"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00005.npz",
+        "sha256": "b7749e10200c0e1749c69b24c3847ae47ece89f63a77d0fc42608cb3f08cd573"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00006.npz",
+        "sha256": "8eb742040b9f63910396f59553a4d00d4f6df063e0ba7ace8dfcab4543f2bc22"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00007.npz",
+        "sha256": "d2f61ba11cf505e56c83d28aaad54700481a5379420b3743d303a709fe71577f"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00008.npz",
+        "sha256": "d0a6b6ab6779ff0b83d68c77647651494a88dd1fa318402068fa8d320db61036"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00009.npz",
+        "sha256": "84728a587b640a8be06d8561b03e10da78863c0d19155f5795444d21a5a1e654"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00010.npz",
+        "sha256": "267af2c063dad11e6f4635c33dbda412e1b1e087d71e37fc225c0f0eb5a2a78f"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00011.npz",
+        "sha256": "792a850e199576f3be01477fa4abb428a1d5882c95684c19155691bb1080e850"
+      },
+      {
+        "file": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\tracks\\X_006_00012.npz",
+        "sha256": "61b98ba443bb60de63ff12f6c8d42178ff49d3e7a49f76ce042df970c8af047f"
+      }
+    ],
+    "observations_sha256": "e9d243ae554530f25ac5d5e9f377da0854c2e0b9bbda314e98938727c2c6075a"
+  },
+  "ba": {
+    "trials": [
+      {
+        "trial": 1,
+        "solve_ms": 52.552599998307414,
+        "accepted": true,
+        "reason": "",
+        "rms_px": 0.4935249772765802,
+        "iterations": 2,
+        "n_points": 3388,
+        "n_obs": 6975,
+        "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+        "poses_rounded_9_sha256": "6550379184cbf5944d67a50cb9022b4bf7712b7564a9b8d94cae1d512bed4a17",
+        "max_abs_C_difference_from_trial1": 0.0,
+        "max_abs_R_difference_from_trial1": 0.0
+      },
+      {
+        "trial": 2,
+        "solve_ms": 55.027899998094654,
+        "accepted": true,
+        "reason": "",
+        "rms_px": 0.4935249772765802,
+        "iterations": 2,
+        "n_points": 3388,
+        "n_obs": 6975,
+        "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+        "poses_rounded_9_sha256": "6550379184cbf5944d67a50cb9022b4bf7712b7564a9b8d94cae1d512bed4a17",
+        "max_abs_C_difference_from_trial1": 0.0,
+        "max_abs_R_difference_from_trial1": 0.0
+      },
+      {
+        "trial": 3,
+        "solve_ms": 58.35789999764529,
+        "accepted": true,
+        "reason": "",
+        "rms_px": 0.4935249772765802,
+        "iterations": 2,
+        "n_points": 3388,
+        "n_obs": 6975,
+        "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+        "poses_rounded_9_sha256": "6550379184cbf5944d67a50cb9022b4bf7712b7564a9b8d94cae1d512bed4a17",
+        "max_abs_C_difference_from_trial1": 0.0,
+        "max_abs_R_difference_from_trial1": 0.0
+      }
+    ],
+    "median_ms": 55.027899998094654,
+    "later_trials_median_ms": 56.69289999786997,
+    "first_trial_poses": {
+      "R": [
+        [
+          [
+            -0.6925658823541446,
+            0.7147600890132386,
+            -0.09731656463733132
+          ],
+          [
+            0.7184603274125246,
+            0.6955541132976363,
+            -0.004385591069209437
+          ],
+          [
+            0.06455429136248729,
+            -0.07295540164049065,
+            -0.9952438157748891
+          ]
+        ],
+        [
+          [
+            -0.6149804980497934,
+            0.7820787615395144,
+            -0.10075613017205615
+          ],
+          [
+            0.7879861185588326,
+            0.6143076808744776,
+            -0.04127893139612444
+          ],
+          [
+            0.02961188911592726,
+            -0.10478016972423886,
+            -0.9940544512528204
+          ]
+        ],
+        [
+          [
+            -0.5992378918148177,
+            0.7941628689447243,
+            -0.10109048720239687
+          ],
+          [
+            0.7997422859968566,
+            0.5995700249832393,
+            -0.03046409575418171
+          ],
+          [
+            0.036417372253561134,
+            -0.09910157784356143,
+            -0.9944107060299889
+          ]
+        ],
+        [
+          [
+            -0.6332625050714972,
+            0.7705869630656282,
+            -0.07193282994477593
+          ],
+          [
+            0.7731948276145492,
+            0.6339862443504749,
+            -0.01520527949390361
+          ],
+          [
+            0.033887434554418644,
+            -0.0652470254315994,
+            -0.9972935713477994
+          ]
+        ],
+        [
+          [
+            -0.5624286973501114,
+            0.8219235670293704,
+            -0.09008668247178686
+          ],
+          [
+            0.8261754664548281,
+            0.5630135523610095,
+            -0.021209396172065433
+          ],
+          [
+            0.03328752056257596,
+            -0.08635617997313376,
+            -0.9957080652255678
+          ]
+        ],
+        [
+          [
+            -0.5404722161490522,
+            0.8393914528228473,
+            -0.05754800169319834
+          ],
+          [
+            0.8411193734278304,
+            0.5374090162722057,
+            -0.06090770783500318
+          ],
+          [
+            -0.02019859438936002,
+            -0.08132366296034987,
+            -0.9964830548621515
+          ]
+        ],
+        [
+          [
+            -0.5261734602864186,
+            0.8490762453707874,
+            -0.047021476340741504
+          ],
+          [
+            0.8492846430388006,
+            0.5218912903832724,
+            -0.07965598609357812
+          ],
+          [
+            -0.04309390663044671,
+            -0.08184748358458886,
+            -0.9957127621167648
+          ]
+        ],
+        [
+          [
+            -0.5027576347209531,
+            0.8639571544093533,
+            -0.028509578647991498
+          ],
+          [
+            0.8618065274669979,
+            0.4983943218183941,
+            -0.09430063199394095
+          ],
+          [
+            -0.06726269356089501,
+            -0.07198010366813756,
+            -0.9951354655175632
+          ]
+        ]
+      ],
+      "C": [
+        [
+          -30.223852588767276,
+          -31.21123436573053,
+          146.74119929970604
+        ],
+        [
+          -48.36668961105295,
+          -48.96187558454368,
+          145.99901597418227
+        ],
+        [
+          -77.29613639205544,
+          -74.13148748160805,
+          145.6422978776858
+        ],
+        [
+          -111.13052853254068,
+          -100.50964707304927,
+          145.39298971734462
+        ],
+        [
+          -129.85022162501792,
+          -114.6832534499456,
+          144.68015414128956
+        ],
+        [
+          -161.7072090813489,
+          -137.1540518229256,
+          142.6428694652776
+        ],
+        [
+          -197.3603914185771,
+          -161.07889858149258,
+          142.13122787829374
+        ],
+        [
+          -232.43538001374915,
+          -184.22540489707498,
+          143.1387333215885
+        ]
+      ]
+    }
+  },
+  "warp": {
+    "image": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\images\\X_006_00012.JPG",
+    "image_file_sha256": "f78ba950f2f479f346000dcdabeec9fd890f3b6fc4d024ea9fc57eafe656762d",
+    "quad": [
+      [
+        120.29585756889269,
+        33.320224050421125
+      ],
+      [
+        120.29520107257188,
+        33.32115881346719
+      ],
+      [
+        120.29442290309855,
+        33.3208143839096
+      ],
+      [
+        120.29509741211875,
+        33.31981495320809
+      ]
+    ],
+    "max_side": 1536,
+    "trials": [
+      {
+        "trial": 1,
+        "mode": "original",
+        "requested_threads": 28,
+        "reported_threads": 28,
+        "warp_ms": 12.460099998861551,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 1,
+        "mode": "one",
+        "requested_threads": 1,
+        "reported_threads": 1,
+        "warp_ms": 53.411299999424955,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 2,
+        "mode": "one",
+        "requested_threads": 1,
+        "reported_threads": 1,
+        "warp_ms": 43.68609999801265,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 2,
+        "mode": "original",
+        "requested_threads": 28,
+        "reported_threads": 28,
+        "warp_ms": 8.997299999464303,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 3,
+        "mode": "original",
+        "requested_threads": 28,
+        "reported_threads": 28,
+        "warp_ms": 9.055200000148034,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 3,
+        "mode": "one",
+        "requested_threads": 1,
+        "reported_threads": 1,
+        "warp_ms": 44.99270000087563,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      }
+    ],
+    "median_ms": {
+      "original": 9.055200000148034,
+      "one": 44.99270000087563
+    }
+  }
+}

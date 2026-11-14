@@ -1,0 +1,51 @@
+{
+  "input_sha256_equal": true,
+  "observations_sha256_equal": true,
+  "all_6_poses_sha256_equal": true,
+  "all_6_accepted": true,
+  "all_6_rms_px_equal": true,
+  "all_6_iterations": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "max_abs_pose_C_difference": 0.0,
+  "max_abs_pose_R_difference": 0.0,
+  "all_12_warp_output_hashes_equal": true,
+  "default_blas_threads": 24,
+  "one_blas_threads": 1,
+  "opencv_original_threads": 28,
+  "default_ba_ms": [
+    58.24240000220016,
+    63.853799998469185,
+    63.094299999647774
+  ],
+  "one_ba_ms": [
+    52.552599998307414,
+    55.027899998094654,
+    58.35789999764529
+  ],
+  "default_ba_median_ms": 63.094299999647774,
+  "one_ba_median_ms": 55.027899998094654,
+  "ba_median_reduction_percent": 12.784673102955656,
+  "default_process_warp_median_ms": {
+    "original": 11.287799999990966,
+    "one": 49.150399998325156
+  },
+  "one_blas_process_warp_median_ms": {
+    "original": 9.055200000148034,
+    "one": 44.99270000087563
+  },
+  "input_sha256": "6db02beab2f398999e9e5ee78b2d128ea666a0e9c41127a392bb1304282718e1",
+  "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+  "rms_px": 0.4935249772765802,
+  "n_cameras": 8,
+  "n_points": 3388,
+  "n_obs": 6975,
+  "historical_iterations": 8,
+  "historical_ba_ms": 1421.1574000000837,
+  "interpretation": "This 3+3 fixed-input sample suggests a small OpenBLAS-only improvement, does not support forcing OpenCV to one thread, and does not establish the full replay slowdown cause. Historical solve took 8 iterations; this published-pose initialization takes 2."
+}

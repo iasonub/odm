@@ -1,0 +1,38 @@
+[
+  {
+    "file": "realtime/window_ba.py",
+    "sha256": "dbf481f3f6af6a752b471dcaed39e0b091f7e96dbf9cf8ca9b3a93897fca0aa9",
+    "reference_sha256": "dbf481f3f6af6a752b471dcaed39e0b091f7e96dbf9cf8ca9b3a93897fca0aa9",
+    "equal": true
+  },
+  {
+    "file": "tools/ba_offline.py",
+    "sha256": "8e282ff4347082fc2882d383e48235e4ff16be738ba696011e177abe8fec9b1d",
+    "reference_sha256": "8e282ff4347082fc2882d383e48235e4ff16be738ba696011e177abe8fec9b1d",
+    "equal": true
+  },
+  {
+    "file": "realtime/tests/synthetic_ba.py",
+    "sha256": "230fdfda4f4d23b841b8f606a98835396f0115268a3ed4e6906f4f7cd8097172",
+    "reference_sha256": "230fdfda4f4d23b841b8f606a98835396f0115268a3ed4e6906f4f7cd8097172",
+    "equal": true
+  },
+  {
+    "file": "realtime/tests/test_window_ba.py",
+    "sha256": "4e65713c5f68fe98f31dcec1452846ed149a491cfa565cd45cc0dc723e1dc9ec",
+    "reference_sha256": "4e65713c5f68fe98f31dcec1452846ed149a491cfa565cd45cc0dc723e1dc9ec",
+    "equal": true
+  },
+  {
+    "file": "realtime/tests/test_state_journal.py",
+    "sha256": "27d1c4fddd5deab24d70c63eab1890ce1b297f2c3878bb3696eaba3b8c9e0436",
+    "reference_sha256": "27d1c4fddd5deab24d70c63eab1890ce1b297f2c3878bb3696eaba3b8c9e0436",
+    "equal": true
+  },
+  {
+    "file": "realtime/tests/test_ba_offline.py",
+    "sha256": "24d46e64a192879f4f5ccfa19c74c235a5ad46c0669e41803e6c5b733981b394",
+    "reference_sha256": "24d46e64a192879f4f5ccfa19c74c235a5ad46c0669e41803e6c5b733981b394",
+    "equal": true
+  }
+]
