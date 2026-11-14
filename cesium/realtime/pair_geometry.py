@@ -205,6 +205,7 @@ def estimate_pair_geometry(b_ref, b_new, R_rel, t_rel, C_ref, C_new, cfg=None, u
             cand = dict(ok=False, reason="degenerate:" + str(exc))
         cand["solver"] = solver
         cand["R_rel"] = Rc
+        cand["t_rel"] = tc
         dR = Rc @ R_exp.T
         cand["rel_rot_dev_deg"] = float(np.degrees(np.arccos(np.clip((np.trace(dR) - 1) / 2, -1, 1))))
         # optical-axis change between the two shots, compared with the expectation

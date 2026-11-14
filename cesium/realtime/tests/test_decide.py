@@ -1,7 +1,8 @@
 import unittest
 import numpy as np
 from realtime.config import Config
-from realtime.pose import Pose, Rel, Bias, R_wc_from_ypr, decide, update_bias, pose_ok
+from realtime.ground_model import GroundModel
+from realtime.pose import Pose, Rel, Bias, R_wc_from_ypr, decide, update_bias, pose_ok, is_georeferenced, settle_pair
 
 
 CFG = Config()
@@ -69,3 +70,18 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(self.choose(rel=[rel])[0], "prior")
         rel.geom["R_wc_new"] = R_wc_from_ypr(3, -84, 0)
         self.assertEqual(self.choose(rel=[rel])[0], "pair_aligned")
+
+    def test_pair_cannot_replace_an_adjusted_reference_pose(self):
+        self.assertTrue(is_georeferenced("ba_window"))
+        adjusted = Pose([2., 1., 100.], R_wc_from_ypr(2, -88, 0), src="nadir_assumed")
+        corrected = {"ref": adjusted}
+        rel = Rel("ref", 40, 40, "5_point", np.eye(3),
+                  geom=dict(ok=True, solver="two_view", R_wc_ref=R_wc_from_ypr(8, -86, 0)),
+                  b_ref=np.tile([0., 0., 1.], (40, 1)), b_new=np.tile([0., 0., 1.], (40, 1)))
+        ground = GroundModel()
+        ground.set_estimate(12., 5)
+        result = settle_pair("pair_aligned", self.p.C, self.p.R, None, [rel], corrected,
+                             {"ref": self.p}, {"ref": "ba_window"}, ground, CFG)
+        self.assertEqual(result["realigned"], {})
+        self.assertIs(corrected["ref"], adjusted)
+        self.assertEqual((ground.value, ground.src), (12., "ba_chain"))

@@ -8,7 +8,7 @@ import numpy as np
 from .pair_geometry import seam_closing_ground, seam_error
 
 PRIOR_LIKE = ("waiting_scale", "prior", "prior_bias", "prior_backlog")
-GEOREFERENCED = ("sfm_window", "pair_aligned", "pair_similarity")
+GEOREFERENCED = ("sfm_window", "pair_aligned", "pair_similarity", "ba_window")
 
 
 def is_georeferenced(status):
@@ -43,6 +43,9 @@ class Rel:
     geom: object = None      # pair_geometry result (dict) or None; never serialised
     b_ref: object = None     # inlier bearings in the reference / new image, (N, 3)
     b_new: object = None
+    i_ref: object = None     # matching OpenSfM feature IDs, valid only within this DataSet
+    i_new: object = None
+    chain: bool = False      # nearest capture-time reference within the same strip
 
 
 @dataclass

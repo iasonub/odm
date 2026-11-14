@@ -34,14 +34,16 @@ class GroundPriorityTests(unittest.TestCase):
             self.assertFalse(session.ground.known)
 
     def test_relative_height_replaces_assumed_and_image_estimates(self):
-        for source in ("assumed_agl", "sfm_seam"):
+        for source in ("assumed_agl", "sfm_seam", "ba_chain"):
             with self.subTest(source=source):
                 session = self.session(assumed=100)
                 if source == "assumed_agl":
                     self.init(session)
                     self.assertEqual(session.ground.value, -61.)
-                else:
+                elif source == "sfm_seam":
                     session.ground.observe(-80.)
+                else:
+                    session.ground.set_estimate(-80., 10)
                 self.assertEqual(session.ground.src, source)
                 self.init(session, 126.)
                 self.assertEqual(session.ground.src, "absolute_minus_relative")
@@ -70,3 +72,30 @@ class GroundPriorityTests(unittest.TestCase):
         self.assertTrue(session.ground.reliable)
         self.assertEqual(len(session.ground.samples), 5)
         self.assertGreater(session.ground.spread(), 0.)
+
+    def test_ba_chain_requires_enough_pairs_and_survives_round_trip(self):
+        ground = GroundModel(stable_pairs=5)
+        for value in (10., 10., 10., 10., 10., 10.):
+            ground.observe(value)
+        self.assertFalse(ground.reliable)  # pair count alone no longer certifies a height
+        ground.set_estimate(12., 4)
+        self.assertFalse(ground.reliable)
+        ground.set_estimate(13., 5)
+        self.assertTrue(ground.reliable)
+        restored = GroundModel.from_json(ground.to_json(), stable_pairs=5)
+        self.assertEqual((restored.value, restored.src, restored.n_pairs), (13., "ba_chain", 5))
+        self.assertTrue(restored.reliable)
+        restored.observe(-40.)
+        self.assertEqual((restored.value, restored.src), (13., "ba_chain"))
+
+    def test_fixed_height_wins_over_ba_chain_and_invalid_estimate_is_ignored(self):
+        for source in GroundModel.FIXED:
+            ground = GroundModel()
+            ground.set_fixed(12., source)
+            ground.set_estimate(20., 60)
+            self.assertEqual((ground.value, ground.src), (12., source))
+        ground = GroundModel()
+        ground.set_estimate(12., 5)
+        for invalid in (None, float("nan"), float("inf")):
+            ground.set_estimate(invalid, 6)
+            self.assertEqual((ground.value, ground.n_pairs), (12., 5))

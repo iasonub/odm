@@ -49,6 +49,9 @@ class PairGeometryTest(unittest.TestCase):
         g = pg.estimate_pair_geometry(b_ref, b_new, wrong[0], wrong[1], fl.G[0], fl.G[1])
         self.assertTrue(g["ok"], g.get("reason"))
         self.assertEqual(g["solver"], "homography")
+        self.assertLess(rot_err(g["R_rel"], R_true), 0.3)
+        true_t = fl.relative(0, 1)[1]
+        np.testing.assert_allclose(pg.unit(g["t_rel"]), pg.unit(true_t), atol=0.01)
         self.assertAlmostEqual(g["agl_new"] / (fl.C[1][2] - fl.ground), 1.0, delta=0.02)
         g = pg.estimate_pair_geometry(b_ref, b_new, None, None, fl.G[0], fl.G[1])      # two-view solver failed
         self.assertTrue(g["ok"], g.get("reason"))
