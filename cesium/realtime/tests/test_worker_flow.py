@@ -472,6 +472,33 @@ class WorkerFlowTest(unittest.TestCase):
         self.assertTrue(all(not r.get("png") for r in pending))
         self.assertTrue(all(r["complete"] and r.get("png") for r in state.records.values()))
 
+    def test_fresh_arrivals_defer_display_while_an_old_geometry_job_waits(self):
+        names = self.flight.names[:4]
+
+        def burst(watcher):
+            events, Watcher.feed = Watcher.feed, []
+            if events:
+                now = time.time()
+                events[0].arrival_time = now - 8.0
+                for event in events[1:]:
+                    event.arrival_time = now
+            return events
+
+        # All four files reach the incoming queue together. Ingestion takes
+        # precedence, so the first orientation job remains eight seconds old
+        # while the three fresh priors are published. Known ground would permit
+        # drawing them if only each new event's own age were checked.
+        with mock.patch.object(Watcher, "scan", burst):
+            state = self.run_session(names, ground_alt=13.0)
+        priors = {r["id"]: r for r in state.history if r["rev"] == 0}
+        self.assertEqual(set(priors), set(names))
+        self.assertGreater(priors[names[0]]["prior_latency_s"], Config.max_lag_s)
+        self.assertTrue(all(priors[name]["prior_latency_s"] < Config.max_lag_s for name in names[1:]))
+        fresh_pending = [r for r in state.history if r["id"] in names[1:] and not r.get("complete", True)]
+        self.assertEqual({r["id"] for r in fresh_pending}, set(names[1:]))
+        self.assertTrue(all(not r.get("png") for r in fresh_pending))
+        self.assertTrue(all(r["complete"] and r.get("png") for r in state.records.values()))
+
     def test_accepted_ba_draw_failure_retries_with_its_matching_pose_and_ground(self):
         name = self.flight.names[1]
         failed = []

@@ -571,8 +571,11 @@ def run(args, cfg):
                         tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
                                            initial=(initial, status0), pose_status=status0, drawn=None,
                                            ground=None, ground_used=None, settled=False)
-                        delayed_display = (cfg.backlog_policy == "latest"
-                                           and time.time() - event.arrival_time > cfg.max_lag_s)
+                        display_lag = time.time() - event.arrival_time
+                        if jobs:
+                            oldest = jobs[0][0]
+                            display_lag = max(display_lag, time.time() - oldest.get("resumed_at", oldest["arrival_time"]))
+                        delayed_display = cfg.backlog_policy == "latest" and display_lag > cfg.max_lag_s
                         if sfm.ground.known and not delayed_display:
                             render(record, name, prior, initial.C, initial.R, focal, path, sfm.ground.value)
                             tiles[name].update(drawn=initial, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
