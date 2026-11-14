@@ -191,3 +191,73 @@ GPS 水平基线 42.028 m，实际足迹沿基线方向重叠 43.01%（面积重
 后续若继续改算法，应验证多帧姿态一致性、地面样本质量和稳定判定，
 再重跑原阈值验收。真实姿态未知，本文没有给出实拍姿态角的精度结论；
 无 DEM、无新增标定、无 GPS 时间同步校正，也没有把用户不确定的安装方式当成事实。
+
+## 光束平差阶段 0：离线闸门（2026-11-14）
+
+几何闸门通过，命令退出码 0；参考自检有一项 Windows 日志删除断言失败，不能写成 17 项全过。
+本阶段只复制离线求解器和工具、核实接口并记录结果，未接入实时流水线。
+完整输出见 [ba_offline_674.json](ba_offline_674.json)，源码核实见 [API_NOTES.md](API_NOTES.md)。
+
+使用 ODM Python 3.12.9、NumPy 2.3.2，未安装依赖、未修改 ODM。
+参考包原来多嵌套一层目录，已整理到 `realtime_ba_reference/`；内容未修改。
+运行命令均在激活 `D:\opendronemap\odm_win\win32env.bat` 后执行：
+
+```bat
+cd /d D:\opendronemap\cesium\realtime_ba_reference
+python -m unittest discover -s realtime/tests -t .
+cd /d D:\opendronemap\cesium
+python tools\ba_offline.py --session scale_fix674_20261113 --calibrate --output docs\ba_offline_674.json
+```
+
+### 参考文件与自检
+
+| 原样复制的文件 | 参考与工程副本相同的 SHA256 |
+|---|---|
+| `realtime/window_ba.py` | `dbf481f3f6af6a752b471dcaed39e0b091f7e96dbf9cf8ca9b3a93897fca0aa9` |
+| `tools/ba_offline.py` | `8e282ff4347082fc2882d383e48235e4ff16be738ba696011e177abe8fec9b1d` |
+
+参考目录自检输出 `Ran 17 tests in 236.922s / FAILED (failures=1)`，退出码 1：
+求解器 11 项和离线工具 1 项通过，日志 5 项中 4 项通过。
+失败为 `test_publication_is_durable_without_rewriting_the_manifest`，
+`test_state_journal.py:30` 的 `assertFalse(journal.exists())`。
+此前恢复 5 条记录、5 条来源索引、manifest 含 5 条记录的断言均通过。
+
+源码表明，测试保留原 `State` 实例及其打开的追加句柄，在同一进程新建 `resumed`；
+新实例只能关闭自己的句柄。Windows 的文件删除受其他未共享删除的打开句柄限制，
+参考 `compact()` 捕获并忽略删除的 `OSError`，因此日志仍在。
+具体错误码未记录；没有观察到这 5 条记录丢失，但这不是真实进程退出后的崩溃恢复实验。
+参考文件与测试均未修改。文件句柄语义另核对了
+[Microsoft DeleteFile 文档](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-deletefilea)。
+测试日志：`work/ba_stage0_reference.log`。
+
+### 真实缓存像对结果
+
+| 项目 | 实测 | 阶段 0 门限 |
+|---|---:|---:|
+| manifest 帧数 / 输入像对 | 674 / 398 | 报告输入规模 |
+| 平差后像对中位数的中位数 | 0.151742 m | ≤1.5 m |
+| 同一分布 P90 / 最大值 | 0.408947 / 2.575112 m | P90 ≤3 m |
+| 已调整像对覆盖率 | 358/398 = 89.95% | ≥80% |
+| 被成功调整的帧 | 385/674 | 不等于实时验收 |
+| 求解成功次数 | 290/398 = 72.86% | 报告实测 |
+| 最终航带地面 / 有效样本 | 7.777301 m ENU / 58 | 报告实测 |
+| 航高：中位数 / P90 / 最大 | 131.338699 / 135.728701 / 139.523300 m | 报告实测 |
+| 水平 GPS 偏移：中位数 / P90 / 最大 | 3.501051 / 8.413227 / 13.207727 m | 报告实测 |
+| 求解耗时：中位数 / P90 / 最大 | 411.978 / 2820.120 / 4102.490 ms | 超过 200 ms 提醒线 |
+
+拒解 108 次：`gps_shift` 67、`tilt` 25、`too_few_inliers` 14、`reprojection` 2。
+391 个单对地面样本：中位数 7.172189 m、P90 33.124402 m、最大 92.228803 m。
+48/49 的航高分别为 128.715763 / 128.750763 m，所用地面分别为
+10.334431 / 10.787026 m ENU，满足目标范围。
+
+`calibration.ok=true`，`k1=-0.006082125760898364`，使用最后 60 个已调整帧、23778 条观测；
+标定前后 RMS 为 1.051903 / 1.051060 px。`|k1|<0.01`，不改变默认 `ba_k1=0.0`。
+标定仅附加诊断，闸门仍是 `k1=0` 的求解结果，工具未自动核验多航向连接是否充分。
+水平 GPS 偏移中位数超过 3 m，提示需关注镜头标定与绝对位置偏差；不能只凭接缝良好宣称绝对定位准确。
+
+统计口径：每个像对先取同名点距离的中位数，再统计跨像对分布；平差前 398 对、
+平差后 358 对并非完全相同集合。`adjusted_pair_fraction` 分母为 398 个已有缓存像对，
+不是全部 674 帧；未补做旧会话缺失的匹配。`agl_m` 及目标航高采用 GPS 中心 z 减该帧地面，
+并非优化后 C_z 减地面；`gps_shift_m` 仅含 XY。最终地面使用最近最多 60 个样本，
+每帧保留其最后被接受时的地面。`solve_ms` 不含输入、构建 tracks、标定与贴图，不能当作端到端延迟。
+离线运行日志：`work/ba_stage0_offline.log`；后续实时接线和全量回放仍需独立验收。
