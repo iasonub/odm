@@ -42,6 +42,85 @@ def save_pair_bearings(path, ref, b_ref, b_new):
             LOG.warning("像对缓存临时文件暂时无法清理：%s", temporary)
 
 
+def footprint_shift_m(tile, pose, ground):
+    """Bound the footprint movement relative to the actual published image."""
+    import numpy as np
+    from .pose import rotation_angle
+
+    drawn, previous_ground = tile.get("drawn"), tile.get("ground_used")
+    if drawn is None or previous_ground is None or ground is None:
+        return float("inf")
+    agl = max(abs(float(pose.C[2] - ground)), abs(float(drawn.C[2] - previous_ground)))
+    return (float(np.linalg.norm(pose.C[:2] - drawn.C[:2]))
+            + agl * math.radians(rotation_angle(pose.R @ drawn.R.T))
+            + 0.5 * abs(float(ground - previous_ground)))
+
+
+def feature_stamp(sfm, name):
+    """Feature indices remain usable only for the original DataSet feature file."""
+    for method in ("_feature_file_legacy", "_feature_file"):
+        getter = getattr(sfm.data, method, None)
+        if getter is not None:
+            path = Path(getter(name))
+            if path.is_file():
+                stat = path.stat()
+                return [str(path.resolve()), stat.st_size, stat.st_mtime_ns]
+    return None
+
+
+def save_tracks(path, pairs, feature_stamps=None):
+    """Atomically save all inlier pairs, without pickle or object arrays."""
+    import numpy as np
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".npz.tmp")
+    payload = dict(version=np.array(1), count=np.array(len(pairs)),
+                   feature_stamps=np.array(json.dumps(feature_stamps or {}, allow_nan=False)))
+    for index, rel in enumerate(pairs):
+        key = str(index) + "_"
+        payload.update({key + "ref": np.array(rel.ref), key + "chain": np.array(rel.chain),
+                        key + "i_ref": np.asarray(rel.i_ref, dtype=np.int64),
+                        key + "i_new": np.asarray(rel.i_new, dtype=np.int64),
+                        key + "xy_ref": rel.b_ref[:, :2] / rel.b_ref[:, 2:3],
+                        key + "xy_new": rel.b_new[:, :2] / rel.b_new[:, 2:3]})
+    try:
+        with temporary.open("wb") as stream:
+            np.savez_compressed(stream, **payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(str(temporary), str(path))
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def restore_tracks(path, name, engine, sfm):
+    """Validate the whole archive before adding any pair to the restored engine."""
+    import numpy as np
+
+    pairs = []
+    with np.load(path, allow_pickle=False) as data:
+        if int(data["version"].item()) != 1:
+            raise ValueError("unsupported tracks cache version")
+        stamps = json.loads(str(data["feature_stamps"].item()))
+        for image, stamp in stamps.items():
+            if stamp != feature_stamp(sfm, image):
+                raise ValueError("feature file changed: " + image)
+        for index in range(int(data["count"].item())):
+            key = str(index) + "_"
+            ref = str(data[key + "ref"].item())
+            ids_a, ids_b = np.asarray(data[key + "i_ref"]), np.asarray(data[key + "i_new"])
+            a, b = np.asarray(data[key + "xy_ref"], float), np.asarray(data[key + "xy_new"], float)
+            if (ids_a.ndim != 1 or ids_b.shape != ids_a.shape or a.shape != (len(ids_a), 2)
+                    or b.shape != a.shape or not np.isfinite(a).all() or not np.isfinite(b).all()
+                    or ids_a.dtype.kind not in "iu" or ids_b.dtype.kind not in "iu"):
+                raise ValueError("invalid track observations")
+            if ref in engine.frames:
+                pairs.append((ref, ids_a, a, ids_b, b, bool(data[key + "chain"].item())))
+    for ref, ids_a, a, ids_b, b, chain in pairs:
+        engine.add_pair(ref, name, ids_a, a, ids_b, b, chain=chain)
+
+
 def parser():
     p = argparse.ArgumentParser(description="逐张 OpenSfM 定向及 Cesium 实时贴图")
     p.add_argument("--odm-root")
@@ -71,7 +150,8 @@ def restore_work(state, sfm, work, watcher, tiles, order):
     from .pose import Pose
 
     corrected, jobs, warnings = {}, deque(), []
-    for saved in sorted(state.snapshot_since(0)["items"], key=lambda row: row.get("capture_time", 0)):
+    for saved in sorted(state.snapshot_since(0)["items"],
+                        key=lambda row: row.get("arrival_time", row.get("capture_time", 0))):
         path = Path(work) / "images" / (saved["id"] + ".JPG")
         source = Path(saved["source_key"]) if saved.get("source_key") else None
         complete = saved.get("complete", True)
@@ -105,6 +185,7 @@ def restore_work(state, sfm, work, watcher, tiles, order):
             tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
                                initial=(corrected[name], "prior" if status == "waiting_scale" else status),
                                pose_status="prior" if status == "waiting_scale" else status,
+                               ground=saved.get("ground_alt_enu") if status == "ba_window" else None,
                                drawn=corrected[name] if drawn else None,
                                ground_used=saved.get("ground_alt_enu") if drawn else None,
                                settled=drawn and bool(saved.get("ground_settled")))
@@ -128,6 +209,38 @@ def restore_work(state, sfm, work, watcher, tiles, order):
                               msg=record.get("msg", "") + "; " + message)
                 state.publish(record)
                 watcher.mark_seen(saved.get("source_key"), saved.get("fingerprint"))
+    # All frames must exist before loading cross-frame tracks. Keep the original arrival order.
+    engines = {}
+    cfg = getattr(sfm, "cfg", None)
+    if cfg is not None and cfg.ba_enabled:
+        for name in order:
+            tile, prior = tiles[name], sfm.priors[name]
+            if not tile["record"].get("complete", True):
+                continue                       # pending jobs enter the window when actually processed
+            if prior.src == "opk" and not cfg.ba_with_attitude:
+                continue
+            engine = sfm.ba_engine(tile["focal"], camera=sfm.exifs[name]["camera"])
+            engine.add_frame(name, prior.C, corrected[name].R)
+            if tile["pose_status"] == "ba_window" and tile["ground"] is not None:
+                engine.frames[name].update(R=corrected[name].R.copy(), C=corrected[name].C.copy(),
+                                          adjusted=True, ground=float(tile["ground"]))
+            engines[name] = engine
+        for name, engine in engines.items():
+            path = Path(work) / "tracks" / (Path(name).stem + ".npz")
+            if path.is_file():
+                try:
+                    restore_tracks(path, name, engine, sfm)
+                except (OSError, ValueError, TypeError, KeyError, EOFError, zipfile.BadZipFile) as exc:
+                    message = "恢复连接点失败 " + name + ": " + str(exc)
+                    warnings.append(message)
+                    LOG.warning(message)
+        # The mount is a camera-frame down-vector statistic, not an Euler-angle estimate.
+        import numpy as np
+        for engine in {id(value): value for value in engines.values()}.values():
+            adjusted = [engine.frames[n] for n in engine.order if engine.frames[n]["adjusted"]]
+            engine.mounts = [(-f["R"][:, 2])[:2].copy() for f in adjusted[-engine.opt["mount_history"]:]]
+            if engine.mounts:
+                engine.mount = np.median(engine.mounts, axis=0)
     state.set_runtime(resume_warnings=warnings, queue_length=len(jobs), busy=bool(jobs))
     return corrected, jobs
 
@@ -152,7 +265,7 @@ def run(args, cfg):
         raise ValueError("session 只能使用 ASCII 字母、数字、下划线或连字符")
     output, work = ROOT / "output/live" / session_id, ROOT / "work" / session_id
     state = State(session_id, output, resume=args.resume,
-                  compact_interval_s=getattr(cfg, "state_compact_interval_s", 5.0))
+                  compact_interval_s=cfg.state_compact_interval_s)
     for sub in ("overlays", "kml"):
         (output / sub).mkdir(exist_ok=True)
     (work / "images").mkdir(parents=True, exist_ok=True)
@@ -257,7 +370,12 @@ def run(args, cfg):
                 temporary.write_text(json.dumps(original, indent=2), encoding="utf-8")
                 os.replace(str(temporary), str(options_path))
                 state.set_runtime(ground_src=sfm.ground.src, ground_alt_enu=sfm.ground.value,
-                                  ground_pairs=len(sfm.ground.samples), ground_spread_m=sfm.ground.spread())
+                                  ground_pairs=sfm.ground.n_pairs if sfm.ground.src == "ba_chain" else len(sfm.ground.samples),
+                                  ground_spread_m=sfm.ground.spread())
+
+            def tile_ground(tile):
+                ground = tile.get("ground")
+                return sfm.ground.value if ground is None else ground
 
             def pose_record(prior, C, R):
                 lat, lon, alt = sfm.reference.to_lla(*C)
@@ -266,11 +384,11 @@ def run(args, cfg):
                             pitch=float(pitch), roll=float(roll), src=prior.src,
                             C=np.asarray(C).tolist(), R_wc=np.asarray(R).tolist())
 
-            def render(record, name, prior, C, R, focal, path):
+            def render(record, name, prior, C, R, focal, path, ground):
                 start = time.perf_counter()
                 d = sfm.exifs[name]
-                corners = footprint_enu(R, C, sfm.ground_alt, focal, d["width"], d["height"], cfg)
-                ll = {key: sfm.reference.to_lla(x, y, sfm.ground_alt)[:2] for key, (x, y) in corners.items()}
+                corners = footprint_enu(R, C, ground, focal, d["width"], d["height"], cfg)
+                ll = {key: sfm.reference.to_lla(x, y, ground)[:2] for key, (x, y) in corners.items()}
                 image, rectangle, size = warp_to_geographic(read_image(path), ll, cfg.overlay_max_side)
                 filename = record["id"] + "_r" + str(record["rev"]) + ".png"
                 write_png(output / "overlays" / filename, image)
@@ -278,8 +396,8 @@ def run(args, cfg):
                               rect=list(rectangle), tile_size=list(size),
                               quad=[[float(ll[k][1]), float(ll[k][0])] for k in ("ll", "lr", "ur", "ul")],
                               pose=pose_record(prior, C, R), delta=pose_delta(prior, C, R),
-                              ground_alt_enu=float(sfm.ground.value), ground_src=sfm.ground.src,
-                              ground_settled=bool(sfm.ground.reliable), agl_m=float(C[2] - sfm.ground.value))
+                              ground_alt_enu=float(ground), ground_src=sfm.ground.src,
+                              ground_settled=bool(sfm.ground.reliable), agl_m=float(C[2] - ground))
                 w, s, e, n = rectangle
                 kml_path = output / "kml" / (record["id"] + ".kml")
                 kml_temp = kml_path.with_suffix(".kml.tmp")
@@ -302,11 +420,12 @@ def run(args, cfg):
                 previous_png, previous_rev = record.get("png"), record.get("rev", 0)
                 previous_record = copy.deepcopy(record)
                 previous_drawn = {key: tile[key] for key in ("drawn", "ground_used", "settled")}
+                ground = tile_ground(tile)
                 try:
                     record["rev"] = previous_rev + 1
-                    if draw and sfm.ground.known:
-                        render(record, name, tile["prior"], pose.C, pose.R, tile["focal"], tile["path"])
-                        tile.update(drawn=pose, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
+                    if draw and ground is not None:
+                        render(record, name, tile["prior"], pose.C, pose.R, tile["focal"], tile["path"], ground)
+                        tile.update(drawn=pose, ground_used=ground, settled=sfm.ground.reliable)
                     # A guessed pose without a picture is shown as "waiting", whatever the guess is called.
                     waiting = not record.get("png") and tile["pose_status"] in PRIOR_LIKE
                     record["status"] = "waiting_scale" if waiting else tile["pose_status"]
@@ -318,7 +437,7 @@ def run(args, cfg):
                     record.update(previous_record)
                     tile.update(previous_drawn)
                     raise
-                if draw and sfm.ground.known and name in redraw:
+                if draw and ground is not None and name in redraw:
                     redraw.remove(name)
                 # The current tile is committed. Later diagnostic errors must
                 # never send it through the orientation rollback path.
@@ -361,20 +480,25 @@ def run(args, cfg):
                     if drawn >= limit:
                         break
                     tile, forced = tiles.get(name), name in redraw
+                    if tile is None or not tile["record"].get("complete", True):
+                        continue               # deferred priors are drawn by their own orientation job
                     if forced:
                         redraw.remove(name)
-                    if tile is None:
+                    ground = tile_ground(tile)
+                    if ground is None:
                         continue
-                    agl = float(corrected[name].C[2] - sfm.ground.value)
-                    if not forced and tile.get("failed_ground") == sfm.ground.value:
+                    agl = float(corrected[name].C[2] - ground)
+                    if not forced and tile.get("failed_ground") == ground:
                         continue
-                    if not forced and (tile["settled"] or not sfm.ground.stale(tile["ground_used"], agl)):
+                    stale = tile["ground_used"] is None or abs(ground - tile["ground_used"]) > max(
+                        cfg.reproject_tol_m, cfg.reproject_tol_frac * abs(agl))
+                    if not forced and (tile["settled"] or not stale):
                         continue
                     try:
                         publish_tile(name)
                     except (FootprintError, OSError) as exc:
                         # Not retried until the ground moves again.
-                        tile["failed_ground"] = sfm.ground.value
+                        tile["failed_ground"] = ground
                         tile["record"]["msg"] = tile["record"].get("msg", "") + "; 重投影失败: " + str(exc)
                         tile["record"]["rev"] += 1
                         state.publish(tile["record"])
@@ -446,16 +570,21 @@ def run(args, cfg):
                         corrected[name] = initial
                         tiles[name] = dict(record=record, prior=prior, focal=focal, path=path,
                                            initial=(initial, status0), pose_status=status0, drawn=None,
-                                           ground_used=None, settled=False)
-                        if sfm.ground.known:
-                            render(record, name, prior, initial.C, initial.R, focal, path)
+                                           ground=None, ground_used=None, settled=False)
+                        delayed_display = (cfg.backlog_policy == "latest"
+                                           and time.time() - event.arrival_time > cfg.max_lag_s)
+                        if sfm.ground.known and not delayed_display:
+                            render(record, name, prior, initial.C, initial.R, focal, path, sfm.ground.value)
                             tiles[name].update(drawn=initial, ground_used=sfm.ground.value, settled=sfm.ground.reliable)
                             if sfm.ground.src == "assumed_agl":
                                 record["msg"] += "；地面高程暂按 --assumed-agl，影像推算出结果后自动更新"
-                        else:
+                        elif not sfm.ground.known:
                             # No height source yet: publish without a picture instead of inventing a scale.
                             record["status"] = "waiting_scale"
                             record["msg"] += "；地面高程未知，等第一对重叠影像推算出尺度后再贴图"
+                            redraw.append(name)
+                        else:
+                            record["msg"] += "；积压：暂缓先验贴图，保留几何处理"
                             redraw.append(name)
                         record["prior_latency_s"] = time.time() - event.arrival_time
                         record["lag_s"] = record["prior_latency_s"]
@@ -479,6 +608,8 @@ def run(args, cfg):
                 if jobs:
                     record, name, prior, focal, path = jobs.popleft()
                     prior_record = copy.deepcopy(record)
+                    prior_tile_ground = tiles[name].get("ground")
+                    ba = None
                     start = time.perf_counter()
                     state.set_runtime(busy=True, queue_length=incoming.qsize()+len(jobs))
                     try:
@@ -509,17 +640,76 @@ def run(args, cfg):
                                 record["msg"] += "；窗口解超出门限，已降级"
                         tile = tiles[name]
                         corrected[name] = Pose(C, R, prior.H, prior.Gs, prior.capture_time, prior.src, prior.gps_accuracy_m)
-                        statuses = {other: item["pose_status"] for other, item in tiles.items()}
-                        settled = settle_pair(status, C, R, used, rels, corrected, sfm.priors, statuses, sfm.ground, cfg)
-                        for ref, ref_status in settled["realigned"].items():
-                            if ref in tiles:                          # re-draw with the attitude it just received
-                                tiles[ref]["pose_status"] = ref_status
-                                tiles[ref]["record"]["complete"] = True
-                                if ref not in redraw:
-                                    redraw.append(ref)
-                        if settled["ground_pairs"]:
-                            record["ground_pairs"] = settled["ground_pairs"]
-                            save_session()
+                        if cfg.ba_enabled and (prior.src != "opk" or cfg.ba_with_attitude):
+                            engine = sfm.ba_engine(focal, camera=sfm.exifs[name]["camera"])
+                            # Use actual RTK axis deviations only when metadata provides them;
+                            # the generic GPS DOP is not a measured standard deviation.
+                            gps = sfm.exifs[name].get("gps", {})
+                            def gps_sigma(keys, default):
+                                values = [float(gps[k]) for k in keys if isinstance(gps.get(k), (float, int))
+                                          and math.isfinite(gps[k]) and gps[k] > 0]
+                                return max(values) if values else default
+                            if name not in engine.frames:
+                                engine.add_frame(name, prior.C, R,
+                                                 sigma_xy=gps_sigma(("latitude_std", "longitude_std"), cfg.ba_sigma_gps_xy_m),
+                                                 sigma_z=gps_sigma(("altitude_std",), cfg.ba_sigma_gps_z_m))
+                            else:
+                                engine.set_attitude(name, R)
+                            pairs = [r for r in rels if r.i_ref is not None and r.i_new is not None
+                                     and r.b_ref is not None and r.b_new is not None and r.ref in engine.frames]
+                            for r in pairs:
+                                engine.add_pair(r.ref, name, r.i_ref, r.b_ref[:, :2] / r.b_ref[:, 2:3],
+                                                r.i_new, r.b_new[:, :2] / r.b_new[:, 2:3], chain=r.chain)
+                            try:
+                                stamps = {n: feature_stamp(sfm, n) for n in {name} | {r.ref for r in pairs}}
+                                save_tracks(work / "tracks" / (Path(name).stem + ".npz"), pairs, stamps)
+                            except OSError as exc:
+                                record["msg"] += "; 连接点缓存保存失败: " + str(exc)
+                            t0 = time.perf_counter()
+                            ba = engine.solve(ground=sfm.ground.value if sfm.ground.fixed else None)
+                            record["timing_ms"]["ba"] = (time.perf_counter() - t0) * 1000
+                            # A weak current frame can leave the active window even when older frames solve.
+                            current_adjusted = bool(ba["ok"] and name in ba["changed"])
+                            record["ba"] = {}
+                            for key in ("ok", "reason", "ground", "ground_pairs", "rms_px", "iterations",
+                                        "n_points", "n_cameras", "n_free", "gps_shift_m"):
+                                value = ba.get(key)
+                                if isinstance(value, np.generic):
+                                    value = value.item()
+                                if isinstance(value, float) and not math.isfinite(value):
+                                    value = None
+                                record["ba"][key] = value if isinstance(value, (str, bool, int, float, type(None))) else None
+                            record["ba"]["current_adjusted"] = current_adjusted
+                            if ba["ok"]:
+                                if not sfm.ground.fixed:
+                                    sfm.ground.set_estimate(ba["ground"], ba["ground_pairs"])
+                                    save_session()
+                                for other, (R_ba, C_ba, ground) in ba["changed"].items():
+                                    p = sfm.priors[other]
+                                    corrected[other] = Pose(C_ba, R_ba, p.H, p.Gs, p.capture_time, p.src, p.gps_accuracy_m)
+                                    tiles[other]["pose_status"], tiles[other]["ground"] = "ba_window", float(ground)
+                                    if (other != name and footprint_shift_m(tiles[other], corrected[other], ground)
+                                            > cfg.ba_redraw_tol_m and other not in redraw):
+                                        redraw.append(other)
+                                if current_adjusted:
+                                    status, C, R = "ba_window", corrected[name].C, corrected[name].R
+                                    bearings = [r for r in rels if r.b_ref is not None and r.b_new is not None]
+                                    used = min(bearings, key=lambda r: abs(sfm.priors[r.ref].capture_time - prior.capture_time),
+                                               default=None)
+                            if not current_adjusted:
+                                record["msg"] += "; 平差回退: " + (ba.get("reason") or "current_frame_not_adjusted")
+                        if status != "ba_window":
+                            statuses = {other: item["pose_status"] for other, item in tiles.items()}
+                            settled = settle_pair(status, C, R, used, rels, corrected, sfm.priors, statuses, sfm.ground, cfg)
+                            for ref, ref_status in settled["realigned"].items():
+                                if ref in tiles:                          # re-draw with the attitude it just received
+                                    tiles[ref]["pose_status"] = ref_status
+                                    tiles[ref]["record"]["complete"] = True
+                                    if ref not in redraw:
+                                        redraw.append(ref)
+                            if settled["ground_pairs"]:
+                                record["ground_pairs"] = settled["ground_pairs"]
+                                save_session()
                         if used is not None and used.b_ref is not None:
                             tile["seam_pair"] = (used.ref, used.b_ref, used.b_new)
                             tile.pop("seam_cache_failed", None)
@@ -538,36 +728,60 @@ def run(args, cfg):
                         else:
                             # Camera-to-track offset: only from georeferenced frames whose prior heading is a
                             # real flight direction (not the first frame of a flight or of a strip).
-                            learn = status in ("sfm_window", "pair_aligned") and bool(sfm.track_yaw_ok.get(name))
+                            learn = status in ("sfm_window", "pair_aligned", "ba_window") and bool(sfm.track_yaw_ok.get(name))
                         if learn:
                             bias = update_bias(bias, prior, C, R)
                             sfm.mount = bias.dR
                         # Publishing is the last step: a failure before it leaves the previous revision untouched.
-                        agl = float(C[2] - sfm.ground.value) if sfm.ground.known else 0.0
-                        publish_tile(name, draw=not same_pose(tile["drawn"], corrected[name])
-                                     or sfm.ground.stale(tile["ground_used"], agl))
+                        ground = tile_ground(tile)
+                        agl = float(C[2] - ground) if ground is not None else 0.0
+                        stale_ground = ground is not None and (tile["ground_used"] is None or
+                            abs(ground - tile["ground_used"]) > max(cfg.reproject_tol_m, cfg.reproject_tol_frac * abs(agl)))
+                        publish_tile(name, draw=status == "ba_window" or not same_pose(tile["drawn"], corrected[name])
+                                     or stale_ground)
+                        if ba and ba["ok"]:
+                            for other in ba["changed"]:
+                                if (other != name and other not in redraw and tiles[other]["drawn"] is not None
+                                        and tiles[other]["record"].get("status") != "ba_window"):
+                                    # A small accepted adjustment can change the status without redrawing.
+                                    try:
+                                        publish_tile(other, draw=False)
+                                    except Exception:
+                                        LOG.exception("平差状态暂时无法发布 %s", other)
                         if not record.get("png") and name not in redraw:
                             redraw.append(name)                       # drawn as soon as the scale is known
                     except Exception as exc:
-                        # Keep what was on screen before this job: the pose shown at ingest and its picture.
+                        # Preserve the published record. An accepted BA solution remains a coherent
+                        # pending pose/ground for retry; never combine its ground with the prior pose.
                         timings = record["timing_ms"]
+                        ba_record = record.get("ba")
                         record = prior_record
                         record["timing_ms"].update(timings)
                         tile = tiles[name]
-                        corrected[name], tile["pose_status"] = tile["initial"]
-                        record.update(status=tile["pose_status"] if record.get("png") else "waiting_scale",
+                        if ba and ba["ok"] and name in ba["changed"]:
+                            R_ba, C_ba, ground = ba["changed"][name]
+                            corrected[name] = Pose(C_ba, R_ba, prior.H, prior.Gs, prior.capture_time,
+                                                   prior.src, prior.gps_accuracy_m)
+                            tile["pose_status"], tile["ground"] = "ba_window", float(ground)
+                            if ba_record is not None:
+                                record["ba"] = ba_record
+                        else:
+                            corrected[name], tile["pose_status"] = tile["initial"]
+                            tile["ground"] = prior_tile_ground
+                        record.update(status=record.get("status", "prior") if record.get("png") else "waiting_scale",
                                       rev=record.get("rev", 0) + 1, complete=True,
                                       msg=record["msg"] + "; SfM: " + str(exc))
                         record["timing_ms"]["sfm_total"] = (time.perf_counter() - start) * 1000
                         record["lag_s"] = time.time() - record["arrival_time"]
                         tile["record"] = record
-                        if not same_pose(tile["drawn"], corrected[name]) and name not in redraw:
+                        if (tile["pose_status"] == "ba_window" or footprint_shift_m(
+                                tile, corrected[name], tile_ground(tile)) > cfg.ba_redraw_tol_m) and name not in redraw:
                             redraw.append(name)                       # also covers "never drawn"
                         state.publish(record)
                         LOG.exception("SfM 失败，保留先验 %s", name)
                     state.set_runtime(last_timing_ms=record["timing_ms"], lag_s=record["lag_s"])
                     LOG.info("%s %s lag=%.2fs", record["id"], record["status"], record["lag_s"])
-                    reproject_stale(cfg.max_reproject_per_cycle)
+                    reproject_stale(1 if behind else cfg.max_reproject_per_cycle)
                 elif not reproject_stale(cfg.max_reproject_per_cycle):
                     state.set_runtime(busy=False, queue_length=0)
                     stop.wait(.05)
@@ -609,9 +823,11 @@ def run(args, cfg):
     finally:
         stop.set()
         thread.join()
-        server.shutdown()
-        server.server_close()
-        state.close()
+        try:
+            server.shutdown()
+            server.server_close()
+        finally:
+            state.close()
     if failure:
         raise RuntimeError(failure[0])
     return 0
