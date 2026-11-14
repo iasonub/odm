@@ -32,6 +32,7 @@ def bootstrap(odm_root=None):
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     try:
+        numpy = importlib.import_module("numpy")
         importlib.import_module("opendm.context")
         for name in ("pymap", "pygeometry", "pysfm"):
             importlib.import_module("opensfm." + name)
@@ -56,6 +57,7 @@ def bootstrap(odm_root=None):
         "odm_root": str(root),
         "odm_version": (root / "VERSION").read_text().strip() if (root / "VERSION").is_file() else "unknown",
         "python": sys.executable,
+        "numpy_version": numpy.__version__,
         "opensfm_path": str(package),
         "signatures": signatures,
         "source_sha1": {name: hashlib.sha1((package / (name + ".py")).read_bytes()).hexdigest() for name in modules},

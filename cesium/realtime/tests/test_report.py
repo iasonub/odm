@@ -35,3 +35,24 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(report["ground"]["alt_enu_m"])
         self.assertEqual(summarize({})["pair_aligned_fraction"], 0)
         json.dumps(report, allow_nan=False)
+
+    def test_ba_acceptance_final_status_and_diagnostics_have_distinct_denominators(self):
+        items = [dict(id="first", status="ba_window", ba=dict(ok=False, reason="too_few_cameras"),
+                      timing_ms=dict(ba=5)),
+                 dict(id="second", status="ba_window", ba=dict(ok=True, gps_shift_m=4.5),
+                      timing_ms=dict(ba=250), seam=dict(median_m=.4, p90_m=.8)),
+                 dict(id="third", status="prior_backlog")]
+        report = summarize(dict(items=items), dict(ground_model=dict(value=13., src="ba_chain", n_pairs=5)))
+        self.assertAlmostEqual(report["ba_window_fraction"], 2 / 3)
+        self.assertAlmostEqual(report["prior_backlog_fraction"], 1 / 3)
+        self.assertEqual(report["ba"]["attempted"], 2)
+        self.assertEqual(report["ba"]["accepted"], 1)
+        self.assertEqual(report["ba"]["acceptance_rate"], .5)
+        self.assertEqual(report["ba"]["rejection_reasons"], {"too_few_cameras": 1})
+        self.assertEqual(report["ba"]["gps_shift_m"]["median"], 4.5)
+        self.assertEqual(report["ba"]["solves_over_200ms"], 1)
+        self.assertEqual(report["ba"]["gps_shifts_over_3m"], 1)
+        self.assertEqual(report["metrics"]["ba_ms"]["median"], 127.5)
+        self.assertEqual(report["ba_window_seam"]["median_m"]["n"], 1)
+        self.assertEqual(report["ground"]["n_pairs"], 5)
+        json.dumps(report, allow_nan=False)

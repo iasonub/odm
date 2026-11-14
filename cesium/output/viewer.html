@@ -19,6 +19,7 @@
         #legend span{display:inline-block;margin-right:12px}
         #legend span::before{content:'●';color:var(--state-color,#94a3b8);margin-right:4px}
         [data-state="waiting_scale"]{--state-color:#fbbf24}
+        [data-state="ba_window"]{--state-color:#a3e635}
         [data-state="pair_aligned"]{--state-color:#4ade80}
         [data-state="pair_aligned_ref"]{--state-color:#2dd4bf}
         [data-state="pair_similarity"]{--state-color:#38bdf8}
@@ -32,6 +33,7 @@
     <div id="status" role="status">正在加载地图…</div>
     <div id="legend" hidden aria-label="实时定向状态图例">
         <span data-state="waiting_scale">等待尺度</span>
+        <span data-state="ba_window">窗口光束平差</span>
         <span data-state="pair_aligned">像对定向</span>
         <span data-state="pair_aligned_ref">参考帧补定向</span>
         <span data-state="pair_similarity">相似变换</span>
@@ -147,7 +149,7 @@
         }
 
         document.getElementById('legend').hidden = false;
-        var stateLabels = {waiting_scale:'等待尺度', pair_aligned:'像对定向',
+        var stateLabels = {waiting_scale:'等待尺度', ba_window:'窗口光束平差', pair_aligned:'像对定向',
             pair_aligned_ref:'参考帧补定向', pair_similarity:'相似变换',
             pair_similarity_ref:'参考帧相似变换', prior_bias:'先验偏差修正',
             prior_backlog:'积压保留先验', prior:'先验', sfm_window:'窗口定向',
@@ -159,10 +161,19 @@
             statusNode.dataset.state = latestItem ? latestItem.status || '' : '';
             if (!latestItem) return text + ' · 等待影像';
             var seam = latestItem.seam || {};
-            return text + ' · ' + (stateLabels[latestItem.status] || latestItem.status || '未知状态') +
+            text += ' · ' + (stateLabels[latestItem.status] || latestItem.status || '未知状态') +
                 ' · 地面高程（ENU）' + meter(latestItem.ground_alt_enu) +
                 ' · 航高 ' + meter(latestItem.agl_m) +
                 ' · 接缝中位数 / P90 ' + meter(seam.median_m) + ' / ' + meter(seam.p90_m);
+            var ba = latestItem.ba;
+            if (ba) {
+                text += ' · 本帧平差' + (ba.ok ? '接受' : '未接受（' + (ba.reason || '未知原因') + '）');
+                if (Number.isFinite(ba.rms_px)) text += ' · 重投影 RMS ' + ba.rms_px.toFixed(2) + ' px';
+                if (Number.isFinite(ba.gps_shift_m)) text += ' · GPS 修正 ' + meter(ba.gps_shift_m);
+                var elapsed = (latestItem.timing_ms || {}).ba;
+                if (Number.isFinite(elapsed)) text += ' · 平差耗时 ' + elapsed.toFixed(1) + ' ms';
+            }
+            return text;
         }
         function removeAll() {
             layers.forEach(function(value) { viewer.imageryLayers.remove(value.layer, true); });

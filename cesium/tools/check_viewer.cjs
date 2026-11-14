@@ -123,5 +123,30 @@ function item(index, rev = 0, seq = index) {
     assert.equal(geometry.layers.length, 1);
     assert.equal(geometry.status.dataset.state, '');
     assert.ok(!geometry.status.textContent.includes('126.15'), 'session reset clears geometry metrics');
-    console.log('PASS: 100 overlays, cap, revisions, duplicate suppression, session reset, refresh, 3 retries, waiting scale, rev 7, geometry metrics');
+    const adjusted = index => ({...item(index, index + 1, index + 10), status: 'ba_window',
+        ground_alt_enu: 12 + index / 10, agl_m: 126,
+        ba: {ok: true, rms_px: 1.25, gps_shift_m: 2.75}, timing_ms: {ba: 95.25},
+        seam: {median_m: .3, p90_m: .6}});
+    const bundle = harness([
+        {session: 'bundle', server_seq: 2, items: [item(1), item(2)]},
+        {session: 'bundle', server_seq: 13, items: [adjusted(1), adjusted(2), adjusted(3)]},
+        {session: 'bundle', server_seq: 13, items: [item(1), item(2)]}
+    ]);
+    await flush();
+    const oldLayers = bundle.layers.slice(1);
+    bundle.runTimer(1000); await flush();
+    assert.equal(bundle.layers.length, 4, 'one BA batch replaces two old tiles and adds one new tile');
+    assert.equal(bundle.created, 5);
+    assert.ok(oldLayers.every(layer => !bundle.layers.includes(layer)), 'both old revisions are removed');
+    assert.deepEqual(bundle.layers.slice(1).map(layer => layer.provider.options.url),
+        ['/photo1_r2.png', '/photo2_r3.png', '/photo3_r4.png']);
+    assert.equal(bundle.status.dataset.state, 'ba_window');
+    assert.ok(bundle.status.textContent.includes('窗口光束平差'));
+    assert.ok(bundle.status.textContent.includes('重投影 RMS 1.25 px'));
+    assert.ok(bundle.status.textContent.includes('GPS 修正 2.75 m'));
+    assert.ok(bundle.status.textContent.includes('平差耗时 95.3 ms'));
+    bundle.runTimer(1000); await flush();
+    assert.equal(bundle.created, 5, 'old pair records cannot replace a batch of BA revisions');
+    assert.ok(html.includes('<span data-state="ba_window">窗口光束平差</span>'));
+    console.log('PASS: 100 overlays, cap, revisions, duplicate suppression, session reset, refresh, 3 retries, waiting scale, rev 7, geometry metrics, BA batch replacement and metrics');
 })().catch(error => {console.error(error); process.exitCode = 1;});

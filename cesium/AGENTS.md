@@ -1,5 +1,6 @@
 # 实时影像项目约定
-- 使用中文交流，按根目录方案实施 M0–M6；M7 不在本次范围。
+- 使用中文交流；本轮按根目录《实时定向光束平差：给 Codex 的执行 Prompt（含外部核实）》实施阶段 0–8。
+- 阶段 0 离线闸门不通过就停止，不继续实时接线；不得放宽门限或验收阈值。
 - 用户已确认方案假设；用户修正：默认接受所有 JPG/JPEG，名称不限。
 - 样例：D:\yancheng_compressed\wz_flight2；监视：D:\opendronemap\incoming。
 - 不修改 ODM 源码或安装目录，不向 ODM 环境 pip install。
@@ -9,11 +10,15 @@
 - 保留 output/img2kml.py 原 CLI、默认 KML 字段和静态查看模式。
 - Windows 图像读取使用 imdecode/fromfile，写入使用 imencode/tofile。
 - HTTP 只监听 127.0.0.1。
-- 默认地面高程取首张 AbsoluteAltitude − RelativeAltitude。
-- 输出先验图后异步矫正；积压允许 prior_backlog；错误必须写 manifest。
+- 固定地面来源优先；无相对高度时用航带累计视差地面及 numpy 滑动窗口平差，默认不改 OPK 路径。
+- 参考 window_ba.py、ba_offline.py 和参考测试必须原样保留；不用 pybundle，不在线估计 k1。
+- 每张贴图保留自己的平差地面与位姿；已接受平差的参考帧不能被单像对结果覆盖。
+- 正常先发布先验图；落后时先省显示，严重积压且地面可靠才允许 prior_backlog；错误必须写 manifest。
+- 发布追加 manifest.journal.jsonl，定期及关闭时压缩；离线读者用 state.load_manifest 合并日志。
 - 测试：在 cesium 目录，ODM 环境 python -m unittest discover -s realtime/tests -v。
 - 自检：run_live.bat --selftest。
 - 启动：run_live.bat --watch D:\opendronemap\incoming。
 - 页面：http://127.0.0.1:8080/output/viewer.html?live=1。
 - 本机 OpenSfM 源码优先于方案中的 API 签名，差异写入 docs/API_NOTES.md。
 - 每阶段单独提交；运行图片、安装包和缓存不得入库。
+- 验收：ba_window ≥80%、prior_backlog ≤2%、ba_window 接缝中位数的跨帧中位数 ≤1.5 m/P90 ≤3 m、最终 lag 中位数 ≤3 s；48/49 航高 126±8 m、地面 4–21 m。

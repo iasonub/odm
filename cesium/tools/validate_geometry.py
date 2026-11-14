@@ -199,17 +199,18 @@ def validate(session_id, skip_images=False):
     items = manifest["items"]
     summary = summarize(manifest, saved)
     by_id = {item["id"]: item for item in items}
-    seam = summary["pair_aligned_seam"]["median_m"]
-    aligned_without_seam = [item["id"] for item in items if item.get("status") == "pair_aligned"
-                            and not isinstance(item.get("seam"), dict)]
+    seam = summary["ba_window_seam"]["median_m"]
+    lag = summary["metrics"].get("lag_s", {})
     checks = dict(strict_json=True, nonempty_session=bool(items),
                   session_matches=manifest.get("session") == session_id,
-                  ground_source_sfm_seam=saved.get("ground_src") == "sfm_seam",
+                  ground_source_accepted=summary["ground"]["src"] in ("ba_chain", "argument_enu", "absolute_minus_relative"),
                   all_records_complete=all(item.get("complete", True) for item in items),
-                  pair_aligned_fraction=summary["pair_aligned_fraction"] >= .8,
-                  aligned_frames_have_seams=not aligned_without_seam,
-                  aligned_seam_median=in_range(seam["median"], 0, 1.5),
-                  aligned_seam_p90=in_range(seam["p90"], 0, 3.0))
+                  ba_window_fraction=summary["ba_window_fraction"] >= .8,
+                  prior_backlog_fraction=summary["prior_backlog_fraction"] <= .02,
+                  ba_seam_median=in_range(seam["median"], 0, 1.5),
+                  ba_seam_p90=in_range(seam["p90"], 0, 3.0),
+                  final_lag_recorded_for_all=lag.get("n", 0) == len(items),
+                  final_lag_median=in_range(lag.get("median"), 0, 3.0))
     targets, polygons, centers, target_errors = {}, [], [], []
     try:
         cameras = strict_json(work / "opensfm/camera_models.json")
@@ -231,6 +232,12 @@ def validate(session_id, skip_images=False):
     checks["target_geometry_available"] = not target_errors and len(targets) == 2
     pairs = audit_pairs(items, work)
     checks["pair_cache_recomputes_seams"] = pairs["checked"] > 0 and not pairs["errors"] and not pairs["mismatches"]
+    # A window can optimize its first/reference frame before that frame has its own selected pair.
+    # Count actual recomputed incident seams rather than manufacturing a per-frame measurement.
+    measured_ids = {row["id"] for row in pairs["records"]}
+    measured_ids.update(Path(row["ref"]).stem for row in pairs["records"])
+    ba_without_seam = [item["id"] for item in items if item.get("status") == "ba_window" and item["id"] not in measured_ids]
+    checks["ba_frames_have_seams"] = not ba_without_seam
     artifacts = audit_artifacts(items, directory, cfg.overlay_max_side, skip_images)
     checks["all_frames_rendered"] = artifacts["rendered"] == len(items) and bool(items)
     checks["png_files_exist"] = artifacts["rendered"] > 0 and not artifacts["png_errors"]
@@ -240,13 +247,15 @@ def validate(session_id, skip_images=False):
     return dict(session=session_id, accepted=all(checks.values()), checks=checks,
                 skipped_checks=["png_dimensions_and_alpha"] if skip_images else [],
                 thresholds=dict(agl_m=[118, 134], ground_alt_enu_m=[4, 21], along_track_overlap=[.4, .5],
-                                pair_aligned_fraction_min=.8, aligned_frame_seam_median_max_m=1.5,
-                                aligned_frame_seam_p90_max_m=3.0),
-                notes=["The seam acceptance uses the cross-frame distribution of seam.median_m for pair_aligned/pair_aligned_ref frames, not pooled point errors.",
+                                ba_window_fraction_min=.8, prior_backlog_fraction_max=.02,
+                                ba_frame_seam_median_max_m=1.5, ba_frame_seam_p90_max_m=3.0,
+                                final_lag_median_max_s=3.0),
+                notes=["The seam acceptance uses the cross-frame distribution of seam.median_m for ba_window frames, not pooled point errors.",
+                       "Every ba_window frame must occur as an endpoint of a recomputed published-tile seam; a reference frame need not own a seam record.",
                        "Footprint approximately 114 x 76 m has no numerical tolerance in the prompt: dimensions and relative deviations are reported without inventing an acceptance gate.",
                        "Ground range 4..21 m interprets the prompt's 12..13 +/-8 m range; all heights use the session ENU axis.",
                        "Run after processing drains; a changing manifest/PNG set is not an atomic validation snapshot."],
-                summary=summary, aligned_without_seam=aligned_without_seam,
+                summary=summary, ba_without_seam=ba_without_seam,
                 targets=targets, target_overlap=overlap, target_errors=target_errors,
                 pair_cache=pairs, artifacts=artifacts)
 

@@ -65,7 +65,10 @@ def print_summary(manifest_path):
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     from realtime.report import load_summary
-    print(json.dumps(load_summary(manifest_path), ensure_ascii=False, indent=2, allow_nan=False))
+    summary = load_summary(manifest_path)
+    # Includes ba.acceptance_rate (attempted solves) and ba_window_fraction (final frame states).
+    print(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False))
+    return summary
 
 
 def main(argv=None):

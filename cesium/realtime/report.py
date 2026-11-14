@@ -47,6 +47,11 @@ def summarize(manifest, session=None):
             if finite_number(item.get(key)):
                 groups[key].append(item[key])
     aligned = [item for item in items if item.get("status") in ("pair_aligned", "pair_aligned_ref")]
+    adjusted = [item for item in items if item.get("status") == "ba_window"]
+    ba = [item["ba"] for item in items if isinstance(item.get("ba"), dict) and isinstance(item["ba"].get("ok"), bool)]
+    ba_accepted = sum(result["ok"] for result in ba)
+    ba_reasons = collections.Counter(str(result.get("reason") or "unknown") for result in ba if not result["ok"])
+    gps_shifts = [result.get("gps_shift_m") for result in ba]
     latest = max((item for item in items if finite_number(item.get("ground_alt_enu"))),
                  key=lambda item: item.get("seq", 0), default={})
     model = (session or {}).get("ground_model", {})
@@ -58,9 +63,18 @@ def summarize(manifest, session=None):
                 counts=dict(collections.Counter(i.get("status") for i in items)),
                 prior_within_2s=sum(finite_number(i.get("prior_latency_s")) and i["prior_latency_s"] <= 2 for i in items),
                 pair_aligned_fraction=len(aligned) / len(items) if items else 0.0,
-                seam=seam_summary(items), pair_aligned_seam=seam_summary(aligned),
+                ba_window_fraction=len(adjusted) / len(items) if items else 0.0,
+                prior_backlog_fraction=sum(i.get("status") == "prior_backlog" for i in items) / len(items) if items else 0.0,
+                seam=seam_summary(items), pair_aligned_seam=seam_summary(aligned), ba_window_seam=seam_summary(adjusted),
+                ba=dict(attempted=len(ba), accepted=ba_accepted,
+                        acceptance_rate=ba_accepted / len(ba) if ba else 0.0,
+                        rejection_reasons=dict(ba_reasons), solve_ms=distribution(groups.get("ba_ms", [])),
+                        gps_shift_m=distribution(gps_shifts),
+                        solves_over_200ms=sum(value > 200 for value in groups.get("ba_ms", [])),
+                        gps_shifts_over_3m=sum(finite_number(value) and value > 3 for value in gps_shifts)),
                 ground=dict(alt_enu_m=ground_value if finite_number(ground_value) else None,
                             src=model.get("src", latest.get("ground_src")),
+                            n_pairs=model.get("n_pairs", 0),
                             sample_count=len(samples), spread_m=spread,
                             rendered_alt_enu_m=distribution(i.get("ground_alt_enu") for i in items),
                             agl_m=distribution(i.get("agl_m") for i in items)),

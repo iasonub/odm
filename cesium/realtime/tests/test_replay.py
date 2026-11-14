@@ -1,10 +1,12 @@
 import io
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from tools import replay
+from realtime.state import State
 
 
 class ReplayTests(unittest.TestCase):
@@ -38,3 +40,16 @@ class ReplayTests(unittest.TestCase):
             with self.assertRaises(SystemExit) as error:
                 replay.main(["--src", ".", "--dst", "incoming", "--assumed-agl", "100"])
         self.assertEqual(error.exception.code, 2)
+
+    def test_summary_includes_ba_acceptance_from_uncompacted_journal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = State("replay_fixture", directory, compact_interval_s=100000)
+            state.publish(dict(id="a", rev=0, status="ba_window", ba=dict(ok=True, gps_shift_m=.2)))
+            state.publish(dict(id="b", rev=0, status="prior", ba=dict(ok=False, reason="reprojection")))
+            with patch("sys.stdout", new_callable=io.StringIO) as output:
+                replay.print_summary(Path(directory) / "manifest.json")
+            summary = json.loads(output.getvalue())
+            self.assertEqual(summary["total"], 2)
+            self.assertEqual(summary["ba"]["acceptance_rate"], .5)
+            self.assertEqual(summary["ba_window_fraction"], .5)
+            state.close()
