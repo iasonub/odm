@@ -26,6 +26,7 @@ from realtime import window_ba
 from realtime.config import Config
 from realtime.ground_model import GroundModel
 from realtime.pose import Pose, Rel, R_wc_from_ypr, ypr_from_R_wc, select_candidates, rotation_angle
+from realtime.state import _retry_permission
 from realtime.tests.synthetic import Flight, F_PX, bearings
 
 LAT0, LON0 = 33.317, 120.291
@@ -129,7 +130,7 @@ def stub_modules():
         "realtime.footprint": module("realtime.footprint", footprint_enu=footprint_enu, warp_to_geographic=warp_to_geographic,
                                      FootprintError=FootprintError, read_image=lambda path: None,
                                      write_png=lambda path, image: Path(path).write_bytes(b"png")),
-        "realtime.state": module("realtime.state", State=State),
+        "realtime.state": module("realtime.state", State=State, _retry_permission=_retry_permission),
         "realtime.watcher": module("realtime.watcher", Watcher=Watcher, copy_event=copy_event),
         "realtime.server": module("realtime.server", make_server=lambda root, state, port: server),
         "output": module("output", img2kml=kml),
@@ -529,6 +530,106 @@ class WorkerFlowTest(unittest.TestCase):
         self.assertGreater(rotation_angle(np.asarray(final["pose"]["R_wc"]) @ np.asarray(before["pose"]["R_wc"]).T), 1.0)
         _, _, along, _ = self.quality(state)
         self.assertLess(np.median(along), 1.0)
+
+    def accepted_ba_for_io_test(self, engine, *args, **kwargs):
+        """A coherent accepted result, so I/O tests do not depend on numerical convergence."""
+        if len(engine.order) < 2:
+            return dict(ok=False, reason="no_ground", ground=None, ground_pairs=0, changed={})
+        changed = {}
+        for name in engine.order:
+            index = self.flight.names.index(Path(name).stem)
+            R, C, ground = self.flight.R[index].copy(), self.flight.C[index].copy(), self.flight.ground
+            engine.frames[name].update(R=R, C=C, ground=ground, adjusted=True)
+            changed[name] = (R, C, ground)
+        return dict(ok=True, reason="", ground=self.flight.ground, ground_pairs=len(engine.order) - 1,
+                    changed=changed, rms_px=0.2, median_px=0.15, inlier_ratio=0.9, n_obs=240,
+                    n_points=120, n_cameras=len(engine.order), n_free=len(engine.order), iterations=1,
+                    gps_shift_m=0.5)
+
+    def test_accepted_ba_session_replace_retries_a_transient_lock(self):
+        replace = live_mosaic.os.replace
+        attempts = []
+
+        def locked_once(source, destination):
+            if Path(destination).name == "session.json":
+                payload = json.loads(Path(source).read_text(encoding="utf-8"))
+                if payload.get("ground_src") == "ba_chain":
+                    attempts.append(FakeSession.last.engine.order[-1])
+                    if len(attempts) == 1:
+                        raise PermissionError("injected transient session lock")
+            return replace(source, destination)
+
+        with mock.patch.object(window_ba.BaEngine, "solve", autospec=True, side_effect=self.accepted_ba_for_io_test), \
+                mock.patch.object(live_mosaic.os, "replace", locked_once):
+            state = self.run_session(self.flight.names[:2], ba_enabled=True, backlog_policy="all")
+        self.assertEqual(attempts, [self.flight.names[1] + ".JPG"] * 2)
+        saved = json.loads((self.root / "work/t/session.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["ground_src"], "ba_chain")
+        self.assertEqual(saved["ground_alt_enu"], self.flight.ground)
+        current = state.records[self.flight.names[1]]
+        self.assertEqual(current["status"], "ba_window")
+        self.assertIn("seam", current)
+        self.assertNotIn("平差会话保存失败", current["msg"])
+
+    def test_accepted_ba_session_lock_keeps_coherent_tiles_and_seams(self):
+        replace = live_mosaic.os.replace
+        failures = []
+
+        def session_locked(source, destination):
+            if Path(destination).name == "session.json":
+                payload = json.loads(Path(source).read_text(encoding="utf-8"))
+                if payload.get("ground_src") == "ba_chain":
+                    failures.append(FakeSession.last.engine.order[-1])
+                    raise PermissionError("injected persistent BA session lock")
+            return replace(source, destination)
+
+        with mock.patch.object(window_ba.BaEngine, "solve", autospec=True, side_effect=self.accepted_ba_for_io_test), \
+                mock.patch.object(live_mosaic.os, "replace", session_locked), \
+                self.assertLogs(live_mosaic.LOG, level="WARNING") as logs:
+            state = self.run_session(self.flight.names[:3], ba_enabled=True, backlog_policy="all")
+        self.assertGreater(len(failures), 2)
+        self.assertTrue(any("injected persistent BA session lock" in line for line in logs.output))
+        self.assertEqual(state.runtime["ground_src"], "ba_chain")
+        self.assertEqual(state.runtime["ground_alt_enu"], self.flight.ground)
+        saved = json.loads((self.root / "work/t/session.json").read_text(encoding="utf-8"))
+        self.assertNotEqual(saved.get("ground_src"), "ba_chain")  # The checkpoint really did fail.
+        for name, record in state.records.items():
+            frame = FakeSession.last.engine.frames[name + ".JPG"]
+            self.assertEqual(record["status"], "ba_window")
+            self.assertTrue(record["complete"] and record.get("png"))
+            np.testing.assert_array_equal(record["pose"]["R_wc"], frame["R"])
+            np.testing.assert_array_equal(record["pose"]["C"], frame["C"])
+            self.assertEqual(record["ground_alt_enu"], frame["ground"])
+            self.assertAlmostEqual(record["agl_m"], frame["C"][2] - frame["ground"])
+        for name in self.flight.names[1:3]:
+            record = state.records[name]
+            self.assertTrue(record["ba"]["ok"])
+            self.assertEqual(record["ba"]["n_obs"], 240)
+            self.assertEqual(record["ba"]["median_px"], 0.15)
+            self.assertEqual(record["ba"]["inlier_ratio"], 0.9)
+            self.assertIn("平差会话保存失败", record["msg"])
+            self.assertIn("injected persistent BA session lock", record["msg"])
+            self.assertIn("seam", record)
+            self.assertTrue((self.root / "work/t/pairs" / (name + ".npz")).is_file())
+        _, _, along, _ = self.quality(state)
+        self.assertLess(np.median(along), 1.0)
+
+    def test_non_ba_session_checkpoint_failure_keeps_the_error_path(self):
+        replace = live_mosaic.os.replace
+
+        def session_locked(source, destination):
+            if Path(destination).name == "session.json":
+                raise PermissionError("injected non-BA session lock")
+            return replace(source, destination)
+
+        with mock.patch.object(live_mosaic.os, "replace", session_locked), \
+                self.assertLogs(live_mosaic.LOG, level="ERROR"):
+            state = self.run_session(self.flight.names[:1], ground_alt=13.0, ba_enabled=False)
+        record = state.records[self.flight.names[0]]
+        self.assertEqual(record["status"], "skipped:error")
+        self.assertIn("injected non-BA session lock", record["msg"])
+        self.assertNotIn("png", record)
+        self.assertTrue(record["complete"])
 
     def test_ba_rejection_preserves_previously_published_tiles(self):
         first = self.run_session(self.flight.names[:6], ba_enabled=True, backlog_policy="all")

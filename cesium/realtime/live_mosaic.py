@@ -253,7 +253,7 @@ def run(args, cfg):
     from .pose import (Pose, ypr_from_R_wc, pose_delta, decide_ex, settle_pair, update_bias, rotation_angle,
                        PRIOR_LIKE)
     from .osfm_session import Session, SkipImage
-    from .state import State
+    from .state import State, _retry_permission
     from .watcher import Watcher, copy_event
     from .server import make_server
     from output.img2kml import write_kml
@@ -366,12 +366,20 @@ def run(args, cfg):
             def save_session():
                 original.update(ground_alt=args.ground_alt, ground_alt_enu=sfm.ground.value,
                                 ground_src=sfm.ground.src, ground_model=sfm.ground.to_json(), config=asdict(cfg))
-                temporary = options_path.with_suffix(".tmp")
-                temporary.write_text(json.dumps(original, indent=2), encoding="utf-8")
-                os.replace(str(temporary), str(options_path))
                 state.set_runtime(ground_src=sfm.ground.src, ground_alt_enu=sfm.ground.value,
                                   ground_pairs=sfm.ground.n_pairs if sfm.ground.src == "ba_chain" else len(sfm.ground.samples),
                                   ground_spread_m=sfm.ground.spread())
+                temporary = options_path.with_suffix(".tmp")
+                payload = json.dumps(original, indent=2, allow_nan=False)
+
+                def replace_session():
+                    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
+                        stream.write(payload)
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    os.replace(str(temporary), str(options_path))
+
+                _retry_permission(replace_session)
 
             def tile_ground(tile):
                 ground = tile.get("ground")
@@ -674,8 +682,9 @@ def run(args, cfg):
                             # A weak current frame can leave the active window even when older frames solve.
                             current_adjusted = bool(ba["ok"] and name in ba["changed"])
                             record["ba"] = {}
-                            for key in ("ok", "reason", "ground", "ground_pairs", "rms_px", "iterations",
-                                        "n_points", "n_cameras", "n_free", "gps_shift_m"):
+                            for key in ("ok", "reason", "ground", "ground_pairs", "rms_px", "median_px",
+                                        "inlier_ratio", "iterations", "n_points", "n_obs", "n_cameras",
+                                        "n_free", "gps_shift_m"):
                                 value = ba.get(key)
                                 if isinstance(value, np.generic):
                                     value = value.item()
@@ -686,7 +695,6 @@ def run(args, cfg):
                             if ba["ok"]:
                                 if not sfm.ground.fixed:
                                     sfm.ground.set_estimate(ba["ground"], ba["ground_pairs"])
-                                    save_session()
                                 for other, (R_ba, C_ba, ground) in ba["changed"].items():
                                     p = sfm.priors[other]
                                     corrected[other] = Pose(C_ba, R_ba, p.H, p.Gs, p.capture_time, p.src, p.gps_accuracy_m)
@@ -699,6 +707,15 @@ def run(args, cfg):
                                     bearings = [r for r in rels if r.b_ref is not None and r.b_new is not None]
                                     used = min(bearings, key=lambda r: abs(sfm.priors[r.ref].capture_time - prior.capture_time),
                                                default=None)
+                                if not sfm.ground.fixed:
+                                    try:
+                                        save_session()
+                                    except OSError as exc:
+                                        # The engine already accepted the whole window. Keep its
+                                        # matching poses/planes and publish the seam diagnostics;
+                                        # a session checkpoint failure must not roll them back.
+                                        record["msg"] += "; 平差会话保存失败: " + str(exc)
+                                        LOG.warning("平差会话保存失败，继续发布已接受解 %s: %s", name, exc)
                             if not current_adjusted:
                                 record["msg"] += "; 平差回退: " + (ba.get("reason") or "current_frame_not_adjusted")
                         if status != "ba_window":
