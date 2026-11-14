@@ -6,6 +6,8 @@ import math
 from pathlib import Path
 import statistics
 
+from .state import load_manifest
+
 
 def percentile(values, p):
     values = sorted(values)
@@ -67,7 +69,7 @@ def summarize(manifest, session=None):
 
 def load_summary(path, session_path=None):
     path = Path(path)
-    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest = load_manifest(path if path.is_dir() else path.parent)
     if session_path is None:
         session_path = Path(__file__).resolve().parents[1] / "work" / str(manifest.get("session")) / "session.json"
     session_path = Path(session_path)

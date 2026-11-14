@@ -24,6 +24,7 @@ from realtime.config import Config
 from realtime.footprint import ORDER, footprint_enu
 from realtime.pair_geometry import ground_points
 from realtime.report import distribution, finite_number, summarize
+from realtime.state import load_manifest
 
 TARGET_IDS = ("X_006_00048", "X_006_00049")
 
@@ -191,7 +192,7 @@ def validate(session_id, skip_images=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", session_id):
         raise ValueError("session must contain only ASCII letters, digits, underscore or hyphen")
     directory, work = ROOT / "output/live" / session_id, ROOT / "work" / session_id
-    manifest = strict_json(directory / "manifest.json")
+    manifest = load_manifest(directory)
     saved = strict_json(work / "session.json")
     cfg = Config(**{key: value for key, value in saved.get("config", {}).items()
                     if key in {field.name for field in fields(Config)}})

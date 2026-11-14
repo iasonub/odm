@@ -14,6 +14,10 @@ import urllib.request
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from realtime.state import load_manifest
 
 
 def live_status(port):
@@ -42,7 +46,7 @@ def wait_complete(session, paths, port, timeout):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest = load_manifest(manifest_path.parent)
             completed = {str(Path(item["source_key"]).resolve()).lower()
                          for item in manifest.get("items", []) if item.get("source_key") and item.get("complete", True)}
             status = live_status(port)

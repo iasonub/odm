@@ -11,7 +11,7 @@ import numpy as np
 from realtime.config import Config
 from realtime.live_mosaic import restore_work
 from realtime.pose import Pose, R_wc_from_ypr
-from realtime.state import State
+from realtime.state import State, load_manifest
 from realtime.watcher import Watcher, fingerprint
 
 
@@ -57,7 +57,11 @@ class ResumeTests(unittest.TestCase):
         return source
 
     def reopen(self):
+        before = load_manifest(self.root / "output")
         state = State("test", self.root / "output", resume=True)
+        self.assertEqual(state.snapshot_since()["items"], before["items"])
+        self.assertTrue(state.path.exists())
+        self.assertFalse(state.journal.exists())
         return state, Watcher(self.watch, self.cfg, state)
 
     def restore(self, state, session, watcher):

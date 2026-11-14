@@ -151,7 +151,8 @@ def run(args, cfg):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", session_id):
         raise ValueError("session 只能使用 ASCII 字母、数字、下划线或连字符")
     output, work = ROOT / "output/live" / session_id, ROOT / "work" / session_id
-    state = State(session_id, output, resume=args.resume)
+    state = State(session_id, output, resume=args.resume,
+                  compact_interval_s=getattr(cfg, "state_compact_interval_s", 5.0))
     for sub in ("overlays", "kml"):
         (output / sub).mkdir(exist_ok=True)
     (work / "images").mkdir(parents=True, exist_ok=True)
@@ -586,6 +587,7 @@ def run(args, cfg):
     ready.wait()
     if failure:
         server.server_close()
+        state.close()
         raise RuntimeError(failure[0])
     http_thread = threading.Thread(target=server.serve_forever, name="http", daemon=True)
     http_thread.start()
@@ -609,6 +611,7 @@ def run(args, cfg):
         thread.join()
         server.shutdown()
         server.server_close()
+        state.close()
     if failure:
         raise RuntimeError(failure[0])
     return 0
