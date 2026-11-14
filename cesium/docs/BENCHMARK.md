@@ -261,3 +261,32 @@ python tools\ba_offline.py --session scale_fix674_20261113 --calibrate --output 
 并非优化后 C_z 减地面；`gps_shift_m` 仅含 XY。最终地面使用最近最多 60 个样本，
 每帧保留其最后被接受时的地面。`solve_ms` 不含输入、构建 tracks、标定与贴图，不能当作端到端延迟。
 离线运行日志：`work/ba_stage0_offline.log`；后续实时接线和全量回放仍需独立验收。
+
+### 阶段 1–7 的实现与回归
+
+已接入追加日志、每相机 BA 引擎、真实特征下标和轨迹缓存、每张贴图的地面与重绘、
+恢复、积压策略、报告与查看器。参考求解器、离线工具、4 个参考测试/夹具文件均原样保留，
+6 个文件的 SHA256 全部相同，明细在 `work/ba_reference_sha256.json`。
+固定高度与 OPK 路径保留；未安装依赖，未修改 ODM，也未调整任何求解或验收门限。
+
+阶段 1 合并时修复了参考日志在 Windows 的句柄问题：使用标准库 `ctypes/msvcrt` 打开
+带 `FILE_SHARE_DELETE` 的持久句柄，追加仍 flush + fsync，保留至多 0.5 秒占用重试。
+没有修改参考测试。原样日志 5 项和状态/恢复回归共 23 项通过（0.992 s），
+400 条之后每次发布小于 20 ms 的原断言通过；日志 `work/ba_stage1_state.log`。
+阶段 3 几何/地面/状态回归 30 项通过，阶段 4 模拟接口 13 项通过；
+真实 OpenSfM 坐标和内点 ID 接线 2 项通过（11.257 s），日志 `work/ba_stage4_api.log`。
+
+新增工作流测试覆盖：无高度无姿态时 BA 接缝中位数小于 1 m、旧贴图 rev 更新、
+逐帧地面、固定地面、OPK 默认不调用 BA、恢复引擎、连接点缺失/损坏、特征重提失效、
+弱当前帧不误标 BA、拒解保留旧贴图、超过窗口大小的待处理任务恢复、积压不补画待处理先验、
+已接受 BA 后绘图失败仍保持姿态/地面一致。缓存整包验证后才修改引擎。
+
+最终在 ODM 环境执行 `python -m unittest discover -s realtime/tests -v`：
+**`Ran 138 tests in 127.916s / OK`，无跳过**（原 88 项、参考 17 项、另外新增 33 项）。
+原函数 AST、1000 组坐标计算及旧 KML 模板字节回归均通过；`output/img2kml.py` 未修改。
+日志 `work/ba_regression_final.log`。首轮两个旧回归因找不到 Git 报错；ODM 的环境脚本覆盖了 PATH，
+只在测试子进程追加 `D:\software\git\Git\cmd` 后完整重跑通过，未改测试断言或 ODM 脚本。
+
+`run_live.bat --selftest` 退出码 0，打印 `numpy_version: 2.3.2` 与 `SELFTEST OK`，
+日志 `work/ba_selftest.log`。`node tools/check_viewer.cjs` 通过，包含同一次 BA 更新多张旧图层。
+报告/回放/验收工具 9 项回归通过；真实浏览器与全量回放结果单独记录。

@@ -22,6 +22,7 @@ import numpy as np
 
 from realtime import live_mosaic, osfm_session
 from realtime import pair_geometry as pg
+from realtime import window_ba
 from realtime.config import Config
 from realtime.ground_model import GroundModel
 from realtime.pose import Pose, Rel, R_wc_from_ypr, ypr_from_R_wc, select_candidates, rotation_angle
@@ -67,7 +68,7 @@ class State:
     """Keeps every published record; the real state file is JSON, so numpy values, inf and NaN must fail here."""
     last = None
 
-    def __init__(self, session_id, output, resume=False):
+    def __init__(self, session_id, output, resume=False, compact_interval_s=5.0):
         self.output = Path(output)
         self.output.mkdir(parents=True, exist_ok=True)
         self.file = self.output / "state.json"
@@ -91,6 +92,9 @@ class State:
 
     def status(self):
         return dict(self.runtime)
+
+    def close(self):
+        pass
 
 
 class Watcher:
@@ -141,6 +145,7 @@ class Camera:
 class FakeSession(osfm_session.Session):
     """Session without OpenSfM: metadata and matches come from the synthetic flight."""
     flight, features, pairs = None, set(), 0
+    last, weak_names, attitude_metadata = None, set(), False
 
     def __init__(self, directory, cfg, ground_alt=None):
         self.directory, self.cfg = Path(directory), cfg
@@ -152,6 +157,13 @@ class FakeSession(osfm_session.Session):
         self.done, self.last_errors = [], []
         self.matching = types.SimpleNamespace(clear_cache=lambda: None)
         self.data = types.SimpleNamespace(features_exist=lambda name: name in FakeSession.features)
+        self._ba_engines = {}
+        self.engine = None
+        FakeSession.last = self
+
+    def ba_engine(self, focal_px, camera=None):
+        self.engine = super().ba_engine(focal_px, camera=camera)
+        return self.engine
 
     def ingest(self, path, capture_time=0):
         self._check_thread()
@@ -176,6 +188,8 @@ class FakeSession(osfm_session.Session):
         d = dict(width=2388, height=1592, camera="cam")
         height = float(center[2] - self.ground.value) if self.ground.known else 0.0
         prior = Pose(center, R_wc_from_ypr(yaw, -90, 0), height, height * 1592 / F_PX, shot_time, "nadir_assumed", 3.0)
+        if self.attitude_metadata:
+            prior = Pose(center, self.flight.R[i], height, height * 1592 / F_PX, shot_time, "opk", 3.0)
         self.priors[name], self.exifs[name], self.focals[name] = prior, d, F_PX
         return name, d, prior, F_PX
 
@@ -185,6 +199,8 @@ class FakeSession(osfm_session.Session):
         flight, j = self.flight, self.flight.names.index(name.split(".")[0])
         FakeSession.features.add(name)
         candidates = select_candidates(name, self.done, self.priors, self.cfg, footprint=self.footprint(name), yaw_deg=yaw_hint)
+        if name.split(".")[0] in self.weak_names:
+            candidates = []
         if max_candidates:
             candidates = candidates[:max_candidates]
         FakeSession.pairs += len(candidates)
@@ -204,7 +220,9 @@ class FakeSession(osfm_session.Session):
                 R = cv2.Rodrigues(R)[0].ravel()                # OpenSfM returns a rotation vector
             rel = Rel(ref, len(common), len(common), "5_point" if general else "rotation_only", R, t, None)
             if general:
-                self._georeference_pair(rel, ref, name, p1, p2, camera, camera, np.arange(len(common)))
+                self._georeference_pair(rel, ref, name, p1, p2, camera, camera, np.arange(len(common)), common, common)
+            rel.chain = (ref == candidates[0] and
+                         abs(self.priors[ref].capture_time - self.priors[name].capture_time) <= self.cfg.strip_gap_s)
             rels.append(rel)
         if name not in self.done:
             self.done.append(name)
@@ -215,14 +233,18 @@ class WorkerFlowTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp(prefix="live_mosaic_test_"))
         FakeSession.features, FakeSession.pairs = set(), 0
+        FakeSession.weak_names, FakeSession.attitude_metadata = set(), False
         self.flight = Flight(1, strips=2, m=7, mount_pitch=6.0, crab=3.0)
 
     def tearDown(self):
         shutil.rmtree(self.root, ignore_errors=True)
 
-    def run_session(self, names, session="t", resume=False, ground_alt=None, assumed_agl=0.0, late=0.0, flight=None):
+    def run_session(self, names, session="t", resume=False, ground_alt=None, assumed_agl=0.0, late=0.0, flight=None,
+                    ba_enabled=False, backlog_policy="latest", ba_window=None, png_writer=None):
         flight = flight or self.flight
-        cfg = Config()
+        cfg = Config(ba_enabled=ba_enabled, backlog_policy=backlog_policy)
+        if ba_window is not None:
+            cfg.ba_window = ba_window
         cfg.poll_interval_s, cfg.assumed_agl_m = 0.01, assumed_agl
         FakeSession.flight = flight
         Watcher.feed = [types.SimpleNamespace(id=n, source_key="/in/" + n + ".JPG", fingerprint="fp" + n, replaces=None,
@@ -230,7 +252,10 @@ class WorkerFlowTest(unittest.TestCase):
                                               arrival_time=time.time() - late, error=None) for n in names]
         args = argparse.Namespace(resume=resume, session=session, ground_alt=ground_alt, watch=str(self.root / "in"),
                                   exit_when_idle=0.4, explicit_options=set(), assumed_agl=assumed_agl)
-        with mock.patch.dict(sys.modules, stub_modules()), mock.patch.object(osfm_session, "Session", FakeSession), \
+        modules = stub_modules()
+        if png_writer is not None:
+            modules["realtime.footprint"].write_png = png_writer
+        with mock.patch.dict(sys.modules, modules), mock.patch.object(osfm_session, "Session", FakeSession), \
                 mock.patch.object(live_mosaic, "ROOT", self.root):
             self.assertEqual(live_mosaic.run(args, cfg), 0)
         return State.last
@@ -325,18 +350,21 @@ class WorkerFlowTest(unittest.TestCase):
     def test_behind_matches_previous_frame_only(self):
         state = self.run_session(self.flight.names, late=8.0)          # max_lag_s < lag < 3 * max_lag_s
         self.assertEqual(FakeSession.pairs, len(self.flight.names) - 1)
+        self.assertTrue(all(not r.get("png") for r in state.history if r["rev"] == 0))
         _, attitude, along, _ = self.quality(state)
         self.assertEqual({r["status"] for r in state.records.values()}, {"pair_aligned", "pair_aligned_ref"})
         self.assertLess(np.median(along), 1.5)
 
-    def test_far_behind_uses_learned_mount_offset(self):
+    def test_far_behind_without_reliable_ground_keeps_matching(self):
         state = self.run_session(self.flight.names, late=100.0)
         statuses = [state.records[n]["status"] for n in self.flight.names]
-        self.assertIn("prior_bias", statuses)                          # skipped frames: track heading + learned offset
-        self.assertLessEqual(statuses.count("prior_backlog"), 1)       # only the first frame of the second strip
-        errors = [rotation_angle(np.array(state.records[n]["pose"]["R_wc"]) @ self.flight.R[i].T)
-                  for i, n in enumerate(self.flight.names) if state.records[n]["status"] == "prior_bias"]
-        self.assertLess(max(errors), 3.0)
+        # Pair-only sfm_seam samples no longer certify reliability. Until a
+        # fixed ground or a stable BA chain exists, even a large lag must not
+        # skip the adjacent matches that supply scale.
+        self.assertNotIn("prior_backlog", statuses)
+        self.assertEqual(FakeSession.pairs, len(self.flight.names) - 1)
+        _, _, along, _ = self.quality(state)
+        self.assertLess(np.median(along), 1.5)
 
     def test_camera_mounted_backwards_or_sideways(self):
         for crab in (183.0, 93.0):
@@ -348,6 +376,181 @@ class WorkerFlowTest(unittest.TestCase):
             self.assertLess(attitude.max(), 3.0)
             self.assertLess(np.median(along), 1.5)
             self.assertLess(np.median(across), 1.5)
+
+    def test_ba_without_height_or_attitude_updates_old_tiles(self):
+        state = self.run_session(self.flight.names, ba_enabled=True, backlog_policy="all")
+        drawn, _, along, across = self.quality(state)
+        self.assertEqual(len(drawn), len(self.flight.names))
+        self.assertEqual({r["status"] for r in state.records.values()}, {"ba_window"})
+        self.assertEqual(state.runtime["ground_src"], "ba_chain")
+        self.assertLess(np.median(along), 1.0)
+        self.assertLess(np.median(across), 1.0)
+        self.assertTrue(all(r.get("ba", {}).get("ok") for n, r in state.records.items()
+                            if n != self.flight.names[0]))
+        self.assertTrue(all(r["timing_ms"]["ba"] >= 0 for n, r in state.records.items()
+                            if n != self.flight.names[0]))
+        # The early strip and the current window retain their own accepted
+        # planes, rather than silently drawing every tile at the final plane.
+        self.assertGreater(len({round(r["ground_alt_enu"], 6) for r in drawn.values()}), 1)
+        for record in drawn.values():
+            self.assertAlmostEqual(record["agl_m"], record["pose"]["C"][2] - record["ground_alt_enu"])
+            seam = record.get("seam")
+            if seam:
+                self.assertAlmostEqual(seam["ground_new"], record["ground_alt_enu"])
+                self.assertAlmostEqual(seam["ground_ref"], drawn[Path(seam["ref"]).stem]["ground_alt_enu"])
+        first = [h for h in state.history if h["id"] == self.flight.names[0]]
+        self.assertEqual(first[0]["status"], "waiting_scale")
+        self.assertNotIn("png", first[0])
+        replaced = 0
+        for name in self.flight.names:
+            changes = [h for h in state.history if h["id"] == name and h.get("png")]
+            png_revs = {}
+            for row in changes:
+                png_revs.setdefault(row["png"], row["rev"])
+            if len(png_revs) > 1:
+                replaced += 1
+                revs = list(png_revs.values())
+                self.assertEqual(revs, sorted(set(revs)))
+        self.assertGreaterEqual(replaced, 2)
+
+    def test_ba_resume_rebuilds_engine_and_continues_adjusting(self):
+        before = self.run_session(self.flight.names[:6], ba_enabled=True, backlog_policy="all")
+        old_adjusted = {name + ".JPG" for name, r in before.records.items() if r["status"] == "ba_window"}
+        self.assertTrue(old_adjusted)
+        track_files = list((self.root / "work/t/tracks").glob("*.npz"))
+        self.assertGreaterEqual(len(track_files), 5)
+        after = self.run_session(self.flight.names[6:], resume=True, ba_enabled=True, backlog_policy="all")
+        engine = FakeSession.last.engine
+        self.assertEqual(set(engine.frames), {n + ".JPG" for n in self.flight.names})
+        self.assertTrue(all(engine.frames[name]["adjusted"] for name in old_adjusted))
+        self.assertTrue(engine.store.connected(self.flight.names[2] + ".JPG"))
+        self.assertTrue(all(after.records[n]["status"] == "ba_window" for n in self.flight.names[6:]))
+        _, _, along, across = self.quality(after)
+        self.assertLess(np.median(along), 1.0)
+        self.assertLess(np.median(across), 1.0)
+
+    def test_ba_keeps_fixed_ground_for_every_tile(self):
+        state = self.run_session(self.flight.names[:6], ground_alt=13.0, ba_enabled=True, backlog_policy="all")
+        self.assertEqual(state.runtime["ground_src"], "argument_enu")
+        self.assertTrue(all(r["ground_src"] == "argument_enu" for r in state.records.values()))
+        self.assertEqual({r["ground_alt_enu"] for r in state.records.values()}, {13.0})
+        self.assertEqual({r["status"] for r in state.records.values()}, {"ba_window"})
+
+    def test_resume_processes_more_pending_frames_than_the_window(self):
+        first = self.run_session(self.flight.names[:7], ba_enabled=True, backlog_policy="all", ba_window=3)
+        pending = self.flight.names[3:7]
+        # Recreate a checkpoint with four ingested, never-oriented frames and a
+        # three-frame window. The copied images are already durable, as after a
+        # process exit between ingestion and orientation.
+        records = copy.deepcopy(first.records)
+        for name in pending:
+            record = copy.deepcopy(next(r for r in first.history if r["id"] == name and r["rev"] == 0))
+            for key in ("png", "kml", "rect", "quad", "tile_size", "pose", "delta", "ground_alt_enu",
+                        "ground_src", "ground_settled", "agl_m", "seam", "ba"):
+                record.pop(key, None)
+            record.update(complete=False, status="waiting_scale", timing_ms={})
+            records[name] = record
+            FakeSession.features.discard(name + ".JPG")
+            (self.root / "work/t/tracks" / (name + ".npz")).unlink(missing_ok=True)
+        first.file.write_text(json.dumps(records), encoding="utf-8")
+        solve, current = window_ba.BaEngine.solve, []
+
+        def observe(engine, *args, **kwargs):
+            current.append(engine.order[-1])
+            return solve(engine, *args, **kwargs)
+
+        with mock.patch.object(window_ba.BaEngine, "solve", observe):
+            state = self.run_session([], resume=True, ba_enabled=True, backlog_policy="all", ba_window=3)
+        self.assertEqual(current, [name + ".JPG" for name in pending])
+        self.assertTrue(all(state.records[name]["status"] == "ba_window" for name in pending))
+        self.assertTrue(all(state.records[name]["complete"] for name in pending))
+
+    def test_behind_pending_frames_wait_for_orientation_before_drawing(self):
+        state = self.run_session(self.flight.names[:6], late=8.0, ba_enabled=True)
+        pending = [r for r in state.history if not r.get("complete", True)]
+        self.assertEqual({r["id"] for r in pending}, set(self.flight.names[:6]))
+        self.assertTrue(all(not r.get("png") for r in pending))
+        self.assertTrue(all(r["complete"] and r.get("png") for r in state.records.values()))
+
+    def test_accepted_ba_draw_failure_retries_with_its_matching_pose_and_ground(self):
+        name = self.flight.names[1]
+        failed = []
+
+        def write_once_failure(path, image):
+            path = Path(path)
+            if path.name == name + "_r1.png" and not failed:
+                failed.append(str(path))
+                raise OSError("injected BA draw failure")
+            path.write_bytes(b"png")
+
+        state = self.run_session(self.flight.names[:4], assumed_agl=100.0, ba_enabled=True,
+                                 backlog_policy="all", png_writer=write_once_failure)
+        self.assertEqual(len(failed), 1)
+        history = [r for r in state.history if r["id"] == name]
+        before = next(r for r in history if r["rev"] == 0)
+        failure = next(r for r in history if "injected BA draw failure" in r["msg"])
+        for key in ("png", "pose", "ground_alt_enu"):
+            self.assertEqual(failure[key], before[key])
+        self.assertTrue(failure["ba"]["ok"])
+        final = state.records[name]
+        self.assertEqual(final["status"], "ba_window")
+        self.assertNotEqual(final["png"], before["png"])
+        self.assertGreater(final["rev"], failure["rev"])
+        self.assertAlmostEqual(final["ground_alt_enu"], self.flight.ground, delta=5.0)
+        self.assertGreater(abs(final["ground_alt_enu"] - before["ground_alt_enu"]), 10.0)
+        self.assertAlmostEqual(final["agl_m"], final["pose"]["C"][2] - final["ground_alt_enu"])
+        self.assertGreater(rotation_angle(np.asarray(final["pose"]["R_wc"]) @ np.asarray(before["pose"]["R_wc"]).T), 1.0)
+        _, _, along, _ = self.quality(state)
+        self.assertLess(np.median(along), 1.0)
+
+    def test_ba_rejection_preserves_previously_published_tiles(self):
+        first = self.run_session(self.flight.names[:6], ba_enabled=True, backlog_policy="all")
+        saved = {n: {key: copy.deepcopy(r[key]) for key in ("png", "pose", "ground_alt_enu")}
+                 for n, r in first.records.items()}
+        rejection = dict(ok=False, reason="reprojection", ground=None, ground_pairs=0, changed={})
+        with mock.patch.object(window_ba.BaEngine, "solve", return_value=rejection):
+            after = self.run_session(self.flight.names[6:7], resume=True, ba_enabled=True, backlog_policy="all")
+        for name, published in saved.items():
+            self.assertEqual({key: after.records[name][key] for key in published}, published)
+            self.assertEqual(after.records[name]["status"], "ba_window")
+        current = after.records[self.flight.names[6]]
+        self.assertNotEqual(current["status"], "ba_window")
+        self.assertFalse(current["ba"]["ok"])
+        self.assertIn("reprojection", current["msg"])
+        self.assertTrue(current["complete"])
+
+    def test_ba_resume_tolerates_missing_and_corrupt_tracks(self):
+        self.run_session(self.flight.names[:6], ba_enabled=True, backlog_policy="all")
+        tracks = self.root / "work/t/tracks"
+        (tracks / (self.flight.names[2] + ".npz")).unlink()
+        (tracks / (self.flight.names[3] + ".npz")).write_bytes(b"not an npz archive")
+        state = self.run_session(self.flight.names[6:7], resume=True, ba_enabled=True, backlog_policy="all")
+        self.assertEqual(len(state.records), 7)
+        self.assertEqual(state.records[self.flight.names[6]]["status"], "ba_window")
+        self.assertTrue(state.records[self.flight.names[6]]["complete"])
+        self.assertEqual(len(FakeSession.last.engine.frames), 7)
+
+    def test_opk_default_path_does_not_create_ba_engine(self):
+        FakeSession.attitude_metadata = True
+        with mock.patch.object(FakeSession, "ba_engine", side_effect=AssertionError("OPK must keep the existing path")) as engine:
+            state = self.run_session(self.flight.names[:4], ba_enabled=True, backlog_policy="all")
+        engine.assert_not_called()
+        self.assertNotIn("ba_window", {r["status"] for r in state.records.values()})
+        self.assertTrue(all(r["pose_prior"]["src"] == "opk" for r in state.records.values()))
+        self.assertTrue(all(r["complete"] for r in state.records.values()))
+
+    def test_weak_current_frame_is_not_mislabeled_when_old_window_solves(self):
+        FakeSession.weak_names = {self.flight.names[4]}
+        state = self.run_session(self.flight.names[:5], ba_enabled=True, backlog_policy="all")
+        self.assertTrue(any(r["status"] == "ba_window" for n, r in state.records.items()
+                            if n != self.flight.names[4]))
+        current = state.records[self.flight.names[4]]
+        self.assertNotEqual(current["status"], "ba_window")
+        self.assertTrue(current["complete"])
+        self.assertTrue(current["ba"]["ok"])
+        self.assertFalse(current["ba"]["current_adjusted"])
+        engine = FakeSession.last.engine
+        self.assertFalse(engine.frames[self.flight.names[4] + ".JPG"]["adjusted"])
 
 
 if __name__ == "__main__":
