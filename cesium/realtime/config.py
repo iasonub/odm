@@ -52,3 +52,16 @@ class Config:
     backlog_skip_factor: float = 3.0  # lag > factor * max_lag_s: no matching at all; in between: previous frame only
     window_min_shots: int = 3
     window_without_attitude: bool = False
+    ba_enabled: bool = True
+    ba_window: int = 8
+    ba_max_anchors: int = 8
+    ba_min_shared: int = 15
+    ba_sigma_px: float = 1.5
+    ba_sigma_gps_xy_m: float = 1.0
+    ba_sigma_gps_z_m: float = 2.0
+    ba_sigma_tilt_deg: float = 5.0
+    ba_k1: float = 0.0
+    ba_max_rms_px: float = 4.0
+    ba_redraw_tol_m: float = 0.5      # re-draw a tile when the adjustment moves its footprint by more than this
+    ba_with_attitude: bool = False    # cameras with OPK metadata keep the existing path
+    state_compact_interval_s: float = 5.0
