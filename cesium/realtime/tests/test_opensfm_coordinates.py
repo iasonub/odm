@@ -45,9 +45,10 @@ class OpenSfMCoordinateTests(unittest.TestCase):
         indices = np.arange(2, len(p1), 2)
         rotation, translation = flight.relative(0, 1)
         rel = Rel("ref", len(p1), len(indices), "5_point", rotation, translation)
+        ri, ni = np.arange(len(p1)) * 2 + 10, np.arange(len(p1)) * 3 + 20
         with patch("realtime.osfm_session.pair_geometry.estimate_pair_geometry",
                    return_value=dict(ok=True, solver="two_view")) as geometry:
-            session._georeference_pair(rel, "ref", "new", p1, p2, camera, camera, indices)
+            session._georeference_pair(rel, "ref", "new", p1, p2, camera, camera, indices, ri, ni)
         expected1 = np.column_stack([p1[indices] / (40. / 36.), np.ones(len(indices))])
         expected2 = np.column_stack([p2[indices] / (40. / 36.), np.ones(len(indices))])
         expected1 /= np.linalg.norm(expected1, axis=1, keepdims=True)
@@ -56,6 +57,8 @@ class OpenSfMCoordinateTests(unittest.TestCase):
         np.testing.assert_allclose(rel.b_new, expected2, rtol=0, atol=1e-12)
         np.testing.assert_array_equal(geometry.call_args[0][0], rel.b_ref)
         np.testing.assert_array_equal(geometry.call_args[0][1], rel.b_new)
+        np.testing.assert_array_equal(rel.i_ref, ri[indices])
+        np.testing.assert_array_equal(rel.i_new, ni[indices])
 
     def test_real_two_view_output_flows_into_metric_pair_geometry(self):
         session, flight, camera, p1, p2 = self.pair()
@@ -78,6 +81,9 @@ class OpenSfMCoordinateTests(unittest.TestCase):
         self.assertEqual(len(rels), 1, session.last_errors)
         rel = rels[0]
         self.assertGreaterEqual(rel.n_inl, Config().min_rel_inliers)
+        self.assertTrue(rel.chain)
+        self.assertEqual(len(rel.i_ref), len(rel.b_ref))
+        self.assertEqual(len(rel.i_new), len(rel.b_new))
         self.assertTrue(rel.geom["ok"], rel.geom)
         self.assertLess(rotation_angle(rel.geom["R_wc_new"] @ flight.R[1].T), 3.)
         self.assertAlmostEqual(rel.geom["agl_new"], flight.C[1, 2] - flight.ground, delta=126. * .03)

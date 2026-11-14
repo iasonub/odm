@@ -123,6 +123,7 @@ class Session:
         self._ground_argument = ground_alt      # geographic height from --ground-alt, converted on first ingest
         self.mount = None                       # learned camera-frame offset (Bias.dR), set by the worker
         self.priors, self.exifs, self.cameras, self.focals = {}, {}, {}, {}
+        self._ba_engines = {}                   # (camera ID, pixel focal length) -> numpy window solver
         self.track_yaw_ok = {}                  # name -> prior heading really is a flight direction
         self.done = []
         self.last_errors = []
@@ -170,6 +171,33 @@ class Session:
             return None
         d, focal = self.exifs[name], self.focals[name]
         return agl, agl * d["width"] / focal, agl * d["height"] / focal
+
+    def ba_engine(self, focal_px, camera=None):
+        """Reuse one window per camera/resolution; callers with metadata should pass its camera ID."""
+        self._check_thread()
+        from .window_ba import BaEngine
+        focal_px = float(focal_px)
+        if not np.isfinite(focal_px) or focal_px <= 0:
+            raise ValueError("平差焦距必须是正的有限数值")
+        if camera is None:
+            matches = {self.exifs[name]["camera"] for name, focal in getattr(self, "focals", {}).items()
+                       if float(focal) == focal_px and name in getattr(self, "exifs", {})}
+            if len(matches) > 1:
+                raise ValueError("同焦距包含多个相机，必须显式指定 camera")
+            if matches:
+                camera = matches.pop()
+        if not hasattr(self, "_ba_engines"):
+            self._ba_engines = {}
+        key = (camera, focal_px)
+        if key not in self._ba_engines:
+            cfg = self.cfg
+            self._ba_engines[key] = BaEngine(focal_px, cfg=dict(
+                sigma_px=cfg.ba_sigma_px, sigma_gps_xy=cfg.ba_sigma_gps_xy_m,
+                sigma_gps_z=cfg.ba_sigma_gps_z_m, sigma_tilt_deg=cfg.ba_sigma_tilt_deg,
+                max_rms_px=cfg.ba_max_rms_px, min_agl_m=cfg.min_agl_m, max_agl_m=cfg.max_agl_m),
+                engine=dict(window=cfg.ba_window, max_anchors=cfg.ba_max_anchors,
+                            min_shared=cfg.ba_min_shared, k1=cfg.ba_k1))
+        return self._ba_engines[key]
 
     def _init_ground(self, g, relative, center):
         """Keep fixed sources; allow measured relative altitude to replace estimates."""
@@ -280,11 +308,15 @@ class Session:
         self.priors[name], self.exifs[name], self.focals[name] = prior, d, focal
         return name, d, prior, focal
 
-    def _georeference_pair(self, rel, ref, name, p1, p2, cam1, cam2, inliers):
+    def _georeference_pair(self, rel, ref, name, p1, p2, cam1, cam2, inliers, ri=None, ni=None):
         """Scale, ground height and absolute attitude of one pair (see pair_geometry.py)."""
         index = np.asarray(inliers, dtype=np.int64).reshape(-1)
+        rel.i_ref, rel.i_new = None, None
         if rel.R is None or len(index) < self.cfg.min_rel_inliers:
             index = np.arange(len(p1))          # two-view solver failed: the plane-induced candidates use all matches
+        elif ri is not None and ni is not None:
+            rel.i_ref = np.asarray(ri, dtype=np.int64)[index].copy()
+            rel.i_new = np.asarray(ni, dtype=np.int64)[index].copy()
         rel.b_ref = np.asarray(cam1.pixel_bearing_many(p1[index]), dtype=float)
         rel.b_new = np.asarray(cam2.pixel_bearing_many(p2[index]), dtype=float)
         prior_ref, prior_new = self.priors[ref], self.priors[name]
@@ -305,7 +337,7 @@ class Session:
         rel.geom = geom
         if geom["ok"]:
             if geom["solver"] == "homography":  # ODM's two-view answer was not admissible on this flat scene
-                rel.R, rel.method = geom["R_rel"], "homography"
+                rel.R, rel.t, rel.method = geom["R_rel"], geom["t_rel"], "homography"
 
     def orient(self, name, yaw_hint=None, max_candidates=None):
         """yaw_hint: image-up azimuth of a georeferenced neighbour (or None). max_candidates: limit the
@@ -360,9 +392,11 @@ class Session:
                         expected = self.priors[name].R @ self.priors[ref].R.T
                         residual = cv2.Rodrigues(np.asarray(R))[0] @ expected.T
                         diagnostic = float(np.degrees(np.arccos(np.clip((np.trace(residual)-1)/2, -1, 1))))
-                    rel = Rel(ref, len(matches), len(inliers), method, R, t, diagnostic)
+                    rel = Rel(ref, len(matches), len(inliers), method, R, t, diagnostic,
+                              chain=(ref == candidates[0] and abs(self.priors[ref].capture_time
+                                     - self.priors[name].capture_time) <= self.cfg.strip_gap_s))
                     if general:
-                        self._georeference_pair(rel, ref, name, p1, p2, cam1, cam2, inliers)
+                        self._georeference_pair(rel, ref, name, p1, p2, cam1, cam2, inliers, ri, ni)
                     rels.append(rel)
                 except Exception as exc:
                     message = f"relative {ref}: {exc}"

@@ -11,7 +11,7 @@ import numpy as np
 from realtime.config import Config
 from realtime.ground_model import GroundModel
 from realtime.osfm_session import Session, extract_metadata, xmp_extensions
-from realtime.pose import Pose, R_wc_from_ypr, decide, ypr_from_R_wc
+from realtime.pose import Pose, Rel, R_wc_from_ypr, decide, ypr_from_R_wc
 
 
 class SessionFallbackTests(unittest.TestCase):
@@ -96,6 +96,69 @@ class SessionFallbackTests(unittest.TestCase):
             _, rels, _ = session.orient("new")
         self.assertEqual(called, [2])
         self.assertEqual(len(rels), 1)
+
+    def test_feature_ids_follow_inliers_and_homography_replaces_translation(self):
+        session = self.make_orientation_session()
+        session.last_errors = []
+        p1 = np.arange(80, dtype=float).reshape(40, 2) / 100.
+        p2 = p1 + [.1, .2]
+        camera = SimpleNamespace(pixel_bearing_many=lambda points: np.column_stack([points, np.ones(len(points))]))
+        ri, ni, index = np.arange(40) * 2 + 11, np.arange(40) * 3 + 20, np.arange(10, 40)
+        selected_R, selected_t = np.eye(3), np.array([.2, 1., .3])
+        rel = Rel("ref", 40, len(index), "5_point", np.zeros(3), np.array([1., 0., 0.]))
+        with patch("realtime.osfm_session.pair_geometry.estimate_pair_geometry",
+                   return_value=dict(ok=True, solver="homography", R_rel=selected_R, t_rel=selected_t)):
+            Session._georeference_pair(session, rel, "ref", "new", p1, p2, camera, camera, index, ri, ni)
+        np.testing.assert_array_equal(rel.i_ref, ri[index])
+        np.testing.assert_array_equal(rel.i_new, ni[index])
+        np.testing.assert_allclose(rel.b_ref[:, :2], p1[index])
+        np.testing.assert_allclose(rel.b_new[:, :2], p2[index])
+        np.testing.assert_array_equal(rel.R, selected_R)
+        np.testing.assert_array_equal(rel.t, selected_t)
+        self.assertEqual(rel.method, "homography")
+
+    def test_failed_two_view_has_no_track_ids_even_if_homography_recovers(self):
+        session = self.make_orientation_session()
+        session.last_errors = []
+        points = np.zeros((40, 2))
+        camera = SimpleNamespace(pixel_bearing_many=lambda p: np.column_stack([p, np.ones(len(p))]))
+        for rotation, inliers in ((None, np.arange(40)), (np.zeros(3), np.arange(10))):
+            rel = Rel("ref", 40, len(inliers), "failed", rotation)
+            with patch("realtime.osfm_session.pair_geometry.estimate_pair_geometry",
+                       return_value=dict(ok=True, solver="homography", R_rel=np.eye(3), t_rel=np.ones(3))):
+                Session._georeference_pair(session, rel, "ref", "new", points, points, camera, camera,
+                                           inliers, np.arange(40), np.arange(40))
+            self.assertIsNone(rel.i_ref)
+            self.assertIsNone(rel.i_new)
+            self.assertEqual(len(rel.b_ref), 40)
+
+    def test_chain_marks_only_nearest_capture_time_within_strip_gap(self):
+        session = self.make_orientation_session()
+        session.reconstruction.two_view_reconstruction_general = lambda *args: (
+            np.zeros(3), np.array([1., 0., 0.]), list(range(40)), {"method": "5_point"})
+        _, rels, _ = session.orient("new", max_candidates=2)
+        self.assertEqual({r.ref: r.chain for r in rels}, {"ref": False, "bad": True})
+        session.priors["new"].capture_time = 100.
+        _, rels, _ = session.orient("new", max_candidates=2)
+        self.assertFalse(any(r.chain for r in rels))
+
+    def test_ba_engines_are_separate_by_camera_and_use_configured_limits(self):
+        session = self.make_orientation_session()
+        session.cfg = Config(ba_sigma_px=2., ba_k1=-.03, ba_window=6)
+        first = session.ba_engine(1000., camera="cam")
+        self.assertIs(session.ba_engine(1000.), first)
+        self.assertIs(session.ba_engine(1000., camera="cam"), first)
+        second = session.ba_engine(1000., camera="other")
+        self.assertIsNot(first, second)
+        self.assertIsNot(first, session.ba_engine(2000., camera="cam"))
+        self.assertEqual((first.cfg["sigma_px"], first.opt["k1"], first.opt["window"]), (2., -.03, 6))
+        self.assertEqual(first.cfg["max_rms_px"], session.cfg.ba_max_rms_px)
+        session.exifs["bad"]["camera"] = "other"
+        with self.assertRaisesRegex(ValueError, "camera"):
+            session.ba_engine(1000.)
+        for focal in (0., -1., float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                session.ba_engine(focal, camera="cam")
 
     def ingest_without_opk(self, directory, previous_time, previous_x, shot_time=10, stds=None):
         session = Session.__new__(Session)
