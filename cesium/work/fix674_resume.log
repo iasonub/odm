@@ -1,0 +1,71 @@
+2026-11-13 21:56:45,660 INFO session=scale_fix674_20261113 浏览器 http://127.0.0.1:8081/output/viewer.html?live=1
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49762)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53105)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53744)
+Traceback (most recent call last):
+  File "socketserver.py", line 697, in process_request_thread
+  File "socketserver.py", line 362, in finish_request
+  File "http\server.py", line 672, in __init__
+  File "socketserver.py", line 766, in __init__
+  File "http\server.py", line 436, in handle
+  File "http\server.py", line 424, in handle_one_request
+----------------------------------------
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 54032)
+  File "socketserver.py", line 697, in process_request_thread
+  File "socketserver.py", line 362, in finish_request
+----------------------------------------
+Traceback (most recent call last):
+  File "D:\opendronemap\cesium\realtime\server.py", line 32, in do_GET
+    self.wfile.write(payload)
+  File "http\server.py", line 672, in __init__
+Exception occurred during processing of request from ('127.0.0.1', 63805)
+  File "socketserver.py", line 697, in process_request_thread
+  File "socketserver.py", line 362, in finish_request
+  File "socketserver.py", line 845, in write
+  File "socketserver.py", line 766, in __init__
+  File "http\server.py", line 672, in __init__
+  File "http\server.py", line 436, in handle
+  File "socketserver.py", line 766, in __init__
+  File "http\server.py", line 424, in handle_one_request
+  File "D:\opendronemap\cesium\realtime\server.py", line 32, in do_GET
+    self.wfile.write(payload)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+  File "http\server.py", line 436, in handle
+Traceback (most recent call last):
+  File "http\server.py", line 424, in handle_one_request
+  File "socketserver.py", line 697, in process_request_thread
+  File "D:\opendronemap\cesium\realtime\server.py", line 32, in do_GET
+    self.wfile.write(payload)
+  File "socketserver.py", line 845, in write
+Traceback (most recent call last):
+  File "socketserver.py", line 845, in write
+----------------------------------------
+  File "socketserver.py", line 697, in process_request_thread
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+  File "socketserver.py", line 362, in finish_request
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+  File "http\server.py", line 672, in __init__
+----------------------------------------
+  File "socketserver.py", line 766, in __init__
+  File "socketserver.py", line 362, in finish_request
+  File "http\server.py", line 672, in __init__
+  File "socketserver.py", line 766, in __init__
+  File "http\server.py", line 436, in handle
+  File "http\server.py", line 436, in handle
+  File "http\server.py", line 424, in handle_one_request
+  File "http\server.py", line 424, in handle_one_request
+  File "D:\opendronemap\cesium\realtime\server.py", line 32, in do_GET
+    self.wfile.write(payload)
+  File "D:\opendronemap\cesium\realtime\server.py", line 32, in do_GET
+    self.wfile.write(payload)
+  File "socketserver.py", line 845, in write
+  File "socketserver.py", line 845, in write
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+----------------------------------------

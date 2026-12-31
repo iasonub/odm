@@ -1,0 +1,312 @@
+{
+  "session": "ba674_final_20261114",
+  "python": "D:\\opendronemap\\odm_win\\venv\\Scripts\\python.exe",
+  "numpy": "2.3.2",
+  "graph": {
+    "manifest_records": 674,
+    "camera": "v2 shareuav 1 2388 1592 brown 1.1111",
+    "camera_records": 674,
+    "stored_ba_attempt_frames": 674,
+    "historical_images_with_observations": 176,
+    "feature_keys": 100241,
+    "xy_keys": 100241,
+    "feature_keys_summed_by_image": 100241,
+    "cached_pair_count": 175,
+    "track_archives_found": 674,
+    "missing_attempt_archives": [],
+    "corrupt_archives": [],
+    "cache_complete_for_stored_attempts": true,
+    "rebuild_ms": 15826.378800000384
+  },
+  "selected_empty_frames": [
+    {
+      "name": "X_006_00672.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 1046.5648999997939,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00673.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 1041.3172000007762,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00674.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 762.8987999996752,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00675.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 203.69429999846034,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00676.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 141.72189999953844,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00677.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 163.33730000042124,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00678.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 171.14149999906658,
+      "matching_skipped": true
+    },
+    {
+      "name": "X_006_00679.JPG",
+      "observation_keys": 0,
+      "status": "prior_backlog",
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 7.5751296432987285,
+        "ground_pairs": 57,
+        "rms_px": null,
+        "median_px": null,
+        "inlier_ratio": null,
+        "iterations": null,
+        "n_points": null,
+        "n_obs": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "stored_timing_ms_ba": 133.5713999978907,
+      "matching_skipped": true
+    }
+  ],
+  "latest_eight_stored_attempt_frames": [
+    "X_006_00672.JPG",
+    "X_006_00673.JPG",
+    "X_006_00674.JPG",
+    "X_006_00675.JPG",
+    "X_006_00676.JPG",
+    "X_006_00677.JPG",
+    "X_006_00678.JPG",
+    "X_006_00679.JPG"
+  ],
+  "selected_are_latest_eight_stored_attempts": true,
+  "measurements": {
+    "single": {
+      "name": "X_006_00679.JPG",
+      "elapsed_ms": 142.6093000009132,
+      "result_is_empty": true
+    },
+    "eight_calls": {
+      "elapsed_ms": 932.449899999483,
+      "calls": [
+        {
+          "name": "X_006_00672.JPG",
+          "elapsed_ms": 119.37530000068364,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00673.JPG",
+          "elapsed_ms": 116.82369999834918,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00674.JPG",
+          "elapsed_ms": 110.31060000095749,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00675.JPG",
+          "elapsed_ms": 108.4947999988799,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00676.JPG",
+          "elapsed_ms": 117.24429999958375,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00677.JPG",
+          "elapsed_ms": 127.79690000024857,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00678.JPG",
+          "elapsed_ms": 111.07439999977942,
+          "connected_images": 0,
+          "result_is_empty": true
+        },
+        {
+          "name": "X_006_00679.JPG",
+          "elapsed_ms": 121.23190000056638,
+          "connected_images": 0,
+          "result_is_empty": true
+        }
+      ]
+    },
+    "profile": {
+      "name": "X_006_00679.JPG",
+      "elapsed_ms_with_profiler": 193.44080000155373,
+      "result_is_empty": true,
+      "find_functions": [
+        {
+          "filename": "D:\\opendronemap\\cesium\\realtime\\window_ba.py",
+          "line": 377,
+          "function": "_find",
+          "primitive_calls": 100241,
+          "total_calls": 100241,
+          "self_time_s": 0.11355130000000001,
+          "cumulative_time_s": 0.11355130000000001
+        }
+      ],
+      "total_find_calls": 100241,
+      "top_functions": "         100421 function calls in 0.189 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.075    0.075    0.189    0.189 D:\\opendronemap\\cesium\\realtime\\window_ba.py:402(connected)\n   100241    0.114    0.000    0.114    0.000 D:\\opendronemap\\cesium\\realtime\\window_ba.py:377(_find)\n      176    0.001    0.000    0.001    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 {method 'get' of 'dict' objects}\n        1    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}\n\n\n"
+    }
+  },
+  "source_inference": {
+    "connected": "TrackStore.connected constructs empty roots for an unobserved image, then still scans every historical by_image entry and calls _find for each feature key.",
+    "solve_order": "BaEngine.solve calls connected for all active frames before its weak-camera/too-few-points removal.",
+    "expected_find_calls_for_one_empty_frame": 100241,
+    "expected_find_calls_for_eight_empty_frames": 801928
+  },
+  "limitations": [
+    "This measures a newly reconstructed cached graph in a separate process after replay, not the original worker's scheduler state or a complete BA call.",
+    "No BaEngine.solve or solve_window is called. TrackStore construction and path compression change only subprocess memory.",
+    "Source control-flow inference and measured connected timings/profile counts are reported separately; these results alone do not explain every component of recorded BA or queue latency.",
+    "The selected frames have zero keys in the reconstructed store. Compare selected_are_latest_eight_stored_attempts to distinguish the final window from another set of empty frames.",
+    "Missing or corrupt track archives make this graph incomplete relative to the live engine; the report lists such gaps explicitly.",
+    "The profiler adds overhead. Its elapsed time must not be substituted for the unprofiled single/eight-call measurements.",
+    "Historical timing_ms.ba includes all engine.solve bookkeeping and any numerical solve; recorded too_few_points may therefore still have substantial bookkeeping time."
+  ]
+}
+

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "realtime\\window_ba.py",
+    "sha256": "DBF481F3F6AF6A752B471DCAED39E0B091F7E96DBF9CF8CA9B3A93897FCA0AA9",
+    "match": true
+  },
+  {
+    "file": "tools\\ba_offline.py",
+    "sha256": "8E282FF4347082FC2882D383E48235E4FF16BE738BA696011E177ABE8FEC9B1D",
+    "match": true
+  },
+  {
+    "file": "realtime\\tests\\synthetic_ba.py",
+    "sha256": "230FDFDA4F4D23B841B8F606A98835396F0115268A3ED4E6906F4F7CD8097172",
+    "match": true
+  },
+  {
+    "file": "realtime\\tests\\test_window_ba.py",
+    "sha256": "4E65713C5F68FE98F31DCEC1452846ED149A491CFA565CD45CC0DC723E1DC9EC",
+    "match": true
+  },
+  {
+    "file": "realtime\\tests\\test_state_journal.py",
+    "sha256": "27D1C4FDDD5DEAB24D70C63EAB1890CE1B297F2C3878BB3696EABA3B8C9E0436",
+    "match": true
+  },
+  {
+    "file": "realtime\\tests\\test_ba_offline.py",
+    "sha256": "24D46E64A192879F4F5CCFA19C74C235A5AD46C0669E41803E6C5B733981B394",
+    "match": true
+  }
+]

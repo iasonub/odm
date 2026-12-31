@@ -1,0 +1,346 @@
+{
+  "output": "D:\\opendronemap\\cesium\\work\\ba_native_1.json",
+  "input_sha256": "6db02beab2f398999e9e5ee78b2d128ea666a0e9c41127a392bb1304282718e1",
+  "runtime": {
+    "python": "D:\\opendronemap\\odm_win\\venv\\Scripts\\python.exe",
+    "numpy": "2.3.2",
+    "opencv": "4.12.0",
+    "logical_cpu_count": 28,
+    "requested_openblas_threads": "1",
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OPENBLAS_DEFAULT_NUM_THREADS": null,
+      "GOTO_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    },
+    "numpy_build": {
+      "Compilers": {
+        "c": {
+          "name": "msvc",
+          "linker": "link",
+          "version": "19.44.35213",
+          "commands": "cl"
+        },
+        "cython": {
+          "name": "cython",
+          "linker": "cython",
+          "version": "3.1.2",
+          "commands": "cython"
+        },
+        "c++": {
+          "name": "msvc",
+          "linker": "link",
+          "version": "19.44.35213",
+          "commands": "cl"
+        }
+      },
+      "Machine Information": {
+        "host": {
+          "cpu": "x86_64",
+          "family": "x86_64",
+          "endian": "little",
+          "system": "windows"
+        },
+        "build": {
+          "cpu": "x86_64",
+          "family": "x86_64",
+          "endian": "little",
+          "system": "windows"
+        }
+      },
+      "Build Dependencies": {
+        "blas": {
+          "name": "scipy-openblas",
+          "found": true,
+          "version": "0.3.30",
+          "detection method": "pkgconfig",
+          "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+          "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+          "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24",
+          "pc file directory": "D:/a/numpy/numpy/.openblas"
+        },
+        "lapack": {
+          "name": "scipy-openblas",
+          "found": true,
+          "version": "0.3.30",
+          "detection method": "pkgconfig",
+          "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+          "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-sokdaj8v/cp312-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+          "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24",
+          "pc file directory": "D:/a/numpy/numpy/.openblas"
+        }
+      },
+      "Python Information": {
+        "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\build-env-8hs1bp3b\\Scripts\\python.exe",
+        "version": "3.12"
+      },
+      "SIMD Extensions": {
+        "baseline": [
+          "SSE",
+          "SSE2",
+          "SSE3"
+        ],
+        "found": [
+          "SSSE3",
+          "SSE41",
+          "POPCNT",
+          "SSE42",
+          "AVX",
+          "F16C",
+          "FMA3",
+          "AVX2"
+        ],
+        "not found": [
+          "AVX512F",
+          "AVX512CD",
+          "AVX512_SKX",
+          "AVX512_CLX",
+          "AVX512_CNL",
+          "AVX512_ICL"
+        ]
+      }
+    },
+    "opencv_original_threads": 28,
+    "opencv_build_parallel_lines": [
+      "Parallel framework:            Concurrency",
+      "Intel IPP:                   2022.1.0 [2022.1.0]",
+      "Intel IPP IW:                sources (2022.1.0)"
+    ],
+    "threadpools_before": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\opendronemap\\odm_win\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-860d95b1c38e637ce4509f5fa24fbf2a.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ],
+    "threadpools_after": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "D:\\opendronemap\\odm_win\\venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-860d95b1c38e637ce4509f5fa24fbf2a.dll",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ]
+  },
+  "ba_trials": [
+    {
+      "trial": 1,
+      "solve_ms": 52.552599998307414,
+      "accepted": true,
+      "reason": "",
+      "rms_px": 0.4935249772765802,
+      "iterations": 2,
+      "n_points": 3388,
+      "n_obs": 6975,
+      "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+      "poses_rounded_9_sha256": "6550379184cbf5944d67a50cb9022b4bf7712b7564a9b8d94cae1d512bed4a17",
+      "max_abs_C_difference_from_trial1": 0.0,
+      "max_abs_R_difference_from_trial1": 0.0
+    },
+    {
+      "trial": 2,
+      "solve_ms": 55.027899998094654,
+      "accepted": true,
+      "reason": "",
+      "rms_px": 0.4935249772765802,
+      "iterations": 2,
+      "n_points": 3388,
+      "n_obs": 6975,
+      "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+      "poses_rounded_9_sha256": "6550379184cbf5944d67a50cb9022b4bf7712b7564a9b8d94cae1d512bed4a17",
+      "max_abs_C_difference_from_trial1": 0.0,
+      "max_abs_R_difference_from_trial1": 0.0
+    },
+    {
+      "trial": 3,
+      "solve_ms": 58.35789999764529,
+      "accepted": true,
+      "reason": "",
+      "rms_px": 0.4935249772765802,
+      "iterations": 2,
+      "n_points": 3388,
+      "n_obs": 6975,
+      "poses_sha256": "beb04f7ae131a6c255749cc64cc689fc2cf0132f2b8052b766a061c0b3c4cc15",
+      "poses_rounded_9_sha256": "6550379184cbf5944d67a50cb9022b4bf7712b7564a9b8d94cae1d512bed4a17",
+      "max_abs_C_difference_from_trial1": 0.0,
+      "max_abs_R_difference_from_trial1": 0.0
+    }
+  ],
+  "warp": {
+    "image": "D:\\opendronemap\\cesium\\work\\ba674_20261114\\images\\X_006_00012.JPG",
+    "image_file_sha256": "f78ba950f2f479f346000dcdabeec9fd890f3b6fc4d024ea9fc57eafe656762d",
+    "quad": [
+      [
+        120.29585756889269,
+        33.320224050421125
+      ],
+      [
+        120.29520107257188,
+        33.32115881346719
+      ],
+      [
+        120.29442290309855,
+        33.3208143839096
+      ],
+      [
+        120.29509741211875,
+        33.31981495320809
+      ]
+    ],
+    "max_side": 1536,
+    "trials": [
+      {
+        "trial": 1,
+        "mode": "original",
+        "requested_threads": 28,
+        "reported_threads": 28,
+        "warp_ms": 12.460099998861551,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 1,
+        "mode": "one",
+        "requested_threads": 1,
+        "reported_threads": 1,
+        "warp_ms": 53.411299999424955,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 2,
+        "mode": "one",
+        "requested_threads": 1,
+        "reported_threads": 1,
+        "warp_ms": 43.68609999801265,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 2,
+        "mode": "original",
+        "requested_threads": 28,
+        "reported_threads": 28,
+        "warp_ms": 8.997299999464303,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 3,
+        "mode": "original",
+        "requested_threads": 28,
+        "reported_threads": 28,
+        "warp_ms": 9.055200000148034,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      },
+      {
+        "trial": 3,
+        "mode": "one",
+        "requested_threads": 1,
+        "reported_threads": 1,
+        "warp_ms": 44.99270000087563,
+        "shape": [
+          1536,
+          1380,
+          4
+        ],
+        "rectangle": [
+          120.29442290309855,
+          33.31981495320809,
+          120.29585756889269,
+          33.32115881346719
+        ],
+        "size": [
+          1380,
+          1536
+        ],
+        "output_sha256": "577675712c6f5d6df8f7d02c423c49e51402101339cb74f15c78c95cb307e9fa"
+      }
+    ],
+    "median_ms": {
+      "original": 9.055200000148034,
+      "one": 44.99270000087563
+    }
+  }
+}

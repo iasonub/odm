@@ -1,0 +1,159 @@
+test_gate_on_a_synthetic_session (test_ba_offline.OfflineTest.test_gate_on_a_synthetic_session) ... ok
+test_area_overlap_uses_image_width_and_height (test_candidates.CandidateTests.test_area_overlap_uses_image_width_and_height) ... ok
+test_empty (test_candidates.CandidateTests.test_empty) ... ok
+test_hover_keeps_recent_frame (test_candidates.CandidateTests.test_hover_keeps_recent_frame) ... ok
+test_out_of_order_uses_nearest_capture_time (test_candidates.CandidateTests.test_out_of_order_uses_nearest_capture_time) ... ok
+test_straight_favors_useful_baseline (test_candidates.CandidateTests.test_straight_favors_useful_baseline) ... ok
+test_turn_and_neighbor_strip (test_candidates.CandidateTests.test_turn_and_neighbor_strip) ... ok
+test_unknown_scale_ignores_stale_pose_height (test_candidates.CandidateTests.test_unknown_scale_ignores_stale_pose_height) ... ok
+test_bias_age_and_gate (test_decide.DecideTests.test_bias_age_and_gate) ... ok
+test_missing_attitude_accepts_mount_direction_but_rejects_excessive_tilt (test_decide.DecideTests.test_missing_attitude_accepts_mount_direction_but_rejects_excessive_tilt) ... ok
+test_opk_pair_still_obeys_metadata_attitude_gate (test_decide.DecideTests.test_opk_pair_still_obeys_metadata_attitude_gate) ... ok
+test_pair_cannot_replace_an_adjusted_reference_pose (test_decide.DecideTests.test_pair_cannot_replace_an_adjusted_reference_pose) ... ok
+test_relative_chain_position_and_rotation (test_decide.DecideTests.test_relative_chain_position_and_rotation) ... ok
+test_rotation_only_and_low_inliers (test_decide.DecideTests.test_rotation_only_and_low_inliers) ... ok
+test_smoothed_bias_stays_rotation (test_decide.DecideTests.test_smoothed_bias_stays_rotation) ... ok
+test_window_gate_and_prior (test_decide.DecideTests.test_window_gate_and_prior) ... ok
+test_old_behaviour_would_fail_the_same_check (test_flow.FlowTest.test_old_behaviour_would_fail_the_same_check)
+Nadir + track heading with a *perfect* ground height is not enough for a tilted fixed camera. ... ok
+test_scale_unknown_until_first_pair (test_flow.FlowTest.test_scale_unknown_until_first_pair) ... ok
+test_two_strips_fixed_tilted_camera (test_flow.FlowTest.test_two_strips_fixed_tilted_camera) ... ok
+test_bad_altitude_horizon_and_camera (test_footprint.FootprintTests.test_bad_altitude_horizon_and_camera) ... ok
+test_dateline_and_degenerate_rejected (test_footprint.FootprintTests.test_dateline_and_degenerate_rejected) ... ok
+test_north_up_nadir_geometry (test_footprint.FootprintTests.test_north_up_nadir_geometry) ... ok
+test_oblique_transparency_and_unicode_path (test_footprint.FootprintTests.test_oblique_transparency_and_unicode_path) ... ok
+test_warp_preserves_colored_corners (test_footprint.FootprintTests.test_warp_preserves_colored_corners) ... ok
+test_ba_chain_requires_enough_pairs_and_survives_round_trip (test_ground_priority.GroundPriorityTests.test_ba_chain_requires_enough_pairs_and_survives_round_trip) ... ok
+test_dji_ground_remains_fixed_while_collecting_pair_estimates (test_ground_priority.GroundPriorityTests.test_dji_ground_remains_fixed_while_collecting_pair_estimates) ... ok
+test_explicit_ground_wins_and_is_converted_once (test_ground_priority.GroundPriorityTests.test_explicit_ground_wins_and_is_converted_once) ... ok
+test_fixed_height_wins_over_ba_chain_and_invalid_estimate_is_ignored (test_ground_priority.GroundPriorityTests.test_fixed_height_wins_over_ba_chain_and_invalid_estimate_is_ignored) ... ok
+test_no_metadata_keeps_scale_unknown (test_ground_priority.GroundPriorityTests.test_no_metadata_keeps_scale_unknown) ... ok
+test_relative_height_replaces_assumed_and_image_estimates (test_ground_priority.GroundPriorityTests.test_relative_height_replaces_assumed_and_image_estimates) ... ok
+test_box_and_escaped_values (test_kml.KmlTests.test_box_and_escaped_values) ... ok
+test_legacy_template_bytes (test_kml.KmlTests.test_legacy_template_bytes) ... ok
+test_atomic_track_replacement_failure_preserves_previous_archive (test_live_ba_helpers.LiveBaHelpersTest.test_atomic_track_replacement_failure_preserves_previous_archive) ... ok
+test_invalid_second_pair_does_not_publish_first_pair (test_live_ba_helpers.LiveBaHelpersTest.test_invalid_second_pair_does_not_publish_first_pair) ... ok
+test_redraw_shift_includes_translation_rotation_and_own_ground (test_live_ba_helpers.LiveBaHelpersTest.test_redraw_shift_includes_translation_rotation_and_own_ground) ... ok
+test_reextracted_features_reject_cache_without_mutating_tracks (test_live_ba_helpers.LiveBaHelpersTest.test_reextracted_features_reject_cache_without_mutating_tracks) ... ok
+test_track_roundtrip_uses_feature_ids_without_pickle (test_live_ba_helpers.LiveBaHelpersTest.test_track_roundtrip_uses_feature_ids_without_pickle) ... ok
+test_nadir_and_invalid_rays (test_math.MathTests.test_nadir_and_invalid_rays) ... ok
+test_original_body_and_1000_samples (test_math.MathTests.test_original_body_and_1000_samples) ... ok
+test_ypr_roundtrip_and_ray_intersection (test_math.MathTests.test_ypr_roundtrip_and_ray_intersection) ... ok
+test_inlier_indices_use_original_normalized_image_coordinates (test_opensfm_coordinates.OpenSfMCoordinateTests.test_inlier_indices_use_original_normalized_image_coordinates) ... ok
+test_real_two_view_output_flows_into_metric_pair_geometry (test_opensfm_coordinates.OpenSfMCoordinateTests.test_real_two_view_output_flows_into_metric_pair_geometry) ... ok
+test_degenerate_pairs_are_rejected (test_pair_geometry.PairGeometryTest.test_degenerate_pairs_are_rejected) ... ok
+test_gps_noise_budget (test_pair_geometry.PairGeometryTest.test_gps_noise_budget) ... ok
+test_opposite_strips_with_tilted_fixed_camera (test_pair_geometry.PairGeometryTest.test_opposite_strips_with_tilted_fixed_camera) ... ok
+test_planar_twin_is_not_used (test_pair_geometry.PairGeometryTest.test_planar_twin_is_not_used) ... ok
+test_scale_heading_and_tilt (test_pair_geometry.PairGeometryTest.test_scale_heading_and_tilt) ... ok
+test_similarity_fallback_heading_in_all_quadrants (test_pair_geometry.PairGeometryTest.test_similarity_fallback_heading_in_all_quadrants) ... ok
+test_height_option_cannot_silently_change_existing_worker (test_replay.ReplayTests.test_height_option_cannot_silently_change_existing_worker) ... ok
+test_run_live_passes_assumed_agl_and_reports_after_worker_exit (test_replay.ReplayTests.test_run_live_passes_assumed_agl_and_reports_after_worker_exit) ... ok
+test_summary_includes_ba_acceptance_from_uncompacted_journal (test_replay.ReplayTests.test_summary_includes_ba_acceptance_from_uncompacted_journal) ... ok
+test_ba_acceptance_final_status_and_diagnostics_have_distinct_denominators (test_report.ReportTests.test_ba_acceptance_final_status_and_diagnostics_have_distinct_denominators) ... ok
+test_empty_and_unavailable_values_are_valid_json (test_report.ReportTests.test_empty_and_unavailable_values_are_valid_json) ... ok
+test_ground_and_seam_distributions_do_not_pool_point_quantiles (test_report.ReportTests.test_ground_and_seam_distributions_do_not_pool_point_quantiles) ... ok
+test_corrupt_completed_reference_does_not_block_other_jobs (test_resume.ResumeTests.test_corrupt_completed_reference_does_not_block_other_jobs) ... ok
+test_delete_during_capture_time_does_not_stop_scanning (test_resume.ResumeTests.test_delete_during_capture_time_does_not_stop_scanning) ... ok
+test_inflight_uses_copy_after_original_removed (test_resume.ResumeTests.test_inflight_uses_copy_after_original_removed) ... ok
+test_missing_source_and_copy_finishes_as_gone (test_resume.ResumeTests.test_missing_source_and_copy_finishes_as_gone) ... ok
+test_recovered_source_is_not_queued_twice_but_overwrite_is (test_resume.ResumeTests.test_recovered_source_is_not_queued_twice_but_overwrite_is) ... ok
+test_poll_static_and_invalid_cursor (test_server.ServerTests.test_poll_static_and_invalid_cursor) ... ok
+test_dji_xmp_extensions_scan_all_app1_segments (test_session_fallback.MetadataCompatibilityTests.test_dji_xmp_extensions_scan_all_app1_segments) ... ok
+test_exif_signature_adapts_both_generations (test_session_fallback.MetadataCompatibilityTests.test_exif_signature_adapts_both_generations) ... ok
+test_shareuav_empty_altitude_ref_normalized_only_for_zero (test_session_fallback.MetadataCompatibilityTests.test_shareuav_empty_altitude_ref_normalized_only_for_zero) ... ok
+test_ba_engines_are_separate_by_camera_and_use_configured_limits (test_session_fallback.SessionFallbackTests.test_ba_engines_are_separate_by_camera_and_use_configured_limits) ... ok
+test_chain_marks_only_nearest_capture_time_within_strip_gap (test_session_fallback.SessionFallbackTests.test_chain_marks_only_nearest_capture_time_within_strip_gap) ... ok
+test_failed_two_view_has_no_track_ids_even_if_homography_recovers (test_session_fallback.SessionFallbackTests.test_failed_two_view_has_no_track_ids_even_if_homography_recovers) ... ok
+test_feature_ids_follow_inliers_and_homography_replaces_translation (test_session_fallback.SessionFallbackTests.test_feature_ids_follow_inliers_and_homography_replaces_translation) ... ok
+test_legacy_tracking_api_receives_six_arguments (test_session_fallback.SessionFallbackTests.test_legacy_tracking_api_receives_six_arguments) ... ok
+test_metadata_capture_time_used_when_watcher_time_missing (test_session_fallback.SessionFallbackTests.test_metadata_capture_time_used_when_watcher_time_missing) ... ok
+test_missing_opk_heading_is_forward_for_out_of_order_capture (test_session_fallback.SessionFallbackTests.test_missing_opk_heading_is_forward_for_out_of_order_capture) ... ok
+test_pair_and_window_errors_preserve_relative_fallback (test_session_fallback.SessionFallbackTests.test_pair_and_window_errors_preserve_relative_fallback) ... ok
+test_rtk_standard_deviations_set_conservative_pose_accuracy (test_session_fallback.SessionFallbackTests.test_rtk_standard_deviations_set_conservative_pose_accuracy) ... ok
+test_window_without_new_image_keeps_relative_solution (test_session_fallback.SessionFallbackTests.test_window_without_new_image_keeps_relative_solution) ... ok
+test_concurrent_publish_atomic_manifest (test_state.StateTests.test_concurrent_publish_atomic_manifest) ... ok
+test_failed_fsync_removes_unconfirmed_line (test_state.StateTests.test_failed_fsync_removes_unconfirmed_line) ... ok
+test_failed_serialization_preserves_snapshot (test_state.StateTests.test_failed_serialization_preserves_snapshot) ... ok
+test_load_manifest_is_read_only_and_resume_removes_old_torn_tail (test_state.StateTests.test_load_manifest_is_read_only_and_resume_removes_old_torn_tail) ... ok
+test_load_manifest_rejects_middle_corruption_and_nonfinite_snapshot (test_state.StateTests.test_load_manifest_rejects_middle_corruption_and_nonfinite_snapshot) ... ok
+test_load_manifest_replays_durable_publication_after_compaction_race (test_state.StateTests.test_load_manifest_replays_durable_publication_after_compaction_race) ... ok
+test_persistent_journal_lock_rolls_back_memory_cursor_and_sources (test_state.StateTests.test_persistent_journal_lock_rolls_back_memory_cursor_and_sources) ... ok
+test_persistent_manifest_lock_preserves_journal_and_old_snapshot (test_state.StateTests.test_persistent_manifest_lock_preserves_journal_and_old_snapshot) ... ok
+test_publish_revision_snapshot_and_resume (test_state.StateTests.test_publish_revision_snapshot_and_resume) ... ok
+test_runtime_json_validation_and_isolation (test_state.StateTests.test_runtime_json_validation_and_isolation) ... ok
+test_transient_journal_lock_retries (test_state.StateTests.test_transient_journal_lock_retries) ... ok
+test_transient_manifest_lock_retries_atomic_replace (test_state.StateTests.test_transient_manifest_lock_retries_atomic_replace) ... ok
+test_waiting_scale_and_multiple_reprojections (test_state.StateTests.test_waiting_scale_and_multiple_reprojections) ... ok
+test_close_writes_the_complete_manifest (test_state_journal.StateJournalTest.test_close_writes_the_complete_manifest) ... ok
+test_new_session_refuses_existing_journal (test_state_journal.StateJournalTest.test_new_session_refuses_existing_journal) ... ok
+test_periodic_compaction_and_cost (test_state_journal.StateJournalTest.test_periodic_compaction_and_cost) ... ok
+test_publication_is_durable_without_rewriting_the_manifest (test_state_journal.StateJournalTest.test_publication_is_durable_without_rewriting_the_manifest) ... ok
+test_torn_last_line_is_ignored (test_state_journal.StateJournalTest.test_torn_last_line_is_ignored) ... ok
+test_backlog_lag_and_old_ground_source_fail_without_relaxed_thresholds (test_validate_geometry.GeometryAcceptanceTests.test_backlog_lag_and_old_ground_source_fail_without_relaxed_thresholds) ... ok
+test_reference_frame_is_covered_by_its_neighbors_recomputed_seam (test_validate_geometry.GeometryAcceptanceTests.test_reference_frame_is_covered_by_its_neighbors_recomputed_seam) ... ok
+test_unmeasured_adjusted_frame_and_changed_seam_cannot_pass (test_validate_geometry.GeometryAcceptanceTests.test_unmeasured_adjusted_frame_and_changed_seam_cannot_pass) ... ok
+test_capture_order_and_non_image_record (test_watcher.WatcherTests.test_capture_order_and_non_image_record) ... ok
+test_deleted_partial_file_does_not_block_idle_shutdown (test_watcher.WatcherTests.test_deleted_partial_file_does_not_block_idle_shutdown) ... ok
+test_overwrite_with_identical_stat_is_detected_by_hash (test_watcher.WatcherTests.test_overwrite_with_identical_stat_is_detected_by_hash) ... ok
+test_resume_finished_skipped_inflight_requeued (test_watcher.WatcherTests.test_resume_finished_skipped_inflight_requeued) ... ok
+test_slow_write_and_timeout_across_changes (test_watcher.WatcherTests.test_slow_write_and_timeout_across_changes) ... ok
+test_stable_complete_deduplicated_and_ascii_copy (test_watcher.WatcherTests.test_stable_complete_deduplicated_and_ascii_copy) ... ok
+test_free_height_wanders_fixed_height_does_not (test_window_ba.EngineTest.test_free_height_wanders_fixed_height_does_not)
+Why the plane height is not adjusted: with an uncalibrated lens a free 3-D solution drifts. ... ok
+test_long_flight_and_skipped_frames (test_window_ba.EngineTest.test_long_flight_and_skipped_frames) ... ok
+test_offline_calibration_of_radial_distortion (test_window_ba.EngineTest.test_offline_calibration_of_radial_distortion) ... ok
+test_other_conditions (test_window_ba.EngineTest.test_other_conditions) ... ok
+test_three_strips_uncalibrated_lens_tilted_mount (test_window_ba.EngineTest.test_three_strips_uncalibrated_lens_tilted_mount) ... ok
+test_centroid_shift_ignores_common_tilt_and_distortion (test_window_ba.GroundTest.test_centroid_shift_ignores_common_tilt_and_distortion) ... ok
+test_chain_is_better_than_single_pairs (test_window_ba.GroundTest.test_chain_is_better_than_single_pairs) ... ok
+test_anchors_are_not_moved (test_window_ba.SolverTest.test_anchors_are_not_moved) ... ok
+test_recovers_truth_from_perturbed_start (test_window_ba.SolverTest.test_recovers_truth_from_perturbed_start) ... ok
+test_rejections (test_window_ba.SolverTest.test_rejections) ... ok
+test_tracks_merge_and_conflicts_are_dropped (test_window_ba.TrackStoreTest.test_tracks_merge_and_conflicts_are_dropped) ... ok
+test_broken_pair_archive_does_not_stop_resume_redraw (test_worker_failures.WorkerFailureTests.test_broken_pair_archive_does_not_stop_resume_redraw) ... ok
+test_dependent_seam_publish_failure_does_not_rollback_reference (test_worker_failures.WorkerFailureTests.test_dependent_seam_publish_failure_does_not_rollback_reference) ... ok
+test_interrupted_pair_write_preserves_last_complete_archive (test_worker_failures.WorkerFailureTests.test_interrupted_pair_write_preserves_last_complete_archive) ... ok
+test_kml_failure_after_png_keeps_the_old_published_artifacts (test_worker_failures.WorkerFailureTests.test_kml_failure_after_png_keeps_the_old_published_artifacts) ... ok
+test_main_publish_failure_restores_drawn_height_before_retry (test_worker_failures.WorkerFailureTests.test_main_publish_failure_restores_drawn_height_before_retry) ... ok
+test_accepted_ba_draw_failure_retries_with_its_matching_pose_and_ground (test_worker_flow.WorkerFlowTest.test_accepted_ba_draw_failure_retries_with_its_matching_pose_and_ground) ... SfM 失败，保留先验 a1.JPG
+Traceback (most recent call last):
+  File "D:\opendronemap\cesium\realtime\live_mosaic.py", line 743, in worker
+    publish_tile(name, draw=status == "ba_window" or not same_pose(tile["drawn"], corrected[name])
+  File "D:\opendronemap\cesium\realtime\live_mosaic.py", line 427, in publish_tile
+    render(record, name, tile["prior"], pose.C, pose.R, tile["focal"], tile["path"], ground)
+  File "D:\opendronemap\cesium\realtime\live_mosaic.py", line 394, in render
+    write_png(output / "overlays" / filename, image)
+  File "D:\opendronemap\cesium\realtime\tests\test_worker_flow.py", line 510, in write_once_failure
+    raise OSError("injected BA draw failure")
+OSError: injected BA draw failure
+ok
+test_assumed_agl_is_provisional (test_worker_flow.WorkerFlowTest.test_assumed_agl_is_provisional) ... ok
+test_ba_keeps_fixed_ground_for_every_tile (test_worker_flow.WorkerFlowTest.test_ba_keeps_fixed_ground_for_every_tile) ... ok
+test_ba_rejection_preserves_previously_published_tiles (test_worker_flow.WorkerFlowTest.test_ba_rejection_preserves_previously_published_tiles) ... ok
+test_ba_resume_rebuilds_engine_and_continues_adjusting (test_worker_flow.WorkerFlowTest.test_ba_resume_rebuilds_engine_and_continues_adjusting) ... ok
+test_ba_resume_tolerates_missing_and_corrupt_tracks (test_worker_flow.WorkerFlowTest.test_ba_resume_tolerates_missing_and_corrupt_tracks) ... 恢复连接点失败 a3.JPG: This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.
+ok
+test_ba_without_height_or_attitude_updates_old_tiles (test_worker_flow.WorkerFlowTest.test_ba_without_height_or_attitude_updates_old_tiles) ... ok
+test_behind_matches_previous_frame_only (test_worker_flow.WorkerFlowTest.test_behind_matches_previous_frame_only) ... ok
+test_behind_pending_frames_wait_for_orientation_before_drawing (test_worker_flow.WorkerFlowTest.test_behind_pending_frames_wait_for_orientation_before_drawing) ... ok
+test_camera_mounted_backwards_or_sideways (test_worker_flow.WorkerFlowTest.test_camera_mounted_backwards_or_sideways) ... ok
+test_far_behind_without_reliable_ground_keeps_matching (test_worker_flow.WorkerFlowTest.test_far_behind_without_reliable_ground_keeps_matching) ... ok
+test_fixed_ground_is_never_overwritten (test_worker_flow.WorkerFlowTest.test_fixed_ground_is_never_overwritten) ... ok
+test_fresh_arrivals_defer_display_while_an_old_geometry_job_waits (test_worker_flow.WorkerFlowTest.test_fresh_arrivals_defer_display_while_an_old_geometry_job_waits) ... ok
+test_gps_altitude_as_height_above_ground_is_not_enough (test_worker_flow.WorkerFlowTest.test_gps_altitude_as_height_above_ground_is_not_enough)
+--ground-alt 0 == 'use the GPS altitude as the flight height': about 10 % too large here. ... ok
+test_no_height_and_no_attitude_metadata (test_worker_flow.WorkerFlowTest.test_no_height_and_no_attitude_metadata) ... ok
+test_old_session_with_invented_height_is_refused (test_worker_flow.WorkerFlowTest.test_old_session_with_invented_height_is_refused) ... ok
+test_opk_default_path_does_not_create_ba_engine (test_worker_flow.WorkerFlowTest.test_opk_default_path_does_not_create_ba_engine) ... ok
+test_resume_keeps_the_ground_model (test_worker_flow.WorkerFlowTest.test_resume_keeps_the_ground_model) ... ok
+test_resume_processes_more_pending_frames_than_the_window (test_worker_flow.WorkerFlowTest.test_resume_processes_more_pending_frames_than_the_window) ... ok
+test_weak_current_frame_is_not_mislabeled_when_old_window_solves (test_worker_flow.WorkerFlowTest.test_weak_current_frame_is_not_mislabeled_when_old_window_solves) ... ok
+test_failed_reference_redraw_is_published_and_preserves_actual_png (test_worker_regression.WorkerRegressionTests.test_failed_reference_redraw_is_published_and_preserves_actual_png) ... ok
+test_reprojected_seams_use_each_png_actual_pose_and_height (test_worker_regression.WorkerRegressionTests.test_reprojected_seams_use_each_png_actual_pose_and_height) ... ok
+test_restored_pair_bearings_keep_published_seams_consistent (test_worker_regression.WorkerRegressionTests.test_restored_pair_bearings_keep_published_seams_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 139 tests in 175.588s
+
+OK

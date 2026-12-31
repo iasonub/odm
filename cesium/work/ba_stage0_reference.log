@@ -1,0 +1,25 @@
+Python: D:\opendronemap\odm_win\venv\Scripts\python.exe
+NumPy: 2.3.2
+..D:\opendronemap\cesium\realtime_ba_reference\realtime\tests\test_state_journal.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\User\\AppData\\Local\\Temp\\state_journal_01b467yb\\manifest.journal.jsonl' mode='a' encoding='utf-8'>
+  State("s", self.dir, compact_interval_s=3600).publish(record(1))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.unittest\case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\User\\AppData\\Local\\Temp\\state_journal_jj7kfgg0\\manifest.journal.jsonl' mode='a' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.Funittest\case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\User\\AppData\\Local\\Temp\\state_journal_n0wn1px4\\manifest.journal.jsonl' mode='a' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.D:\opendronemap\cesium\realtime_ba_reference\realtime\window_ba.py:391: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\User\\AppData\\Local\\Temp\\state_journal_e32l0qjf\\manifest.journal.jsonl' mode='ab' closefd=True>
+  self.by_image.setdefault(image, []).append(key)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........
+======================================================================
+FAIL: test_publication_is_durable_without_rewriting_the_manifest (realtime.tests.test_state_journal.StateJournalTest.test_publication_is_durable_without_rewriting_the_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\opendronemap\cesium\realtime_ba_reference\realtime\tests\test_state_journal.py", line 30, in test_publication_is_durable_without_rewriting_the_manifest
+    self.assertFalse((self.dir / "manifest.journal.jsonl").exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 17 tests in 236.922s
+
+FAILED (failures=1)

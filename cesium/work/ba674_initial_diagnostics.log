@@ -1,0 +1,1319 @@
+{
+  "output": "D:\\opendronemap\\cesium\\docs\\ba674_initial_diagnostics.json",
+  "session": "ba674_20261114",
+  "total_records": 674,
+  "final_status_counts": {
+    "ba_window": 257,
+    "pair_aligned": 12,
+    "pair_aligned_ref": 4,
+    "prior": 2,
+    "prior_backlog": 262,
+    "prior_bias": 137
+  },
+  "matching_skipped_count": 377,
+  "ba": {
+    "attempted": 674,
+    "accepted_windows": 290,
+    "current_frame_adjusted": 195,
+    "accepted_without_current_frame": 95,
+    "rejected": 384,
+    "unclassified": 0,
+    "window_acceptance_rate": 0.43026706231454004,
+    "current_frame_adjustment_rate": 0.2893175074183976,
+    "cohorts": {
+      "all_attempts": {
+        "records": 674,
+        "timing_ms_ba": {
+          "n": 674,
+          "median": 229.45110000182467,
+          "p90": 847.1022899997479,
+          "p95": 882.38033500038,
+          "max": 2528.776099999959
+        },
+        "timing_ms_ba_total": 223082.7506999376,
+        "timing_ms_ba_over_200": 387,
+        "timing_ms_ba_over_200_fraction": 0.5741839762611276,
+        "gps_shift_m": {
+          "n": 290,
+          "median": 3.906685687962362,
+          "p90": 8.554062487828205,
+          "p95": 9.870097681867854,
+          "max": 11.910116622770284
+        },
+        "gps_shift_m_over_3": 182,
+        "gps_shift_m_over_3_fraction": 0.6275862068965518,
+        "rms_px": {
+          "n": 355,
+          "median": 1.3428449077232463,
+          "p90": 1.8224668734165077,
+          "p95": 1.9991470038787034,
+          "max": 2.6314771482003563
+        },
+        "n_points": {
+          "n": 355,
+          "median": 1213,
+          "p90": 3165.000000000001,
+          "p95": 3591.0000000000005,
+          "max": 4495
+        },
+        "n_cameras": {
+          "n": 355,
+          "median": 7,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 11
+        },
+        "n_free": {
+          "n": 355,
+          "median": 6,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 355,
+          "median": 10,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 674,
+        "ground_pairs": {
+          "n": 674,
+          "median": 58.0,
+          "p90": 59.0,
+          "p95": 60.0,
+          "max": 60
+        },
+        "final_lag_s": {
+          "n": 674,
+          "median": 16.020984768867493,
+          "p90": 56.37815871238709,
+          "p95": 66.91668728590012,
+          "max": 79.94471883773804
+        },
+        "final_status_counts": {
+          "pair_aligned_ref": 4,
+          "ba_window": 257,
+          "prior_bias": 137,
+          "prior_backlog": 262,
+          "prior": 2,
+          "pair_aligned": 12
+        }
+      },
+      "ok_windows": {
+        "records": 290,
+        "timing_ms_ba": {
+          "n": 290,
+          "median": 257.99444999938714,
+          "p90": 422.3858300007124,
+          "p95": 486.41157999882137,
+          "max": 2068.206399999326
+        },
+        "timing_ms_ba_total": 87367.26730001101,
+        "timing_ms_ba_over_200": 238,
+        "timing_ms_ba_over_200_fraction": 0.8206896551724138,
+        "gps_shift_m": {
+          "n": 290,
+          "median": 3.906685687962362,
+          "p90": 8.554062487828205,
+          "p95": 9.870097681867854,
+          "max": 11.910116622770284
+        },
+        "gps_shift_m_over_3": 182,
+        "gps_shift_m_over_3_fraction": 0.6275862068965518,
+        "rms_px": {
+          "n": 290,
+          "median": 1.3199757480449346,
+          "p90": 1.739012033728168,
+          "p95": 1.8134701137910736,
+          "max": 2.6314771482003563
+        },
+        "n_points": {
+          "n": 290,
+          "median": 1179.5,
+          "p90": 3128.7000000000003,
+          "p95": 3566.1000000000013,
+          "max": 4495
+        },
+        "n_cameras": {
+          "n": 290,
+          "median": 7.0,
+          "p90": 10.0,
+          "p95": 11.0,
+          "max": 11
+        },
+        "n_free": {
+          "n": 290,
+          "median": 6.0,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 290,
+          "median": 10.0,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 290,
+        "ground_pairs": {
+          "n": 290,
+          "median": 58.0,
+          "p90": 60.0,
+          "p95": 60.0,
+          "max": 60
+        },
+        "final_lag_s": {
+          "n": 290,
+          "median": 14.612064242362976,
+          "p90": 17.942487311363223,
+          "p95": 23.139276957511907,
+          "max": 36.157782793045044
+        },
+        "final_status_counts": {
+          "ba_window": 212,
+          "prior_bias": 77,
+          "pair_aligned": 1
+        }
+      },
+      "current_frame_adjusted": {
+        "records": 195,
+        "timing_ms_ba": {
+          "n": 195,
+          "median": 274.4772000005469,
+          "p90": 399.5256400005019,
+          "p95": 451.03433999975084,
+          "max": 1421.1574000000837
+        },
+        "timing_ms_ba_total": 55969.869699998526,
+        "timing_ms_ba_over_200": 165,
+        "timing_ms_ba_over_200_fraction": 0.8461538461538461,
+        "gps_shift_m": {
+          "n": 195,
+          "median": 4.7164455354461134,
+          "p90": 8.532538940071097,
+          "p95": 9.539882362650683,
+          "max": 11.910116622770284
+        },
+        "gps_shift_m_over_3": 144,
+        "gps_shift_m_over_3_fraction": 0.7384615384615385,
+        "rms_px": {
+          "n": 195,
+          "median": 1.3444134401713153,
+          "p90": 1.7471318339274995,
+          "p95": 1.832716262130074,
+          "max": 2.1582869974800616
+        },
+        "n_points": {
+          "n": 195,
+          "median": 1388,
+          "p90": 3390.4,
+          "p95": 3664.399999999999,
+          "max": 4495
+        },
+        "n_cameras": {
+          "n": 195,
+          "median": 9,
+          "p90": 10.0,
+          "p95": 11.0,
+          "max": 11
+        },
+        "n_free": {
+          "n": 195,
+          "median": 8,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 195,
+          "median": 10,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 195,
+        "ground_pairs": {
+          "n": 195,
+          "median": 58,
+          "p90": 60.0,
+          "p95": 60.0,
+          "max": 60
+        },
+        "final_lag_s": {
+          "n": 195,
+          "median": 13.696141242980957,
+          "p90": 15.442467451095581,
+          "p95": 15.672046995162964,
+          "max": 23.324939250946045
+        },
+        "final_status_counts": {
+          "ba_window": 195
+        }
+      },
+      "ok_without_current_adjusted": {
+        "records": 95,
+        "timing_ms_ba": {
+          "n": 95,
+          "median": 234.02970000097412,
+          "p90": 499.6839599982195,
+          "p95": 802.23535000041,
+          "max": 2068.206399999326
+        },
+        "timing_ms_ba_total": 31397.397600012482,
+        "timing_ms_ba_over_200": 73,
+        "timing_ms_ba_over_200_fraction": 0.7684210526315789,
+        "gps_shift_m": {
+          "n": 95,
+          "median": 2.6786925798290695,
+          "p90": 8.779987765905325,
+          "p95": 10.047416490548805,
+          "max": 10.051872849725523
+        },
+        "gps_shift_m_over_3": 38,
+        "gps_shift_m_over_3_fraction": 0.4,
+        "rms_px": {
+          "n": 95,
+          "median": 1.0420570712996469,
+          "p90": 1.6690287571888975,
+          "p95": 1.7504236932749617,
+          "max": 2.6314771482003563
+        },
+        "n_points": {
+          "n": 95,
+          "median": 665,
+          "p90": 2013.0000000000002,
+          "p95": 2796.0,
+          "max": 3653
+        },
+        "n_cameras": {
+          "n": 95,
+          "median": 5,
+          "p90": 8.0,
+          "p95": 8.299999999999997,
+          "max": 10
+        },
+        "n_free": {
+          "n": 95,
+          "median": 4,
+          "p90": 6.6000000000000085,
+          "p95": 7.0,
+          "max": 7
+        },
+        "iterations": {
+          "n": 95,
+          "median": 7,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 95,
+        "ground_pairs": {
+          "n": 95,
+          "median": 58,
+          "p90": 60.0,
+          "p95": 60.0,
+          "max": 60
+        },
+        "final_lag_s": {
+          "n": 95,
+          "median": 15.761278629302979,
+          "p90": 25.194670152664198,
+          "p95": 30.519892883300777,
+          "max": 36.157782793045044
+        },
+        "final_status_counts": {
+          "prior_bias": 77,
+          "ba_window": 17,
+          "pair_aligned": 1
+        }
+      },
+      "rejected": {
+        "records": 384,
+        "timing_ms_ba": {
+          "n": 384,
+          "median": 107.90689999885217,
+          "p90": 866.4763100005075,
+          "p95": 893.7532049993024,
+          "max": 2528.776099999959
+        },
+        "timing_ms_ba_total": 135715.4833999266,
+        "timing_ms_ba_over_200": 149,
+        "timing_ms_ba_over_200_fraction": 0.3880208333333333,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 65,
+          "median": 1.6832342363029584,
+          "p90": 2.1127164626057744,
+          "p95": 2.298302057036671,
+          "max": 2.4912656998549876
+        },
+        "n_points": {
+          "n": 65,
+          "median": 1466,
+          "p90": 3302.4,
+          "p95": 3549.9999999999995,
+          "max": 3940
+        },
+        "n_cameras": {
+          "n": 65,
+          "median": 7,
+          "p90": 9.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_free": {
+          "n": 65,
+          "median": 6,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 65,
+          "median": 10,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 384,
+        "ground_pairs": {
+          "n": 384,
+          "median": 58.0,
+          "p90": 58.0,
+          "p95": 59.0,
+          "max": 60
+        },
+        "final_lag_s": {
+          "n": 384,
+          "median": 34.70876741409302,
+          "p90": 64.75122637748717,
+          "p95": 70.98646692037579,
+          "max": 79.94471883773804
+        },
+        "final_status_counts": {
+          "pair_aligned_ref": 4,
+          "ba_window": 45,
+          "prior_bias": 60,
+          "prior_backlog": 262,
+          "prior": 2,
+          "pair_aligned": 11
+        }
+      }
+    },
+    "rejection_reason_counts": {
+      "gps_shift": 23,
+      "no_ground": 1,
+      "reprojection": 2,
+      "tilt": 26,
+      "too_few_inliers": 14,
+      "too_few_points": 318
+    },
+    "by_rejection_reason": {
+      "gps_shift": {
+        "records": 23,
+        "timing_ms_ba": {
+          "n": 23,
+          "median": 292.6523000023735,
+          "p90": 366.9484200006991,
+          "p95": 371.3932999988174,
+          "max": 433.6172000002989
+        },
+        "timing_ms_ba_total": 6479.090499997255,
+        "timing_ms_ba_over_200": 21,
+        "timing_ms_ba_over_200_fraction": 0.9130434782608695,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 23,
+          "median": 1.7539874039498173,
+          "p90": 2.0704660352188093,
+          "p95": 2.227473566195811,
+          "max": 2.241069557310408
+        },
+        "n_points": {
+          "n": 23,
+          "median": 2871,
+          "p90": 3420.0,
+          "p95": 3566.0,
+          "max": 3706
+        },
+        "n_cameras": {
+          "n": 23,
+          "median": 9,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_free": {
+          "n": 23,
+          "median": 8,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 23,
+          "median": 10,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 23,
+        "ground_pairs": {
+          "n": 23,
+          "median": 57,
+          "p90": 58.0,
+          "p95": 58.0,
+          "max": 58
+        },
+        "final_lag_s": {
+          "n": 23,
+          "median": 12.29903244972229,
+          "p90": 13.752190589904785,
+          "p95": 14.100498056411743,
+          "max": 15.439238786697388
+        },
+        "final_status_counts": {
+          "pair_aligned": 6,
+          "ba_window": 17
+        }
+      },
+      "no_ground": {
+        "records": 1,
+        "timing_ms_ba": {
+          "n": 1,
+          "median": 0.011100000847363845,
+          "p90": 0.011100000847363845,
+          "p95": 0.011100000847363845,
+          "max": 0.011100000847363845
+        },
+        "timing_ms_ba_total": 0.011100000847363845,
+        "timing_ms_ba_over_200": 0,
+        "timing_ms_ba_over_200_fraction": 0.0,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_points": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_cameras": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_free": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "iterations": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 1,
+        "ground_pairs": {
+          "n": 1,
+          "median": 0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "max": 0
+        },
+        "final_lag_s": {
+          "n": 1,
+          "median": 1.041321039199829,
+          "p90": 1.041321039199829,
+          "p95": 1.041321039199829,
+          "max": 1.041321039199829
+        },
+        "final_status_counts": {
+          "pair_aligned_ref": 1
+        }
+      },
+      "reprojection": {
+        "records": 2,
+        "timing_ms_ba": {
+          "n": 2,
+          "median": 483.66819999864674,
+          "p90": 814.36267999743,
+          "p95": 855.6994899972779,
+          "max": 897.0362999971258
+        },
+        "timing_ms_ba_total": 967.3363999972935,
+        "timing_ms_ba_over_200": 1,
+        "timing_ms_ba_over_200_fraction": 0.5,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 2,
+          "median": 2.4793479447989477,
+          "p90": 2.48888214884378,
+          "p95": 2.4900739243493835,
+          "max": 2.4912656998549876
+        },
+        "n_points": {
+          "n": 2,
+          "median": 131.0,
+          "p90": 201.4,
+          "p95": 210.2,
+          "max": 219
+        },
+        "n_cameras": {
+          "n": 2,
+          "median": 2.5,
+          "p90": 2.9,
+          "p95": 2.95,
+          "max": 3
+        },
+        "n_free": {
+          "n": 2,
+          "median": 2.0,
+          "p90": 2.8,
+          "p95": 2.9,
+          "max": 3
+        },
+        "iterations": {
+          "n": 2,
+          "median": 10.0,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 2,
+        "ground_pairs": {
+          "n": 2,
+          "median": 56.0,
+          "p90": 57.6,
+          "p95": 57.8,
+          "max": 58
+        },
+        "final_lag_s": {
+          "n": 2,
+          "median": 22.633524179458618,
+          "p90": 31.177867364883422,
+          "p95": 32.24591026306152,
+          "max": 33.313953161239624
+        },
+        "final_status_counts": {
+          "pair_aligned": 1,
+          "prior_bias": 1
+        }
+      },
+      "tilt": {
+        "records": 26,
+        "timing_ms_ba": {
+          "n": 26,
+          "median": 124.40495000009832,
+          "p90": 243.8617499992688,
+          "p95": 316.6131749985652,
+          "max": 358.4688999981154
+        },
+        "timing_ms_ba_total": 3880.508499991265,
+        "timing_ms_ba_over_200": 4,
+        "timing_ms_ba_over_200_fraction": 0.15384615384615385,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 26,
+          "median": 1.2442483923126908,
+          "p90": 2.106562123549997,
+          "p95": 2.263904554867844,
+          "max": 2.4718874781577678
+        },
+        "n_points": {
+          "n": 26,
+          "median": 763.5,
+          "p90": 1532.0,
+          "p95": 1696.25,
+          "max": 1929
+        },
+        "n_cameras": {
+          "n": 26,
+          "median": 5.0,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "n_free": {
+          "n": 26,
+          "median": 4.5,
+          "p90": 8.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 26,
+          "median": 10.0,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 26,
+        "ground_pairs": {
+          "n": 26,
+          "median": 54.0,
+          "p90": 58.0,
+          "p95": 58.0,
+          "max": 58
+        },
+        "final_lag_s": {
+          "n": 26,
+          "median": 13.376431941986084,
+          "p90": 15.46467673778534,
+          "p95": 15.769796192646027,
+          "max": 15.993955135345459
+        },
+        "final_status_counts": {
+          "ba_window": 13,
+          "pair_aligned": 3,
+          "pair_aligned_ref": 2,
+          "prior_bias": 8
+        }
+      },
+      "too_few_inliers": {
+        "records": 14,
+        "timing_ms_ba": {
+          "n": 14,
+          "median": 1387.043349999658,
+          "p90": 2407.2871000000305,
+          "p95": 2493.9724350004326,
+          "max": 2528.776099999959
+        },
+        "timing_ms_ba_total": 17117.31109999164,
+        "timing_ms_ba_over_200": 10,
+        "timing_ms_ba_over_200_fraction": 0.7142857142857143,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 14,
+          "median": 1.534036871951907,
+          "p90": 1.813459422531591,
+          "p95": 1.837548802343352,
+          "max": 1.8806798730316165
+        },
+        "n_points": {
+          "n": 14,
+          "median": 2387.0,
+          "p90": 3486.3000000000006,
+          "p95": 3767.75,
+          "max": 3940
+        },
+        "n_cameras": {
+          "n": 14,
+          "median": 6.0,
+          "p90": 8.700000000000001,
+          "p95": 9.35,
+          "max": 10
+        },
+        "n_free": {
+          "n": 14,
+          "median": 5.0,
+          "p90": 7.700000000000001,
+          "p95": 8.0,
+          "max": 8
+        },
+        "iterations": {
+          "n": 14,
+          "median": 10.0,
+          "p90": 10.0,
+          "p95": 10.0,
+          "max": 10
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 14,
+        "ground_pairs": {
+          "n": 14,
+          "median": 32.5,
+          "p90": 58.0,
+          "p95": 58.0,
+          "max": 58
+        },
+        "final_lag_s": {
+          "n": 14,
+          "median": 16.06724488735199,
+          "p90": 28.77302534580231,
+          "p95": 30.54910510778427,
+          "max": 32.6970374584198
+        },
+        "final_status_counts": {
+          "ba_window": 7,
+          "pair_aligned": 1,
+          "prior_bias": 6
+        }
+      },
+      "too_few_points": {
+        "records": 318,
+        "timing_ms_ba": {
+          "n": 318,
+          "median": 105.22339999806718,
+          "p90": 863.7485499992181,
+          "p95": 884.0414949996557,
+          "max": 1347.2064999987197
+        },
+        "timing_ms_ba_total": 107271.2257999483,
+        "timing_ms_ba_over_200": 113,
+        "timing_ms_ba_over_200_fraction": 0.3553459119496855,
+        "gps_shift_m": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "gps_shift_m_over_3": 0,
+        "gps_shift_m_over_3_fraction": null,
+        "rms_px": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_points": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_cameras": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_free": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "iterations": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "n_obs": {
+          "n": 0,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "max": null
+        },
+        "records_without_stored_n_obs": 318,
+        "ground_pairs": {
+          "n": 318,
+          "median": 58.0,
+          "p90": 58.0,
+          "p95": 59.0,
+          "max": 60
+        },
+        "final_lag_s": {
+          "n": 318,
+          "median": 35.73890280723572,
+          "p90": 67.24242990016937,
+          "p95": 72.42757633924484,
+          "max": 79.94471883773804
+        },
+        "final_status_counts": {
+          "prior_bias": 45,
+          "prior_backlog": 262,
+          "prior": 2,
+          "pair_aligned_ref": 1,
+          "ba_window": 8
+        }
+      }
+    },
+    "timed_records_without_ba": {
+      "ids": [],
+      "timing_ms_ba": {
+        "n": 0,
+        "median": null,
+        "p90": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "slowest_10_ba_attempts": [
+    {
+      "id": "X_006_00273",
+      "status": "prior_bias",
+      "timing_ms_ba": 2528.776099999959,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 3675,
+      "n_cameras": 9,
+      "n_free": 7,
+      "iterations": 9,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    },
+    {
+      "id": "X_006_00274",
+      "status": "prior_bias",
+      "timing_ms_ba": 2475.2320000006875,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 2432,
+      "n_cameras": 6,
+      "n_free": 6,
+      "iterations": 10,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    },
+    {
+      "id": "X_006_00275",
+      "status": "prior_bias",
+      "timing_ms_ba": 2248.7489999984973,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 2432,
+      "n_cameras": 6,
+      "n_free": 5,
+      "iterations": 9,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    },
+    {
+      "id": "X_006_00603",
+      "status": "prior_bias",
+      "timing_ms_ba": 2068.206399999326,
+      "ok": true,
+      "current_adjusted": false,
+      "reason": "",
+      "n_points": 1869,
+      "n_cameras": 9,
+      "n_free": 7,
+      "iterations": 5,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": 2.7415333346489437
+    },
+    {
+      "id": "X_006_00605",
+      "status": "prior_bias",
+      "timing_ms_ba": 1966.917999998259,
+      "ok": true,
+      "current_adjusted": false,
+      "reason": "",
+      "n_points": 1697,
+      "n_cameras": 8,
+      "n_free": 5,
+      "iterations": 7,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": 2.1965573552110587
+    },
+    {
+      "id": "X_006_00604",
+      "status": "prior_bias",
+      "timing_ms_ba": 1939.0628000001016,
+      "ok": true,
+      "current_adjusted": false,
+      "reason": "",
+      "n_points": 1697,
+      "n_cameras": 8,
+      "n_free": 6,
+      "iterations": 7,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": 2.355560526162724
+    },
+    {
+      "id": "X_006_00276",
+      "status": "prior_bias",
+      "timing_ms_ba": 1881.5720999991754,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 2432,
+      "n_cameras": 6,
+      "n_free": 4,
+      "iterations": 9,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    },
+    {
+      "id": "X_006_00277",
+      "status": "prior_bias",
+      "timing_ms_ba": 1534.8601999976381,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 2432,
+      "n_cameras": 6,
+      "n_free": 3,
+      "iterations": 9,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    },
+    {
+      "id": "X_006_00278",
+      "status": "prior_bias",
+      "timing_ms_ba": 1512.2108999967168,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 2116,
+      "n_cameras": 5,
+      "n_free": 2,
+      "iterations": 10,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    },
+    {
+      "id": "X_006_00011",
+      "status": "ba_window",
+      "timing_ms_ba": 1490.0195000009262,
+      "ok": false,
+      "current_adjusted": false,
+      "reason": "too_few_inliers",
+      "n_points": 3046,
+      "n_cameras": 8,
+      "n_free": 8,
+      "iterations": 10,
+      "n_obs": null,
+      "n_obs_stored": false,
+      "gps_shift_m": null
+    }
+  ],
+  "targets": {
+    "X_006_00048": {
+      "id": "X_006_00048",
+      "status": "prior_backlog",
+      "complete": true,
+      "png": "/output/live/ba674_20261114/overlays/X_006_00048_r1.png",
+      "rev": 1,
+      "published_pose": {
+        "lat": 33.31975049997222,
+        "lon": 120.29438229997223,
+        "alt": 139.0640000011772,
+        "yaw": 57.4829466622972,
+        "pitch": -90.0,
+        "roll": -0.0,
+        "src": "nadir_assumed",
+        "C": [
+          -313.30044166186144,
+          -278.8736158765314,
+          139.05019411817193
+        ],
+        "R_wc": [
+          [
+            0.5375506089521828,
+            -0.8432314882730231,
+            0.0
+          ],
+          [
+            -0.8432314882730231,
+            -0.5375506089521828,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "pose_prior": {
+        "lat": 33.31975049997222,
+        "lon": 120.29438229997223,
+        "alt": 139.0640000011772,
+        "yaw": 57.4829466622972,
+        "pitch": -90.0,
+        "roll": -0.0,
+        "src": "nadir_assumed",
+        "C": [
+          -313.30044166186144,
+          -278.8736158765314,
+          139.05019411817193
+        ],
+        "R_wc": [
+          [
+            0.5375506089521828,
+            -0.8432314882730231,
+            0.0
+          ],
+          [
+            -0.8432314882730231,
+            -0.5375506089521828,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "published_ground_alt_enu": 6.356567297748839,
+      "ground_src": "ba_chain",
+      "published_agl_m": 132.6936268204231,
+      "record_agl_m": 132.6936268204231,
+      "gps_based_agl_m": 132.6936268204231,
+      "published_center_shift_xy_m": 0.0,
+      "published_center_shift_z_m": 0.0,
+      "seam": null,
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 6.356567297748839,
+        "ground_pairs": 8,
+        "rms_px": null,
+        "iterations": null,
+        "n_points": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "timing_ms": {
+        "warp": 379.25950000135344,
+        "ba": 63.756900002772454,
+        "sfm_total": 74.46809999964898
+      },
+      "lag_s": 36.64441442489624
+    },
+    "X_006_00049": {
+      "id": "X_006_00049",
+      "status": "prior_backlog",
+      "complete": true,
+      "png": "/output/live/ba674_20261114/overlays/X_006_00049_r1.png",
+      "rev": 1,
+      "published_pose": {
+        "lat": 33.319956399999995,
+        "lon": 120.2947611999722,
+        "alt": 139.54899999964982,
+        "yaw": 57.087973365072905,
+        "pitch": -90.0,
+        "roll": -0.0,
+        "src": "nadir_assumed",
+        "C": [
+          -278.0178925818882,
+          -256.03780432673375,
+          139.5377890476957
+        ],
+        "R_wc": [
+          [
+            0.5433506778682136,
+            -0.8395058313437452,
+            0.0
+          ],
+          [
+            -0.8395058313437452,
+            -0.5433506778682136,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "pose_prior": {
+        "lat": 33.319956399999995,
+        "lon": 120.2947611999722,
+        "alt": 139.54899999964982,
+        "yaw": 57.087973365072905,
+        "pitch": -90.0,
+        "roll": -0.0,
+        "src": "nadir_assumed",
+        "C": [
+          -278.0178925818882,
+          -256.03780432673375,
+          139.5377890476957
+        ],
+        "R_wc": [
+          [
+            0.5433506778682136,
+            -0.8395058313437452,
+            0.0
+          ],
+          [
+            -0.8395058313437452,
+            -0.5433506778682136,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "published_ground_alt_enu": 6.356567297748839,
+      "ground_src": "ba_chain",
+      "published_agl_m": 133.18122174994687,
+      "record_agl_m": 133.18122174994687,
+      "gps_based_agl_m": 133.18122174994687,
+      "published_center_shift_xy_m": 0.0,
+      "published_center_shift_z_m": 0.0,
+      "seam": null,
+      "ba": {
+        "ok": false,
+        "reason": "too_few_points",
+        "ground": 6.356567297748839,
+        "ground_pairs": 8,
+        "rms_px": null,
+        "iterations": null,
+        "n_points": null,
+        "n_cameras": null,
+        "n_free": null,
+        "gps_shift_m": null,
+        "current_adjusted": false
+      },
+      "timing_ms": {
+        "warp": 264.024199997948,
+        "ba": 52.087500000197906,
+        "sfm_total": 60.26620000193361
+      },
+      "lag_s": 35.3666889667511
+    }
+  }
+}

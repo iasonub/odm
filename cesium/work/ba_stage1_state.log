@@ -1,0 +1,28 @@
+test_concurrent_publish_atomic_manifest (realtime.tests.test_state.StateTests.test_concurrent_publish_atomic_manifest) ... ok
+test_failed_fsync_removes_unconfirmed_line (realtime.tests.test_state.StateTests.test_failed_fsync_removes_unconfirmed_line) ... ok
+test_failed_serialization_preserves_snapshot (realtime.tests.test_state.StateTests.test_failed_serialization_preserves_snapshot) ... ok
+test_load_manifest_is_read_only_and_resume_removes_old_torn_tail (realtime.tests.test_state.StateTests.test_load_manifest_is_read_only_and_resume_removes_old_torn_tail) ... ok
+test_load_manifest_rejects_middle_corruption_and_nonfinite_snapshot (realtime.tests.test_state.StateTests.test_load_manifest_rejects_middle_corruption_and_nonfinite_snapshot) ... ok
+test_load_manifest_replays_durable_publication_after_compaction_race (realtime.tests.test_state.StateTests.test_load_manifest_replays_durable_publication_after_compaction_race) ... ok
+test_persistent_journal_lock_rolls_back_memory_cursor_and_sources (realtime.tests.test_state.StateTests.test_persistent_journal_lock_rolls_back_memory_cursor_and_sources) ... ok
+test_persistent_manifest_lock_preserves_journal_and_old_snapshot (realtime.tests.test_state.StateTests.test_persistent_manifest_lock_preserves_journal_and_old_snapshot) ... ok
+test_publish_revision_snapshot_and_resume (realtime.tests.test_state.StateTests.test_publish_revision_snapshot_and_resume) ... ok
+test_runtime_json_validation_and_isolation (realtime.tests.test_state.StateTests.test_runtime_json_validation_and_isolation) ... ok
+test_transient_journal_lock_retries (realtime.tests.test_state.StateTests.test_transient_journal_lock_retries) ... ok
+test_transient_manifest_lock_retries_atomic_replace (realtime.tests.test_state.StateTests.test_transient_manifest_lock_retries_atomic_replace) ... ok
+test_waiting_scale_and_multiple_reprojections (realtime.tests.test_state.StateTests.test_waiting_scale_and_multiple_reprojections) ... ok
+test_close_writes_the_complete_manifest (realtime.tests.test_state_journal.StateJournalTest.test_close_writes_the_complete_manifest) ... ok
+test_new_session_refuses_existing_journal (realtime.tests.test_state_journal.StateJournalTest.test_new_session_refuses_existing_journal) ... ok
+test_periodic_compaction_and_cost (realtime.tests.test_state_journal.StateJournalTest.test_periodic_compaction_and_cost) ... ok
+test_publication_is_durable_without_rewriting_the_manifest (realtime.tests.test_state_journal.StateJournalTest.test_publication_is_durable_without_rewriting_the_manifest) ... ok
+test_torn_last_line_is_ignored (realtime.tests.test_state_journal.StateJournalTest.test_torn_last_line_is_ignored) ... ok
+test_corrupt_completed_reference_does_not_block_other_jobs (realtime.tests.test_resume.ResumeTests.test_corrupt_completed_reference_does_not_block_other_jobs) ... ok
+test_delete_during_capture_time_does_not_stop_scanning (realtime.tests.test_resume.ResumeTests.test_delete_during_capture_time_does_not_stop_scanning) ... ok
+test_inflight_uses_copy_after_original_removed (realtime.tests.test_resume.ResumeTests.test_inflight_uses_copy_after_original_removed) ... ok
+test_missing_source_and_copy_finishes_as_gone (realtime.tests.test_resume.ResumeTests.test_missing_source_and_copy_finishes_as_gone) ... ok
+test_recovered_source_is_not_queued_twice_but_overwrite_is (realtime.tests.test_resume.ResumeTests.test_recovered_source_is_not_queued_twice_but_overwrite_is) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.992s
+
+OK

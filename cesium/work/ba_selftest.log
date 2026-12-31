@@ -1,0 +1,36 @@
+{
+  "odm_root": "D:\\opendronemap\\odm_win",
+  "odm_version": "3.6.2",
+  "python": "D:\\opendronemap\\odm_win\\venv\\Scripts\\python.exe",
+  "numpy_version": "2.3.2",
+  "opensfm_path": "D:\\opendronemap\\odm_win\\SuperBuild\\install\\bin\\opensfm\\opensfm",
+  "signatures": {
+    "features_processing.run_features_processing": "(data: opensfm.dataset_base.DataSetBase, images: List[str], force: bool) -> None",
+    "matching.match_images_with_pairs": "(data: opensfm.dataset_base.DataSetBase, config_override: Dict[str, Any], exifs: Dict[str, Any], pairs: List[Tuple[str, str]], poses: Optional[Dict[str, opensfm.pygeometry.Pose]] = None) -> Dict[Tuple[str, str], List[Tuple[int, int]]]",
+    "matching.save_matches": "(data: opensfm.dataset_base.DataSetBase, images_ref: List[str], matched_pairs: Dict[Tuple[str, str], List[Tuple[int, int]]]) -> None",
+    "matching.clear_cache": "() -> None",
+    "reconstruction.two_view_reconstruction_general": "(p1: numpy.ndarray, p2: numpy.ndarray, camera1: opensfm.pygeometry.Camera, camera2: opensfm.pygeometry.Camera, threshold: float, iterations: int, check_reversal: bool = False, reversal_ratio: float = 1.0) -> Tuple[Optional[numpy.ndarray], Optional[numpy.ndarray], List[int], Dict[str, Any]]",
+    "reconstruction.two_view_reconstruction_rotation_only": "(p1: numpy.ndarray, p2: numpy.ndarray, camera1: opensfm.pygeometry.Camera, camera2: opensfm.pygeometry.Camera, threshold: float) -> Tuple[numpy.ndarray, List[int]]",
+    "reconstruction.incremental_reconstruction": "(data: opensfm.dataset_base.DataSetBase, tracks_manager: opensfm.pymap.TracksManager) -> Tuple[Dict[str, Any], List[opensfm.types.Reconstruction]]",
+    "tracking.load_features": "(dataset: opensfm.dataset_base.DataSetBase, images: List[str]) -> Tuple[Dict[str, numpy.ndarray], Dict[str, numpy.ndarray], Dict[str, numpy.ndarray], Dict[str, numpy.ndarray]]",
+    "tracking.load_matches": "(dataset: opensfm.dataset_base.DataSetBase, images: List[str]) -> Dict[Tuple[str, str], List[Tuple[int, int]]]",
+    "tracking.create_tracks_manager": "(features: Dict[str, numpy.ndarray], colors: Dict[str, numpy.ndarray], segmentations: Dict[str, numpy.ndarray], instances: Dict[str, numpy.ndarray], matches: Dict[Tuple[str, str], List[Tuple[int, int]]], min_length: int) -> opensfm.pymap.TracksManager",
+    "exif.extract_exif_from_file": "(fileobj, image_size_loader, use_exif_size, name=None) -> Dict[str, Any]",
+    "exif.camera_id": "(exif) -> str",
+    "exif.camera_from_exif_metadata": "(metadata, data: opensfm.dataset_base.DataSetBase, calibration_func=<function calibration_from_metadata at 0x000001AC0D997100>) -> opensfm.pygeometry.Camera",
+    "geometry.rotation_from_opk": "(omega: float, phi: float, kappa: float) -> numpy.ndarray"
+  },
+  "source_sha1": {
+    "features_processing": "dc02099e439aa0ac8456565764cf3699e2892fd8",
+    "matching": "3a41ec2a6782f1d972f397fcc42a19173d78d695",
+    "reconstruction": "b5cf8f7ae490912c6166ee69da6d08aa3d5d45a3",
+    "tracking": "8ba9790a6a579093ebce20dcb07301639a90e7e4",
+    "exif": "3d90901b8ae76188940f30ca8bb4ad0ad9d91f7e",
+    "geo": "4e632536825c9dd58270a8c945e5db328e34332f",
+    "geometry": "a40225054b7076de2985dcc307b24e61dbfe9825",
+    "dataset": "b64fadf86bc93fc8584abd43df1ee958a21ab25a",
+    "config": "afd25550099009e021f4977f92e707a450f31041",
+    "align": "f0f0f6ec9ddf46a03f8c5ccc8a568560494dffcf"
+  }
+}
+SELFTEST OK
