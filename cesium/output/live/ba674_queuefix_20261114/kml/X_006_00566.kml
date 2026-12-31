@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"
+     xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>X_006_00566</name>
+    <GroundOverlay>
+      <Icon>
+        <href>../overlays/X_006_00566_r3.png</href>
+      </Icon>
+      <LatLonBox>
+        <north>33.32235522653993</north>
+        <south>33.32098689725186</south>
+        <east>120.30331925733681</east>
+        <west>120.30178458581797</west>
+        <rotation>0</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <ExtendedData>
+      <Data name="rotation_deg">
+        <value>0</value>
+      </Data>
+      <Data name="image_size">
+        <value>1450x1536</value>
+      </Data>
+    </ExtendedData>
+  </Document>
+</kml>
