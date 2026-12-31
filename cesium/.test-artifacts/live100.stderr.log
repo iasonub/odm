@@ -1,0 +1,1815 @@
+2026-11-13 15:52:14,625 INFO session=live_demo_20261113 浏览器 http://127.0.0.1:8080/output/viewer.html?live=1
+2026-11-13 15:52:22,483 INFO Planning to use 2005.076953125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:22,484 INFO Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:22,485 INFO Expecting to queue at most 69 images while parallel processing of 1 images.
+2026-11-13 15:52:22,485 INFO Reading data for image X_006_00004.JPG (queue-size=0)
+2026-11-13 15:52:22,512 INFO Finished reading images
+2026-11-13 15:52:22,513 INFO: Extracting ROOT_AKAZE features for image X_006_00004.JPG
+2026-11-13 15:52:22,517 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:22,698 DEBUG: Found 1660 points in 0.18111109733581543s
+2026-11-13 15:52:22,730 INFO: X_006_00004 prior lag=0.96s
+2026-11-13 15:52:23,467 INFO: Planning to use 1979.296875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:23,467 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:23,467 INFO: Expecting to queue at most 68 images while parallel processing of 1 images.
+2026-11-13 15:52:23,467 INFO: Reading data for image X_006_00005.JPG (queue-size=0)
+2026-11-13 15:52:23,495 INFO: Finished reading images
+2026-11-13 15:52:23,497 INFO: Extracting ROOT_AKAZE features for image X_006_00005.JPG
+2026-11-13 15:52:23,503 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:23,682 DEBUG: Found 1071 points in 0.17924141883850098s
+2026-11-13 15:52:23,705 INFO: Matching 1 image pairs
+2026-11-13 15:52:23,705 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:23,764 DEBUG: Matching X_006_00005.JPG and X_006_00004.JPG.  Matcher: FLANN (symmetric) T-desc: 0.057 T-robust: 0.000 T-total: 0.058 Matches: 254 Robust: 249 Success: True
+2026-11-13 15:52:23,766 INFO: Matched 1 pairs (brown-brown: 1) in 0.060074100001656916 seconds (0.060074500001064735 seconds/pair).
+2026-11-13 15:52:23,796 INFO: Two-view 5-points reconstruction inliers (transposed=False): 248 / 249
+2026-11-13 15:52:23,800 INFO: reading features
+2026-11-13 15:52:23,825 DEBUG: Merging features onto tracks
+2026-11-13 15:52:23,826 DEBUG: Good tracks: 249
+2026-11-13 15:52:23,828 INFO: Starting incremental reconstruction
+2026-11-13 15:52:23,830 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:23,832 INFO: X_006_00005 prior lag=1.01s
+2026-11-13 15:52:24,519 INFO: Planning to use 1966.081640625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:24,520 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:24,520 INFO: Expecting to queue at most 67 images while parallel processing of 1 images.
+2026-11-13 15:52:24,520 INFO: Reading data for image X_006_00006.JPG (queue-size=0)
+2026-11-13 15:52:24,549 INFO: Finished reading images
+2026-11-13 15:52:24,550 INFO: Extracting ROOT_AKAZE features for image X_006_00006.JPG
+2026-11-13 15:52:24,555 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:24,747 DEBUG: Found 1025 points in 0.19243168830871582s
+2026-11-13 15:52:24,766 INFO: Matching 1 image pairs
+2026-11-13 15:52:24,766 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:24,800 DEBUG: Matching X_006_00006.JPG and X_006_00005.JPG.  Matcher: FLANN (symmetric) T-desc: 0.032 T-robust: 0.001 T-total: 0.034 Matches: 408 Robust: 404 Success: True
+2026-11-13 15:52:24,801 INFO: Matched 1 pairs (brown-brown: 1) in 0.035724900000786874 seconds (0.035725199999433244 seconds/pair).
+2026-11-13 15:52:24,873 INFO: Two-view 5-points reconstruction inliers (transposed=False): 403 / 404
+2026-11-13 15:52:24,878 INFO: reading features
+2026-11-13 15:52:24,891 DEBUG: Merging features onto tracks
+2026-11-13 15:52:24,892 DEBUG: Good tracks: 404
+2026-11-13 15:52:24,894 INFO: Starting incremental reconstruction
+2026-11-13 15:52:24,897 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:24,978 INFO: X_006_00006 relative_chain lag=1.13s
+2026-11-13 15:52:25,605 INFO: Planning to use 1976.878125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:25,605 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:25,605 INFO: Expecting to queue at most 68 images while parallel processing of 1 images.
+2026-11-13 15:52:25,606 INFO: Reading data for image X_006_00007.JPG (queue-size=0)
+2026-11-13 15:52:25,632 INFO: Finished reading images
+2026-11-13 15:52:25,633 INFO: Extracting ROOT_AKAZE features for image X_006_00007.JPG
+2026-11-13 15:52:25,637 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:25,837 DEBUG: Found 1004 points in 0.19928312301635742s
+2026-11-13 15:52:25,862 INFO: Matching 1 image pairs
+2026-11-13 15:52:25,862 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:25,896 DEBUG: Matching X_006_00007.JPG and X_006_00006.JPG.  Matcher: FLANN (symmetric) T-desc: 0.032 T-robust: 0.000 T-total: 0.033 Matches: 208 Robust: 205 Success: True
+2026-11-13 15:52:25,896 INFO: Matched 1 pairs (brown-brown: 1) in 0.03454270000293036 seconds (0.03454310000233818 seconds/pair).
+2026-11-13 15:52:25,907 INFO: Two-view 5-points reconstruction inliers (transposed=False): 205 / 205
+2026-11-13 15:52:25,910 INFO: reading features
+2026-11-13 15:52:25,928 DEBUG: Merging features onto tracks
+2026-11-13 15:52:25,929 DEBUG: Good tracks: 205
+2026-11-13 15:52:25,931 INFO: Starting incremental reconstruction
+2026-11-13 15:52:25,933 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:26,012 INFO: X_006_00007 relative_chain lag=1.12s
+2026-11-13 15:52:26,133 INFO: Planning to use 1971.854296875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:26,133 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:26,134 INFO: Expecting to queue at most 67 images while parallel processing of 1 images.
+2026-11-13 15:52:26,134 INFO: Reading data for image X_006_00008.JPG (queue-size=0)
+2026-11-13 15:52:26,162 INFO: Finished reading images
+2026-11-13 15:52:26,163 INFO: Extracting ROOT_AKAZE features for image X_006_00008.JPG
+2026-11-13 15:52:26,167 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:26,368 DEBUG: Found 1668 points in 0.19958138465881348s
+2026-11-13 15:52:26,409 INFO: Matching 1 image pairs
+2026-11-13 15:52:26,409 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:26,459 DEBUG: Matching X_006_00008.JPG and X_006_00007.JPG.  Matcher: FLANN (symmetric) T-desc: 0.048 T-robust: 0.001 T-total: 0.049 Matches: 368 Robust: 362 Success: True
+2026-11-13 15:52:26,460 INFO: Matched 1 pairs (brown-brown: 1) in 0.05071249999673455 seconds (0.05071269999825745 seconds/pair).
+2026-11-13 15:52:26,483 INFO: Two-view 5-points reconstruction inliers (transposed=False): 362 / 362
+2026-11-13 15:52:26,488 INFO: reading features
+2026-11-13 15:52:26,504 DEBUG: Merging features onto tracks
+2026-11-13 15:52:26,506 DEBUG: Good tracks: 362
+2026-11-13 15:52:26,508 INFO: Starting incremental reconstruction
+2026-11-13 15:52:26,511 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:26,592 INFO: X_006_00008 relative_chain lag=1.15s
+2026-11-13 15:52:27,150 INFO: Planning to use 1923.387890625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:27,151 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:27,151 INFO: Expecting to queue at most 66 images while parallel processing of 1 images.
+2026-11-13 15:52:27,151 INFO: Reading data for image X_006_00009.JPG (queue-size=0)
+2026-11-13 15:52:27,188 INFO: Finished reading images
+2026-11-13 15:52:27,189 INFO: Extracting ROOT_AKAZE features for image X_006_00009.JPG
+2026-11-13 15:52:27,193 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:27,394 DEBUG: Found 1939 points in 0.19937610626220703s
+2026-11-13 15:52:27,427 INFO: Matching 1 image pairs
+2026-11-13 15:52:27,427 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:27,483 DEBUG: Matching X_006_00009.JPG and X_006_00008.JPG.  Matcher: FLANN (symmetric) T-desc: 0.053 T-robust: 0.001 T-total: 0.055 Matches: 758 Robust: 756 Success: True
+2026-11-13 15:52:27,483 INFO: Matched 1 pairs (brown-brown: 1) in 0.056686800002353266 seconds (0.056687000000238186 seconds/pair).
+2026-11-13 15:52:27,504 INFO: Two-view 5-points reconstruction inliers (transposed=False): 756 / 756
+2026-11-13 15:52:27,511 INFO: reading features
+2026-11-13 15:52:27,527 DEBUG: Merging features onto tracks
+2026-11-13 15:52:27,529 DEBUG: Good tracks: 756
+2026-11-13 15:52:27,535 INFO: Starting incremental reconstruction
+2026-11-13 15:52:27,540 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:27,622 INFO: X_006_00009 relative_chain lag=1.12s
+2026-11-13 15:52:28,245 INFO: Planning to use 1882.040625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:28,246 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:28,246 INFO: Expecting to queue at most 64 images while parallel processing of 1 images.
+2026-11-13 15:52:28,247 INFO: Reading data for image X_006_00010.JPG (queue-size=0)
+2026-11-13 15:52:28,275 INFO: Finished reading images
+2026-11-13 15:52:28,276 INFO: Extracting ROOT_AKAZE features for image X_006_00010.JPG
+2026-11-13 15:52:28,280 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:28,502 DEBUG: Found 3439 points in 0.22227239608764648s
+2026-11-13 15:52:28,563 INFO: Matching 1 image pairs
+2026-11-13 15:52:28,564 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:28,628 DEBUG: Matching X_006_00010.JPG and X_006_00009.JPG.  Matcher: FLANN (symmetric) T-desc: 0.063 T-robust: 0.001 T-total: 0.064 Matches: 593 Robust: 586 Success: True
+2026-11-13 15:52:28,629 INFO: Matched 1 pairs (brown-brown: 1) in 0.06596029999855091 seconds (0.06596059999719728 seconds/pair).
+2026-11-13 15:52:28,701 INFO: Two-view 5-points reconstruction inliers (transposed=False): 585 / 586
+2026-11-13 15:52:28,707 INFO: reading features
+2026-11-13 15:52:28,727 DEBUG: Merging features onto tracks
+2026-11-13 15:52:28,728 DEBUG: Good tracks: 586
+2026-11-13 15:52:28,731 INFO: Starting incremental reconstruction
+2026-11-13 15:52:28,734 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:28,811 INFO: X_006_00010 relative_chain lag=1.25s
+2026-11-13 15:52:29,296 INFO: Planning to use 1874.446875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:29,297 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:29,297 INFO: Expecting to queue at most 64 images while parallel processing of 1 images.
+2026-11-13 15:52:29,297 INFO: Reading data for image X_006_00011.JPG (queue-size=0)
+2026-11-13 15:52:29,326 INFO: Finished reading images
+2026-11-13 15:52:29,327 INFO: Extracting ROOT_AKAZE features for image X_006_00011.JPG
+2026-11-13 15:52:29,331 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:29,561 DEBUG: Found 3999 points in 0.23023676872253418s
+2026-11-13 15:52:29,641 INFO: Matching 1 image pairs
+2026-11-13 15:52:29,642 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:29,720 DEBUG: Matching X_006_00011.JPG and X_006_00010.JPG.  Matcher: FLANN (symmetric) T-desc: 0.077 T-robust: 0.001 T-total: 0.078 Matches: 712 Robust: 704 Success: True
+2026-11-13 15:52:29,721 INFO: Matched 1 pairs (brown-brown: 1) in 0.07945939999990514 seconds (0.07945970000218949 seconds/pair).
+2026-11-13 15:52:29,749 INFO: Two-view 5-points reconstruction inliers (transposed=False): 704 / 704
+2026-11-13 15:52:29,755 INFO: reading features
+2026-11-13 15:52:29,782 DEBUG: Merging features onto tracks
+2026-11-13 15:52:29,785 DEBUG: Good tracks: 704
+2026-11-13 15:52:29,789 INFO: Starting incremental reconstruction
+2026-11-13 15:52:29,793 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:29,869 INFO: X_006_00011 relative_chain lag=1.26s
+2026-11-13 15:52:30,369 INFO: Planning to use 1911.6140625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:30,370 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:30,370 INFO: Expecting to queue at most 65 images while parallel processing of 1 images.
+2026-11-13 15:52:30,370 INFO: Reading data for image X_006_00012.JPG (queue-size=0)
+2026-11-13 15:52:30,399 INFO: Finished reading images
+2026-11-13 15:52:30,401 INFO: Extracting ROOT_AKAZE features for image X_006_00012.JPG
+2026-11-13 15:52:30,406 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:30,642 DEBUG: Found 4000 points in 0.23594117164611816s
+2026-11-13 15:52:30,717 INFO: Matching 1 image pairs
+2026-11-13 15:52:30,718 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:30,792 DEBUG: Matching X_006_00012.JPG and X_006_00011.JPG.  Matcher: FLANN (symmetric) T-desc: 0.072 T-robust: 0.001 T-total: 0.073 Matches: 567 Robust: 551 Success: True
+2026-11-13 15:52:30,793 INFO: Matched 1 pairs (brown-brown: 1) in 0.0754979999983334 seconds (0.0754981999998563 seconds/pair).
+2026-11-13 15:52:30,820 INFO: Two-view 5-points reconstruction inliers (transposed=False): 549 / 551
+2026-11-13 15:52:30,826 INFO: reading features
+2026-11-13 15:52:30,852 DEBUG: Merging features onto tracks
+2026-11-13 15:52:30,854 DEBUG: Good tracks: 551
+2026-11-13 15:52:30,858 INFO: Starting incremental reconstruction
+2026-11-13 15:52:30,862 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:30,947 INFO: X_006_00012 relative_chain lag=1.28s
+2026-11-13 15:52:31,382 INFO: Planning to use 1873.944140625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:31,383 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:31,383 INFO: Expecting to queue at most 64 images while parallel processing of 1 images.
+2026-11-13 15:52:31,383 INFO: Reading data for image X_006_00013.JPG (queue-size=0)
+2026-11-13 15:52:31,411 INFO: Finished reading images
+2026-11-13 15:52:31,413 INFO: Extracting ROOT_AKAZE features for image X_006_00013.JPG
+2026-11-13 15:52:31,418 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:31,659 DEBUG: Found 4000 points in 0.24093961715698242s
+2026-11-13 15:52:31,733 INFO: Matching 1 image pairs
+2026-11-13 15:52:31,734 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:31,823 DEBUG: Matching X_006_00013.JPG and X_006_00012.JPG.  Matcher: FLANN (symmetric) T-desc: 0.086 T-robust: 0.002 T-total: 0.088 Matches: 2137 Robust: 2132 Success: True
+2026-11-13 15:52:31,824 INFO: Matched 1 pairs (brown-brown: 1) in 0.09042679999765824 seconds (0.09042699999918113 seconds/pair).
+2026-11-13 15:52:31,870 INFO: Two-view 5-points reconstruction inliers (transposed=False): 2132 / 2132
+2026-11-13 15:52:31,884 INFO: reading features
+2026-11-13 15:52:31,912 DEBUG: Merging features onto tracks
+2026-11-13 15:52:31,931 DEBUG: Good tracks: 2132
+2026-11-13 15:52:31,944 INFO: Starting incremental reconstruction
+2026-11-13 15:52:31,953 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:32,030 INFO: X_006_00013 relative_chain lag=1.30s
+2026-11-13 15:52:32,467 INFO: Planning to use 1824.890625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:32,468 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:32,468 INFO: Expecting to queue at most 62 images while parallel processing of 1 images.
+2026-11-13 15:52:32,468 INFO: Reading data for image X_006_00014.JPG (queue-size=0)
+2026-11-13 15:52:32,497 INFO: Finished reading images
+2026-11-13 15:52:32,498 INFO: Extracting ROOT_AKAZE features for image X_006_00014.JPG
+2026-11-13 15:52:32,518 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:32,753 DEBUG: Found 2305 points in 0.23395800590515137s
+2026-11-13 15:52:32,811 INFO: Matching 1 image pairs
+2026-11-13 15:52:32,812 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:32,890 DEBUG: Matching X_006_00014.JPG and X_006_00013.JPG.  Matcher: FLANN (symmetric) T-desc: 0.075 T-robust: 0.001 T-total: 0.076 Matches: 450 Robust: 446 Success: True
+2026-11-13 15:52:32,890 INFO: Matched 1 pairs (brown-brown: 1) in 0.07869410000057542 seconds (0.07869439999922179 seconds/pair).
+2026-11-13 15:52:32,925 INFO: Two-view 5-points reconstruction inliers (transposed=False): 446 / 446
+2026-11-13 15:52:32,931 INFO: reading features
+2026-11-13 15:52:32,961 DEBUG: Merging features onto tracks
+2026-11-13 15:52:32,963 DEBUG: Good tracks: 446
+2026-11-13 15:52:32,967 INFO: Starting incremental reconstruction
+2026-11-13 15:52:32,971 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:33,064 INFO: X_006_00014 relative_chain lag=1.27s
+2026-11-13 15:52:33,570 INFO: Planning to use 1840.876171875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:33,571 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:33,571 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:52:33,571 INFO: Reading data for image X_006_00015.JPG (queue-size=0)
+2026-11-13 15:52:33,603 INFO: Finished reading images
+2026-11-13 15:52:33,604 INFO: Extracting ROOT_AKAZE features for image X_006_00015.JPG
+2026-11-13 15:52:33,615 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:33,869 DEBUG: Found 1497 points in 0.2542154788970947s
+2026-11-13 15:52:33,913 INFO: Matching 1 image pairs
+2026-11-13 15:52:33,914 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:33,970 DEBUG: Matching X_006_00015.JPG and X_006_00014.JPG.  Matcher: FLANN (symmetric) T-desc: 0.055 T-robust: 0.001 T-total: 0.056 Matches: 77 Robust: 67 Success: True
+2026-11-13 15:52:33,971 INFO: Matched 1 pairs (brown-brown: 1) in 0.05891129999872646 seconds (0.05891159999737283 seconds/pair).
+2026-11-13 15:52:33,999 INFO: Two-view 5-points reconstruction inliers (transposed=False): 66 / 67
+2026-11-13 15:52:34,002 INFO: reading features
+2026-11-13 15:52:34,028 DEBUG: Merging features onto tracks
+2026-11-13 15:52:34,029 DEBUG: Good tracks: 67
+2026-11-13 15:52:34,030 INFO: Starting incremental reconstruction
+2026-11-13 15:52:34,033 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:34,137 INFO: X_006_00015 relative_chain lag=1.28s
+2026-11-13 15:52:34,646 INFO: Planning to use 1845.3375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:34,647 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:34,647 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:52:34,647 INFO: Reading data for image X_006_00016.JPG (queue-size=0)
+2026-11-13 15:52:34,680 INFO: Finished reading images
+2026-11-13 15:52:34,681 INFO: Extracting ROOT_AKAZE features for image X_006_00016.JPG
+2026-11-13 15:52:34,708 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:34,932 DEBUG: Found 1325 points in 0.22374391555786133s
+2026-11-13 15:52:34,972 INFO: Matching 1 image pairs
+2026-11-13 15:52:34,973 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:35,018 DEBUG: Matching X_006_00016.JPG and X_006_00015.JPG.  Matcher: FLANN (symmetric) T-desc: 0.044 T-robust: 0.001 T-total: 0.045 Matches: 253 Robust: 245 Success: True
+2026-11-13 15:52:35,020 INFO: Matched 1 pairs (brown-brown: 1) in 0.047541799998725764 seconds (0.04754210000101011 seconds/pair).
+2026-11-13 15:52:35,052 INFO: Two-view 5-points reconstruction inliers (transposed=False): 245 / 245
+2026-11-13 15:52:35,057 INFO: reading features
+2026-11-13 15:52:35,082 DEBUG: Merging features onto tracks
+2026-11-13 15:52:35,084 DEBUG: Good tracks: 245
+2026-11-13 15:52:35,086 INFO: Starting incremental reconstruction
+2026-11-13 15:52:35,089 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:35,181 INFO: X_006_00016 relative_chain lag=1.23s
+2026-11-13 15:52:35,345 INFO: Planning to use 1848.4734375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:35,346 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:35,346 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:52:35,346 INFO: Reading data for image X_006_00017.JPG (queue-size=0)
+2026-11-13 15:52:35,378 INFO: Finished reading images
+2026-11-13 15:52:35,380 INFO: Extracting ROOT_AKAZE features for image X_006_00017.JPG
+2026-11-13 15:52:35,410 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:35,671 DEBUG: Found 1317 points in 0.2606995105743408s
+2026-11-13 15:52:35,709 INFO: Matching 1 image pairs
+2026-11-13 15:52:35,711 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:35,764 DEBUG: Matching X_006_00017.JPG and X_006_00016.JPG.  Matcher: FLANN (symmetric) T-desc: 0.051 T-robust: 0.001 T-total: 0.053 Matches: 729 Robust: 721 Success: True
+2026-11-13 15:52:35,765 INFO: Matched 1 pairs (brown-brown: 1) in 0.05547829999704845 seconds (0.0554785999993328 seconds/pair).
+2026-11-13 15:52:35,794 INFO: Two-view 5-points reconstruction inliers (transposed=False): 719 / 721
+2026-11-13 15:52:35,805 INFO: reading features
+2026-11-13 15:52:35,839 DEBUG: Merging features onto tracks
+2026-11-13 15:52:35,843 DEBUG: Good tracks: 721
+2026-11-13 15:52:35,850 INFO: Starting incremental reconstruction
+2026-11-13 15:52:35,857 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:35,964 INFO: X_006_00017 relative_chain lag=1.47s
+2026-11-13 15:52:36,303 INFO: Planning to use 1827.9105468750001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:36,304 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:36,304 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:52:36,304 INFO: Reading data for image X_006_00018.JPG (queue-size=0)
+2026-11-13 15:52:36,339 INFO: Finished reading images
+2026-11-13 15:52:36,340 INFO: Extracting ROOT_AKAZE features for image X_006_00018.JPG
+2026-11-13 15:52:36,368 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:36,608 DEBUG: Found 700 points in 0.23794960975646973s
+2026-11-13 15:52:36,636 INFO: Matching 1 image pairs
+2026-11-13 15:52:36,636 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:36,679 DEBUG: Matching X_006_00018.JPG and X_006_00017.JPG.  Matcher: FLANN (symmetric) T-desc: 0.041 T-robust: 0.001 T-total: 0.042 Matches: 245 Robust: 239 Success: True
+2026-11-13 15:52:36,679 INFO: Matched 1 pairs (brown-brown: 1) in 0.044103700001869584 seconds (0.04410400000051595 seconds/pair).
+2026-11-13 15:52:36,691 INFO: Two-view 5-points reconstruction inliers (transposed=False): 238 / 239
+2026-11-13 15:52:36,695 INFO: reading features
+2026-11-13 15:52:36,727 DEBUG: Merging features onto tracks
+2026-11-13 15:52:36,728 DEBUG: Good tracks: 239
+2026-11-13 15:52:36,731 INFO: Starting incremental reconstruction
+2026-11-13 15:52:36,735 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:36,842 INFO: X_006_00018 relative_chain lag=1.23s
+2026-11-13 15:52:37,406 INFO: Planning to use 1805.544140625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:37,406 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:37,407 INFO: Expecting to queue at most 62 images while parallel processing of 1 images.
+2026-11-13 15:52:37,407 INFO: Reading data for image X_006_00019.JPG (queue-size=0)
+2026-11-13 15:52:37,438 INFO: Finished reading images
+2026-11-13 15:52:37,439 INFO: Extracting ROOT_AKAZE features for image X_006_00019.JPG
+2026-11-13 15:52:37,459 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:37,737 DEBUG: Found 1790 points in 0.27849578857421875s
+2026-11-13 15:52:37,793 INFO: Matching 1 image pairs
+2026-11-13 15:52:37,793 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:37,859 DEBUG: Matching X_006_00019.JPG and X_006_00018.JPG.  Matcher: FLANN (symmetric) T-desc: 0.064 T-robust: 0.001 T-total: 0.065 Matches: 74 Robust: 69 Success: True
+2026-11-13 15:52:37,860 INFO: Matched 1 pairs (brown-brown: 1) in 0.0667847000004258 seconds (0.0667849000019487 seconds/pair).
+2026-11-13 15:52:37,880 INFO: Two-view 5-points reconstruction inliers (transposed=False): 68 / 69
+2026-11-13 15:52:37,882 INFO: reading features
+2026-11-13 15:52:37,906 DEBUG: Merging features onto tracks
+2026-11-13 15:52:37,907 DEBUG: Good tracks: 69
+2026-11-13 15:52:37,908 INFO: Starting incremental reconstruction
+2026-11-13 15:52:37,913 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:38,035 INFO: X_006_00019 relative_chain lag=1.33s
+2026-11-13 15:52:38,485 INFO: Planning to use 1827.52734375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:38,486 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:38,486 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:52:38,486 INFO: Reading data for image X_006_00020.JPG (queue-size=0)
+2026-11-13 15:52:38,520 INFO: Finished reading images
+2026-11-13 15:52:38,520 INFO: Extracting ROOT_AKAZE features for image X_006_00020.JPG
+2026-11-13 15:52:38,549 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:38,801 DEBUG: Found 1211 points in 0.25067567825317383s
+2026-11-13 15:52:38,841 INFO: Matching 1 image pairs
+2026-11-13 15:52:38,842 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:38,897 DEBUG: Matching X_006_00020.JPG and X_006_00019.JPG.  Matcher: FLANN (symmetric) T-desc: 0.053 T-robust: 0.001 T-total: 0.054 Matches: 297 Robust: 294 Success: True
+2026-11-13 15:52:38,897 INFO: Matched 1 pairs (brown-brown: 1) in 0.055661200000031386 seconds (0.055661499998677755 seconds/pair).
+2026-11-13 15:52:38,913 INFO: Two-view 5-points reconstruction inliers (transposed=False): 294 / 294
+2026-11-13 15:52:38,918 INFO: reading features
+2026-11-13 15:52:38,945 DEBUG: Merging features onto tracks
+2026-11-13 15:52:38,946 DEBUG: Good tracks: 294
+2026-11-13 15:52:38,951 INFO: Starting incremental reconstruction
+2026-11-13 15:52:38,955 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:39,067 INFO: X_006_00020 relative_chain lag=1.26s
+2026-11-13 15:52:39,680 INFO: Planning to use 1717.998046875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:39,681 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:39,681 INFO: Expecting to queue at most 59 images while parallel processing of 1 images.
+2026-11-13 15:52:39,681 INFO: Reading data for image X_006_00021.JPG (queue-size=0)
+2026-11-13 15:52:39,725 INFO: Finished reading images
+2026-11-13 15:52:39,726 INFO: Extracting ROOT_AKAZE features for image X_006_00021.JPG
+2026-11-13 15:52:39,752 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:40,125 DEBUG: Found 730 points in 0.3731956481933594s
+2026-11-13 15:52:40,150 INFO: Matching 1 image pairs
+2026-11-13 15:52:40,151 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:40,199 DEBUG: Matching X_006_00021.JPG and X_006_00020.JPG.  Matcher: FLANN (symmetric) T-desc: 0.047 T-robust: 0.001 T-total: 0.048 Matches: 121 Robust: 115 Success: True
+2026-11-13 15:52:40,200 INFO: Matched 1 pairs (brown-brown: 1) in 0.049995100001979154 seconds (0.04999550000138697 seconds/pair).
+2026-11-13 15:52:40,301 INFO: Two-view 5-points reconstruction inliers (transposed=False): 114 / 115
+2026-11-13 15:52:40,304 INFO: reading features
+2026-11-13 15:52:40,332 DEBUG: Merging features onto tracks
+2026-11-13 15:52:40,332 DEBUG: Good tracks: 115
+2026-11-13 15:52:40,334 INFO: Starting incremental reconstruction
+2026-11-13 15:52:40,339 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:40,456 INFO: X_006_00021 prior_bias lag=1.55s
+2026-11-13 15:52:40,638 INFO: Planning to use 1552.123828125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:40,639 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:40,639 INFO: Expecting to queue at most 53 images while parallel processing of 1 images.
+2026-11-13 15:52:40,640 INFO: Reading data for image X_006_00022.JPG (queue-size=0)
+2026-11-13 15:52:40,680 INFO: Finished reading images
+2026-11-13 15:52:40,681 INFO: Extracting ROOT_AKAZE features for image X_006_00022.JPG
+2026-11-13 15:52:40,696 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:41,065 DEBUG: Found 326 points in 0.3679845333099365s
+2026-11-13 15:52:41,079 INFO: Matching 1 image pairs
+2026-11-13 15:52:41,079 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:41,118 DEBUG: Matching X_006_00022.JPG and X_006_00021.JPG.  Matcher: FLANN (symmetric) T-desc: 0.036 T-robust: 0.001 T-total: 0.037 Matches: 99 Robust: 95 Success: True
+2026-11-13 15:52:41,119 INFO: Matched 1 pairs (brown-brown: 1) in 0.03952719999870169 seconds (0.03952769999887096 seconds/pair).
+2026-11-13 15:52:41,133 INFO: Two-view 5-points reconstruction inliers (transposed=False): 93 / 95
+2026-11-13 15:52:41,138 INFO: reading features
+2026-11-13 15:52:41,162 DEBUG: Merging features onto tracks
+2026-11-13 15:52:41,163 DEBUG: Good tracks: 95
+2026-11-13 15:52:41,164 INFO: Starting incremental reconstruction
+2026-11-13 15:52:41,172 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:41,304 INFO: X_006_00022 relative_chain lag=1.85s
+2026-11-13 15:52:41,487 INFO: Planning to use 1491.556640625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:41,488 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:41,488 INFO: Expecting to queue at most 51 images while parallel processing of 1 images.
+2026-11-13 15:52:41,488 INFO: Reading data for image X_006_00023.JPG (queue-size=0)
+2026-11-13 15:52:41,527 INFO: Finished reading images
+2026-11-13 15:52:41,528 INFO: Extracting ROOT_AKAZE features for image X_006_00023.JPG
+2026-11-13 15:52:41,547 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:41,865 DEBUG: Found 185 points in 0.31784987449645996s
+2026-11-13 15:52:41,877 INFO: Matching 1 image pairs
+2026-11-13 15:52:41,877 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:41,906 DEBUG: Matching X_006_00023.JPG and X_006_00022.JPG.  Matcher: FLANN (symmetric) T-desc: 0.026 T-robust: 0.001 T-total: 0.027 Matches: 70 Robust: 66 Success: True
+2026-11-13 15:52:41,907 INFO: Matched 1 pairs (brown-brown: 1) in 0.029439599999022903 seconds (0.02944009999919217 seconds/pair).
+2026-11-13 15:52:41,919 INFO: Two-view 5-points reconstruction inliers (transposed=False): 65 / 66
+2026-11-13 15:52:41,921 INFO: reading features
+2026-11-13 15:52:41,949 DEBUG: Merging features onto tracks
+2026-11-13 15:52:41,950 DEBUG: Good tracks: 66
+2026-11-13 15:52:41,951 INFO: Starting incremental reconstruction
+2026-11-13 15:52:41,956 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:42,075 INFO: X_006_00023 relative_chain lag=1.46s
+2026-11-13 15:52:42,438 INFO: Planning to use 1579.383984375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:42,438 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:42,438 INFO: Expecting to queue at most 54 images while parallel processing of 1 images.
+2026-11-13 15:52:42,438 INFO: Reading data for image X_006_00024.JPG (queue-size=0)
+2026-11-13 15:52:42,466 INFO: Finished reading images
+2026-11-13 15:52:42,467 INFO: Extracting ROOT_AKAZE features for image X_006_00024.JPG
+2026-11-13 15:52:42,490 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:42,737 DEBUG: Found 172 points in 0.2472844123840332s
+2026-11-13 15:52:42,748 INFO: Matching 1 image pairs
+2026-11-13 15:52:42,748 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:42,778 DEBUG: Matching X_006_00024.JPG and X_006_00023.JPG.  Matcher: FLANN (symmetric) T-desc: 0.028 T-robust: 0.000 T-total: 0.029 Matches: 48 Robust: 47 Success: True
+2026-11-13 15:52:42,779 INFO: Matched 1 pairs (brown-brown: 1) in 0.031367299998237286 seconds (0.031367799998406554 seconds/pair).
+2026-11-13 15:52:42,802 INFO: Two-view 5-points reconstruction inliers (transposed=False): 46 / 47
+2026-11-13 15:52:42,806 INFO: reading features
+2026-11-13 15:52:42,820 DEBUG: Merging features onto tracks
+2026-11-13 15:52:42,820 DEBUG: Good tracks: 47
+2026-11-13 15:52:42,821 INFO: Starting incremental reconstruction
+2026-11-13 15:52:42,827 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:42,952 INFO: X_006_00024 relative_chain lag=1.20s
+2026-11-13 15:52:43,587 INFO: Planning to use 1362.81796875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:43,588 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:43,588 INFO: Expecting to queue at most 46 images while parallel processing of 1 images.
+2026-11-13 15:52:43,588 INFO: Reading data for image X_006_00025.JPG (queue-size=0)
+2026-11-13 15:52:43,620 INFO: Finished reading images
+2026-11-13 15:52:43,620 INFO: Extracting ROOT_AKAZE features for image X_006_00025.JPG
+2026-11-13 15:52:43,643 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:43,952 DEBUG: Found 181 points in 0.30863404273986816s
+2026-11-13 15:52:43,968 INFO: Matching 1 image pairs
+2026-11-13 15:52:43,968 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:43,996 DEBUG: Matching X_006_00025.JPG and X_006_00024.JPG.  Matcher: FLANN (symmetric) T-desc: 0.027 T-robust: 0.000 T-total: 0.027 Matches: 25 Robust: 25 Success: True
+2026-11-13 15:52:43,997 INFO: Matched 1 pairs (brown-brown: 1) in 0.02917869999873801 seconds (0.02917900000102236 seconds/pair).
+2026-11-13 15:52:44,008 INFO: Two-view 5-points reconstruction inliers (transposed=False): 25 / 25
+2026-11-13 15:52:44,157 INFO: X_006_00025 prior_bias lag=1.27s
+2026-11-13 15:52:44,362 INFO: Planning to use 1275.9890625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:44,362 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:44,363 INFO: Expecting to queue at most 43 images while parallel processing of 1 images.
+2026-11-13 15:52:44,363 INFO: Reading data for image X_006_00026.JPG (queue-size=0)
+2026-11-13 15:52:44,409 INFO: Finished reading images
+2026-11-13 15:52:44,410 INFO: Extracting ROOT_AKAZE features for image X_006_00026.JPG
+2026-11-13 15:52:44,434 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:44,783 DEBUG: Found 308 points in 0.3477962017059326s
+2026-11-13 15:52:44,797 INFO: Matching 1 image pairs
+2026-11-13 15:52:44,798 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:44,825 DEBUG: Matching X_006_00026.JPG and X_006_00025.JPG.  Matcher: FLANN (symmetric) T-desc: 0.026 T-robust: 0.000 T-total: 0.027 Matches: 58 Robust: 58 Success: True
+2026-11-13 15:52:44,826 INFO: Matched 1 pairs (brown-brown: 1) in 0.028580299996974645 seconds (0.028580599999258993 seconds/pair).
+2026-11-13 15:52:44,836 INFO: Two-view 5-points reconstruction inliers (transposed=False): 57 / 58
+2026-11-13 15:52:44,840 INFO: reading features
+2026-11-13 15:52:44,886 DEBUG: Merging features onto tracks
+2026-11-13 15:52:44,887 DEBUG: Good tracks: 58
+2026-11-13 15:52:44,888 INFO: Starting incremental reconstruction
+2026-11-13 15:52:44,894 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:45,015 INFO: X_006_00026 relative_chain lag=1.58s
+2026-11-13 15:52:45,370 INFO: Planning to use 1240.46015625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:45,371 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:45,371 INFO: Expecting to queue at most 42 images while parallel processing of 1 images.
+2026-11-13 15:52:45,371 INFO: Reading data for image X_006_00027.JPG (queue-size=0)
+2026-11-13 15:52:45,406 INFO: Finished reading images
+2026-11-13 15:52:45,406 INFO: Extracting ROOT_AKAZE features for image X_006_00027.JPG
+2026-11-13 15:52:45,420 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:45,693 DEBUG: Found 174 points in 0.27289319038391113s
+2026-11-13 15:52:45,705 INFO: Matching 1 image pairs
+2026-11-13 15:52:45,706 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:45,735 DEBUG: Matching X_006_00027.JPG and X_006_00026.JPG.  Matcher: FLANN (symmetric) T-desc: 0.028 T-robust: 0.000 T-total: 0.028 Matches: 74 Robust: 73 Success: True
+2026-11-13 15:52:45,736 INFO: Matched 1 pairs (brown-brown: 1) in 0.03062320000026375 seconds (0.030624000002717366 seconds/pair).
+2026-11-13 15:52:45,747 INFO: Two-view 5-points reconstruction inliers (transposed=False): 73 / 73
+2026-11-13 15:52:45,750 INFO: reading features
+2026-11-13 15:52:45,777 DEBUG: Merging features onto tracks
+2026-11-13 15:52:45,778 DEBUG: Good tracks: 73
+2026-11-13 15:52:45,780 INFO: Starting incremental reconstruction
+2026-11-13 15:52:45,790 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:45,896 INFO: X_006_00027 relative_chain lag=1.29s
+2026-11-13 15:52:46,492 INFO: Planning to use 1329.809765625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:46,492 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:46,493 INFO: Expecting to queue at most 45 images while parallel processing of 1 images.
+2026-11-13 15:52:46,493 INFO: Reading data for image X_006_00028.JPG (queue-size=0)
+2026-11-13 15:52:46,527 INFO: Finished reading images
+2026-11-13 15:52:46,528 INFO: Extracting ROOT_AKAZE features for image X_006_00028.JPG
+2026-11-13 15:52:46,551 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:46,781 DEBUG: Found 115 points in 0.2282848358154297s
+2026-11-13 15:52:46,791 INFO: Matching 1 image pairs
+2026-11-13 15:52:46,791 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:46,812 DEBUG: Matching X_006_00028.JPG and X_006_00027.JPG.  Matcher: FLANN (symmetric) T-desc: 0.019 T-robust: 0.000 T-total: 0.019 Matches: 38 Robust: 37 Success: True
+2026-11-13 15:52:46,813 INFO: Matched 1 pairs (brown-brown: 1) in 0.021831999998539686 seconds (0.021832300000824034 seconds/pair).
+2026-11-13 15:52:46,911 INFO: Two-view 5-points reconstruction inliers (transposed=False): 37 / 37
+2026-11-13 15:52:46,914 INFO: reading features
+2026-11-13 15:52:46,927 DEBUG: Merging features onto tracks
+2026-11-13 15:52:46,927 DEBUG: Good tracks: 37
+2026-11-13 15:52:46,928 INFO: Starting incremental reconstruction
+2026-11-13 15:52:46,934 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:47,040 INFO: X_006_00028 relative_chain lag=1.29s
+2026-11-13 15:52:47,668 INFO: Planning to use 1293.2296875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:47,669 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:47,669 INFO: Expecting to queue at most 44 images while parallel processing of 1 images.
+2026-11-13 15:52:47,669 INFO: Reading data for image X_006_00029.JPG (queue-size=0)
+2026-11-13 15:52:47,700 INFO: Finished reading images
+2026-11-13 15:52:47,700 INFO: Extracting ROOT_AKAZE features for image X_006_00029.JPG
+2026-11-13 15:52:47,720 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:47,970 DEBUG: Found 153 points in 0.24876761436462402s
+2026-11-13 15:52:47,980 INFO: Matching 1 image pairs
+2026-11-13 15:52:47,980 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:48,008 DEBUG: Matching X_006_00029.JPG and X_006_00028.JPG.  Matcher: FLANN (symmetric) T-desc: 0.027 Matches: FAILED
+2026-11-13 15:52:48,010 INFO: Matched 1 pairs (brown-brown: 1) in 0.029530300002079457 seconds (0.029530899999372195 seconds/pair).
+2026-11-13 15:52:48,152 INFO: X_006_00029 prior_bias lag=1.19s
+2026-11-13 15:52:48,325 INFO: Planning to use 1290.315234375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:48,326 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:48,326 INFO: Expecting to queue at most 44 images while parallel processing of 1 images.
+2026-11-13 15:52:48,327 INFO: Reading data for image X_006_00030.JPG (queue-size=0)
+2026-11-13 15:52:48,366 INFO: Finished reading images
+2026-11-13 15:52:48,367 INFO: Extracting ROOT_AKAZE features for image X_006_00030.JPG
+2026-11-13 15:52:48,383 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:48,673 DEBUG: Found 117 points in 0.2906217575073242s
+2026-11-13 15:52:48,685 INFO: Matching 1 image pairs
+2026-11-13 15:52:48,685 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:48,705 DEBUG: Matching X_006_00030.JPG and X_006_00029.JPG.  Matcher: FLANN (symmetric) T-desc: 0.019 Matches: FAILED
+2026-11-13 15:52:48,705 INFO: Matched 1 pairs (brown-brown: 1) in 0.02104709999912302 seconds (0.021047700000053737 seconds/pair).
+2026-11-13 15:52:48,860 INFO: X_006_00030 prior_bias lag=1.35s
+2026-11-13 15:52:49,414 INFO: Planning to use 1279.3359375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:49,414 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:49,414 INFO: Expecting to queue at most 44 images while parallel processing of 1 images.
+2026-11-13 15:52:49,414 INFO: Reading data for image X_006_00031.JPG (queue-size=0)
+2026-11-13 15:52:49,440 INFO: Finished reading images
+2026-11-13 15:52:49,441 INFO: Extracting ROOT_AKAZE features for image X_006_00031.JPG
+2026-11-13 15:52:49,449 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:49,667 DEBUG: Found 634 points in 0.21781444549560547s
+2026-11-13 15:52:49,689 INFO: Matching 1 image pairs
+2026-11-13 15:52:49,691 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:49,719 DEBUG: Matching X_006_00031.JPG and X_006_00030.JPG.  Matcher: FLANN (symmetric) T-desc: 0.028 Matches: FAILED
+2026-11-13 15:52:49,720 INFO: Matched 1 pairs (brown-brown: 1) in 0.031161200000497047 seconds (0.031161800001427764 seconds/pair).
+2026-11-13 15:52:49,850 INFO: X_006_00031 prior_bias lag=1.17s
+2026-11-13 15:52:50,567 INFO: Planning to use 1315.46953125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:50,568 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:50,568 INFO: Expecting to queue at most 45 images while parallel processing of 1 images.
+2026-11-13 15:52:50,568 INFO: Reading data for image X_006_00032.JPG (queue-size=0)
+2026-11-13 15:52:50,600 INFO: Finished reading images
+2026-11-13 15:52:50,600 INFO: Extracting ROOT_AKAZE features for image X_006_00032.JPG
+2026-11-13 15:52:50,625 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:50,869 DEBUG: Found 1849 points in 0.24399232864379883s
+2026-11-13 15:52:50,922 INFO: Matching 1 image pairs
+2026-11-13 15:52:50,922 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:50,974 DEBUG: Matching X_006_00032.JPG and X_006_00031.JPG.  Matcher: FLANN (symmetric) T-desc: 0.051 Matches: FAILED
+2026-11-13 15:52:50,975 INFO: Matched 1 pairs (brown-brown: 1) in 0.05347690000053262 seconds (0.05347719999917899 seconds/pair).
+2026-11-13 15:52:51,085 INFO: X_006_00032 prior_bias lag=1.28s
+2026-11-13 15:52:51,715 INFO: Planning to use 1271.3343750000001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:51,716 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:51,716 INFO: Expecting to queue at most 43 images while parallel processing of 1 images.
+2026-11-13 15:52:51,716 INFO: Reading data for image X_006_00033.JPG (queue-size=0)
+2026-11-13 15:52:51,750 INFO: Finished reading images
+2026-11-13 15:52:51,750 INFO: Extracting ROOT_AKAZE features for image X_006_00033.JPG
+2026-11-13 15:52:51,770 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:52,062 DEBUG: Found 1489 points in 0.29234862327575684s
+2026-11-13 15:52:52,110 INFO: Matching 1 image pairs
+2026-11-13 15:52:52,111 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:52,174 DEBUG: Matching X_006_00033.JPG and X_006_00032.JPG.  Matcher: FLANN (symmetric) T-desc: 0.061 T-robust: 0.001 T-total: 0.061 Matches: 62 Robust: 55 Success: True
+2026-11-13 15:52:52,175 INFO: Matched 1 pairs (brown-brown: 1) in 0.06377419999989797 seconds (0.06377449999854434 seconds/pair).
+2026-11-13 15:52:52,189 INFO: Two-view 5-points reconstruction inliers (transposed=False): 54 / 55
+2026-11-13 15:52:52,191 INFO: reading features
+2026-11-13 15:52:52,235 DEBUG: Merging features onto tracks
+2026-11-13 15:52:52,236 DEBUG: Good tracks: 55
+2026-11-13 15:52:52,237 INFO: Starting incremental reconstruction
+2026-11-13 15:52:52,242 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:52,345 INFO: X_006_00033 relative_chain lag=1.38s
+2026-11-13 15:52:52,520 INFO: Planning to use 1265.298046875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:52,521 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:52,521 INFO: Expecting to queue at most 43 images while parallel processing of 1 images.
+2026-11-13 15:52:52,521 INFO: Reading data for image X_006_00034.JPG (queue-size=0)
+2026-11-13 15:52:52,554 INFO: Finished reading images
+2026-11-13 15:52:52,555 INFO: Extracting ROOT_AKAZE features for image X_006_00034.JPG
+2026-11-13 15:52:52,577 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:52,822 DEBUG: Found 423 points in 0.2442939281463623s
+2026-11-13 15:52:52,837 INFO: Matching 1 image pairs
+2026-11-13 15:52:52,838 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:52,875 DEBUG: Matching X_006_00034.JPG and X_006_00033.JPG.  Matcher: FLANN (symmetric) T-desc: 0.035 T-robust: 0.001 T-total: 0.036 Matches: 79 Robust: 73 Success: True
+2026-11-13 15:52:52,876 INFO: Matched 1 pairs (brown-brown: 1) in 0.03899450000244542 seconds (0.03899500000261469 seconds/pair).
+2026-11-13 15:52:52,966 INFO: Two-view 5-points reconstruction inliers (transposed=False): 73 / 73
+2026-11-13 15:52:52,967 INFO: reading features
+2026-11-13 15:52:52,995 DEBUG: Merging features onto tracks
+2026-11-13 15:52:52,996 DEBUG: Good tracks: 73
+2026-11-13 15:52:52,996 INFO: Starting incremental reconstruction
+2026-11-13 15:52:53,001 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:53,097 INFO: X_006_00034 prior_bias lag=1.57s
+2026-11-13 15:52:53,415 INFO: Planning to use 1274.361328125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:53,416 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:53,416 INFO: Expecting to queue at most 43 images while parallel processing of 1 images.
+2026-11-13 15:52:53,416 INFO: Reading data for image X_006_00035.JPG (queue-size=0)
+2026-11-13 15:52:53,447 INFO: Finished reading images
+2026-11-13 15:52:53,448 INFO: Extracting ROOT_AKAZE features for image X_006_00035.JPG
+2026-11-13 15:52:53,476 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:53,741 DEBUG: Found 296 points in 0.26360034942626953s
+2026-11-13 15:52:53,758 INFO: Matching 1 image pairs
+2026-11-13 15:52:53,759 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:53,790 DEBUG: Matching X_006_00035.JPG and X_006_00034.JPG.  Matcher: FLANN (symmetric) T-desc: 0.029 Matches: FAILED
+2026-11-13 15:52:53,790 INFO: Matched 1 pairs (brown-brown: 1) in 0.03156360000139102 seconds (0.03156440000020666 seconds/pair).
+2026-11-13 15:52:53,928 INFO: X_006_00035 prior_bias lag=1.23s
+2026-11-13 15:52:54,569 INFO: Planning to use 1230.9609375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:54,569 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:54,570 INFO: Expecting to queue at most 42 images while parallel processing of 1 images.
+2026-11-13 15:52:54,570 INFO: Reading data for image X_006_00036.JPG (queue-size=0)
+2026-11-13 15:52:54,605 INFO: Finished reading images
+2026-11-13 15:52:54,606 INFO: Extracting ROOT_AKAZE features for image X_006_00036.JPG
+2026-11-13 15:52:54,630 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:54,954 DEBUG: Found 1190 points in 0.32391977310180664s
+2026-11-13 15:52:54,997 INFO: Matching 1 image pairs
+2026-11-13 15:52:54,998 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:55,047 DEBUG: Matching X_006_00036.JPG and X_006_00035.JPG.  Matcher: FLANN (symmetric) T-desc: 0.048 Matches: FAILED
+2026-11-13 15:52:55,047 INFO: Matched 1 pairs (brown-brown: 1) in 0.05004869999902439 seconds (0.05004900000130874 seconds/pair).
+2026-11-13 15:52:55,177 INFO: X_006_00036 prior_bias lag=1.32s
+2026-11-13 15:52:55,779 INFO: Planning to use 1111.3453125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:55,780 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:55,780 INFO: Expecting to queue at most 38 images while parallel processing of 1 images.
+2026-11-13 15:52:55,780 INFO: Reading data for image X_006_00037.JPG (queue-size=0)
+2026-11-13 15:52:55,817 INFO: Finished reading images
+2026-11-13 15:52:55,818 INFO: Extracting ROOT_AKAZE features for image X_006_00037.JPG
+2026-11-13 15:52:55,838 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:56,155 DEBUG: Found 2101 points in 0.31534337997436523s
+2026-11-13 15:52:56,217 INFO: Matching 1 image pairs
+2026-11-13 15:52:56,217 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:56,293 DEBUG: Matching X_006_00037.JPG and X_006_00036.JPG.  Matcher: FLANN (symmetric) T-desc: 0.074 T-robust: 0.001 T-total: 0.075 Matches: 153 Robust: 139 Success: True
+2026-11-13 15:52:56,294 INFO: Matched 1 pairs (brown-brown: 1) in 0.0766232999994827 seconds (0.07662369999889052 seconds/pair).
+2026-11-13 15:52:56,310 INFO: Two-view 5-points reconstruction inliers (transposed=False): 139 / 139
+2026-11-13 15:52:56,313 INFO: reading features
+2026-11-13 15:52:56,358 DEBUG: Merging features onto tracks
+2026-11-13 15:52:56,359 DEBUG: Good tracks: 139
+2026-11-13 15:52:56,361 INFO: Starting incremental reconstruction
+2026-11-13 15:52:56,367 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:56,479 INFO: X_006_00037 relative_chain lag=1.44s
+2026-11-13 15:52:56,655 INFO: Planning to use 869.741015625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:56,656 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:56,656 INFO: Expecting to queue at most 29 images while parallel processing of 1 images.
+2026-11-13 15:52:56,656 INFO: Reading data for image X_006_00038.JPG (queue-size=0)
+2026-11-13 15:52:56,691 INFO: Finished reading images
+2026-11-13 15:52:56,692 INFO: Extracting ROOT_AKAZE features for image X_006_00038.JPG
+2026-11-13 15:52:56,717 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:57,121 DEBUG: Found 1921 points in 0.40362000465393066s
+2026-11-13 15:52:57,179 INFO: Matching 1 image pairs
+2026-11-13 15:52:57,180 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:57,258 DEBUG: Matching X_006_00038.JPG and X_006_00037.JPG.  Matcher: FLANN (symmetric) T-desc: 0.077 T-robust: 0.001 T-total: 0.078 Matches: 332 Robust: 309 Success: True
+2026-11-13 15:52:57,259 INFO: Matched 1 pairs (brown-brown: 1) in 0.08021980000194162 seconds (0.08022010000058799 seconds/pair).
+2026-11-13 15:52:57,306 INFO: Two-view 5-points reconstruction inliers (transposed=False): 309 / 309
+2026-11-13 15:52:57,311 INFO: reading features
+2026-11-13 15:52:57,339 DEBUG: Merging features onto tracks
+2026-11-13 15:52:57,341 DEBUG: Good tracks: 309
+2026-11-13 15:52:57,344 INFO: Starting incremental reconstruction
+2026-11-13 15:52:57,354 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:57,473 INFO: X_006_00038 prior_bias lag=1.86s
+2026-11-13 15:52:57,677 INFO: Planning to use 662.3859375000001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:57,678 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:57,678 INFO: Expecting to queue at most 22 images while parallel processing of 1 images.
+2026-11-13 15:52:57,678 INFO: Reading data for image X_006_00039.JPG (queue-size=0)
+2026-11-13 15:52:57,721 INFO: Finished reading images
+2026-11-13 15:52:57,722 INFO: Extracting ROOT_AKAZE features for image X_006_00039.JPG
+2026-11-13 15:52:57,749 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:58,091 DEBUG: Found 873 points in 0.34064221382141113s
+2026-11-13 15:52:58,125 INFO: Matching 1 image pairs
+2026-11-13 15:52:58,126 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:58,183 DEBUG: Matching X_006_00039.JPG and X_006_00038.JPG.  Matcher: FLANN (symmetric) T-desc: 0.055 T-robust: 0.001 T-total: 0.056 Matches: 58 Robust: 52 Success: True
+2026-11-13 15:52:58,183 INFO: Matched 1 pairs (brown-brown: 1) in 0.057577399998990586 seconds (0.057577699997636955 seconds/pair).
+2026-11-13 15:52:58,211 INFO: Two-view 5-points reconstruction inliers (transposed=False): 52 / 52
+2026-11-13 15:52:58,214 INFO: reading features
+2026-11-13 15:52:58,244 DEBUG: Merging features onto tracks
+2026-11-13 15:52:58,245 DEBUG: Good tracks: 52
+2026-11-13 15:52:58,246 INFO: Starting incremental reconstruction
+2026-11-13 15:52:58,252 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:58,363 INFO: X_006_00039 prior_bias lag=1.53s
+2026-11-13 15:52:58,821 INFO: Planning to use 799.2984375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:58,821 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:58,822 INFO: Expecting to queue at most 27 images while parallel processing of 1 images.
+2026-11-13 15:52:58,822 INFO: Reading data for image X_006_00040.JPG (queue-size=0)
+2026-11-13 15:52:58,859 INFO: Finished reading images
+2026-11-13 15:52:58,860 INFO: Extracting ROOT_AKAZE features for image X_006_00040.JPG
+2026-11-13 15:52:58,871 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:59,193 DEBUG: Found 557 points in 0.3220245838165283s
+2026-11-13 15:52:59,219 INFO: Matching 1 image pairs
+2026-11-13 15:52:59,220 INFO: Computing pair matching with 1 processes
+2026-11-13 15:52:59,258 DEBUG: Matching X_006_00040.JPG and X_006_00039.JPG.  Matcher: FLANN (symmetric) T-desc: 0.036 T-robust: 0.000 T-total: 0.037 Matches: 32 Robust: 31 Success: True
+2026-11-13 15:52:59,259 INFO: Matched 1 pairs (brown-brown: 1) in 0.03997280000112369 seconds (0.039973200000531506 seconds/pair).
+2026-11-13 15:52:59,270 INFO: Two-view 5-points reconstruction inliers (transposed=False): 30 / 31
+2026-11-13 15:52:59,272 INFO: reading features
+2026-11-13 15:52:59,296 DEBUG: Merging features onto tracks
+2026-11-13 15:52:59,298 DEBUG: Good tracks: 31
+2026-11-13 15:52:59,298 INFO: Starting incremental reconstruction
+2026-11-13 15:52:59,304 INFO: 0 partial reconstructions in total.
+2026-11-13 15:52:59,426 INFO: X_006_00040 relative_chain lag=1.36s
+2026-11-13 15:52:59,604 INFO: Planning to use 695.267578125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:52:59,605 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:52:59,605 INFO: Expecting to queue at most 23 images while parallel processing of 1 images.
+2026-11-13 15:52:59,606 INFO: Reading data for image X_006_00041.JPG (queue-size=0)
+2026-11-13 15:52:59,643 INFO: Finished reading images
+2026-11-13 15:52:59,643 INFO: Extracting ROOT_AKAZE features for image X_006_00041.JPG
+2026-11-13 15:52:59,662 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:52:59,949 DEBUG: Found 548 points in 0.2868013381958008s
+2026-11-13 15:52:59,973 INFO: Matching 1 image pairs
+2026-11-13 15:52:59,973 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:00,011 DEBUG: Matching X_006_00041.JPG and X_006_00040.JPG.  Matcher: FLANN (symmetric) T-desc: 0.036 T-robust: 0.000 T-total: 0.037 Matches: 163 Robust: 163 Success: True
+2026-11-13 15:53:00,012 INFO: Matched 1 pairs (brown-brown: 1) in 0.03932419999910053 seconds (0.03932440000062343 seconds/pair).
+2026-11-13 15:53:00,024 INFO: Two-view 5-points reconstruction inliers (transposed=False): 163 / 163
+2026-11-13 15:53:00,029 INFO: reading features
+2026-11-13 15:53:00,057 DEBUG: Merging features onto tracks
+2026-11-13 15:53:00,058 DEBUG: Good tracks: 163
+2026-11-13 15:53:00,060 INFO: Starting incremental reconstruction
+2026-11-13 15:53:00,067 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:00,184 INFO: X_006_00041 relative_chain lag=1.55s
+2026-11-13 15:53:00,615 INFO: Planning to use 669.42421875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:00,615 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:00,615 INFO: Expecting to queue at most 23 images while parallel processing of 1 images.
+2026-11-13 15:53:00,616 INFO: Reading data for image X_006_00042.JPG (queue-size=0)
+2026-11-13 15:53:00,644 INFO: Finished reading images
+2026-11-13 15:53:00,644 INFO: Extracting ROOT_AKAZE features for image X_006_00042.JPG
+2026-11-13 15:53:00,666 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:00,904 DEBUG: Found 420 points in 0.23749208450317383s
+2026-11-13 15:53:00,923 INFO: Matching 1 image pairs
+2026-11-13 15:53:00,923 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:00,952 DEBUG: Matching X_006_00042.JPG and X_006_00041.JPG.  Matcher: FLANN (symmetric) T-desc: 0.028 T-robust: 0.000 T-total: 0.028 Matches: 68 Robust: 67 Success: True
+2026-11-13 15:53:00,953 INFO: Matched 1 pairs (brown-brown: 1) in 0.030082100001891376 seconds (0.030082500001299195 seconds/pair).
+2026-11-13 15:53:00,970 INFO: Two-view 5-points reconstruction inliers (transposed=False): 66 / 67
+2026-11-13 15:53:00,973 INFO: reading features
+2026-11-13 15:53:00,989 DEBUG: Merging features onto tracks
+2026-11-13 15:53:00,989 DEBUG: Good tracks: 67
+2026-11-13 15:53:00,991 INFO: Starting incremental reconstruction
+2026-11-13 15:53:01,001 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:01,132 INFO: X_006_00042 prior_bias lag=1.26s
+2026-11-13 15:53:01,303 INFO: Planning to use 680.783203125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:01,304 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:01,304 INFO: Expecting to queue at most 23 images while parallel processing of 1 images.
+2026-11-13 15:53:01,304 INFO: Reading data for image X_006_00043.JPG (queue-size=0)
+2026-11-13 15:53:01,341 INFO: Finished reading images
+2026-11-13 15:53:01,342 INFO: Extracting ROOT_AKAZE features for image X_006_00043.JPG
+2026-11-13 15:53:01,355 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:01,615 DEBUG: Found 704 points in 0.2592310905456543s
+2026-11-13 15:53:01,640 INFO: Matching 1 image pairs
+2026-11-13 15:53:01,641 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:01,683 DEBUG: Matching X_006_00043.JPG and X_006_00042.JPG.  Matcher: FLANN (symmetric) T-desc: 0.041 T-robust: 0.000 T-total: 0.042 Matches: 108 Robust: 105 Success: True
+2026-11-13 15:53:01,685 INFO: Matched 1 pairs (brown-brown: 1) in 0.04488099999798578 seconds (0.04488130000027013 seconds/pair).
+2026-11-13 15:53:01,705 INFO: Two-view 5-points reconstruction inliers (transposed=False): 105 / 105
+2026-11-13 15:53:01,708 INFO: reading features
+2026-11-13 15:53:01,729 DEBUG: Merging features onto tracks
+2026-11-13 15:53:01,730 DEBUG: Good tracks: 105
+2026-11-13 15:53:01,732 INFO: Starting incremental reconstruction
+2026-11-13 15:53:01,739 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:01,855 INFO: X_006_00043 relative_chain lag=1.40s
+2026-11-13 15:53:02,421 INFO: Planning to use 814.1554687500001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:02,422 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:02,422 INFO: Expecting to queue at most 28 images while parallel processing of 1 images.
+2026-11-13 15:53:02,422 INFO: Reading data for image X_006_00044.JPG (queue-size=0)
+2026-11-13 15:53:02,451 INFO: Finished reading images
+2026-11-13 15:53:02,451 INFO: Extracting ROOT_AKAZE features for image X_006_00044.JPG
+2026-11-13 15:53:02,471 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:02,699 DEBUG: Found 1044 points in 0.2273697853088379s
+2026-11-13 15:53:02,730 INFO: Matching 1 image pairs
+2026-11-13 15:53:02,731 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:02,773 DEBUG: Matching X_006_00044.JPG and X_006_00043.JPG.  Matcher: FLANN (symmetric) T-desc: 0.040 T-robust: 0.001 T-total: 0.041 Matches: 53 Robust: 45 Success: True
+2026-11-13 15:53:02,775 INFO: Matched 1 pairs (brown-brown: 1) in 0.04449029999886989 seconds (0.044490799999039154 seconds/pair).
+2026-11-13 15:53:02,789 INFO: Two-view 5-points reconstruction inliers (transposed=False): 44 / 45
+2026-11-13 15:53:02,792 INFO: reading features
+2026-11-13 15:53:02,818 DEBUG: Merging features onto tracks
+2026-11-13 15:53:02,820 DEBUG: Good tracks: 45
+2026-11-13 15:53:02,820 INFO: Starting incremental reconstruction
+2026-11-13 15:53:02,831 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:02,953 INFO: X_006_00044 prior_bias lag=1.26s
+2026-11-13 15:53:03,576 INFO: Planning to use 787.369921875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:03,576 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:03,577 INFO: Expecting to queue at most 27 images while parallel processing of 1 images.
+2026-11-13 15:53:03,577 INFO: Reading data for image X_006_00045.JPG (queue-size=0)
+2026-11-13 15:53:03,607 INFO: Finished reading images
+2026-11-13 15:53:03,608 INFO: Extracting ROOT_AKAZE features for image X_006_00045.JPG
+2026-11-13 15:53:03,638 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:03,895 DEBUG: Found 1570 points in 0.256319522857666s
+2026-11-13 15:53:03,942 INFO: Matching 1 image pairs
+2026-11-13 15:53:03,943 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:03,996 DEBUG: Matching X_006_00045.JPG and X_006_00044.JPG.  Matcher: FLANN (symmetric) T-desc: 0.051 T-robust: 0.001 T-total: 0.052 Matches: 291 Robust: 289 Success: True
+2026-11-13 15:53:03,996 INFO: Matched 1 pairs (brown-brown: 1) in 0.05394470000101137 seconds (0.05394510000041919 seconds/pair).
+2026-11-13 15:53:04,031 INFO: Two-view 5-points reconstruction inliers (transposed=False): 289 / 289
+2026-11-13 15:53:04,037 INFO: reading features
+2026-11-13 15:53:04,070 DEBUG: Merging features onto tracks
+2026-11-13 15:53:04,072 DEBUG: Good tracks: 289
+2026-11-13 15:53:04,075 INFO: Starting incremental reconstruction
+2026-11-13 15:53:04,082 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:04,187 INFO: X_006_00045 relative_chain lag=1.32s
+2026-11-13 15:53:04,837 INFO: Planning to use 742.6125000000001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:04,838 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:04,838 INFO: Expecting to queue at most 25 images while parallel processing of 1 images.
+2026-11-13 15:53:04,838 INFO: Reading data for image X_006_00046.JPG (queue-size=0)
+2026-11-13 15:53:04,869 INFO: Finished reading images
+2026-11-13 15:53:04,871 INFO: Extracting ROOT_AKAZE features for image X_006_00046.JPG
+2026-11-13 15:53:04,900 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:05,188 DEBUG: Found 2620 points in 0.28827714920043945s
+2026-11-13 15:53:05,256 INFO: Matching 1 image pairs
+2026-11-13 15:53:05,257 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:05,339 DEBUG: Matching X_006_00046.JPG and X_006_00045.JPG.  Matcher: FLANN (symmetric) T-desc: 0.080 T-robust: 0.001 T-total: 0.081 Matches: 223 Robust: 211 Success: True
+2026-11-13 15:53:05,339 INFO: Matched 1 pairs (brown-brown: 1) in 0.08319109999865759 seconds (0.08319130000018049 seconds/pair).
+2026-11-13 15:53:05,359 INFO: Two-view 5-points reconstruction inliers (transposed=False): 211 / 211
+2026-11-13 15:53:05,362 INFO: reading features
+2026-11-13 15:53:05,395 DEBUG: Merging features onto tracks
+2026-11-13 15:53:05,396 DEBUG: Good tracks: 211
+2026-11-13 15:53:05,398 INFO: Starting incremental reconstruction
+2026-11-13 15:53:05,405 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:05,503 INFO: X_006_00046 relative_chain lag=1.45s
+2026-11-13 15:53:05,663 INFO: Planning to use 889.22109375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:05,663 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:05,664 INFO: Expecting to queue at most 30 images while parallel processing of 1 images.
+2026-11-13 15:53:05,664 INFO: Reading data for image X_006_00047.JPG (queue-size=0)
+2026-11-13 15:53:05,695 INFO: Finished reading images
+2026-11-13 15:53:05,696 INFO: Extracting ROOT_AKAZE features for image X_006_00047.JPG
+2026-11-13 15:53:05,720 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:05,959 DEBUG: Found 1841 points in 0.23889517784118652s
+2026-11-13 15:53:06,012 INFO: Matching 1 image pairs
+2026-11-13 15:53:06,014 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:06,080 DEBUG: Matching X_006_00047.JPG and X_006_00046.JPG.  Matcher: FLANN (symmetric) T-desc: 0.064 T-robust: 0.001 T-total: 0.065 Matches: 324 Robust: 305 Success: True
+2026-11-13 15:53:06,080 INFO: Matched 1 pairs (brown-brown: 1) in 0.06839559999934863 seconds (0.068395899997995 seconds/pair).
+2026-11-13 15:53:06,126 INFO: Two-view 5-points reconstruction inliers (transposed=False): 304 / 305
+2026-11-13 15:53:06,131 INFO: reading features
+2026-11-13 15:53:06,163 DEBUG: Merging features onto tracks
+2026-11-13 15:53:06,165 DEBUG: Good tracks: 305
+2026-11-13 15:53:06,168 INFO: Starting incremental reconstruction
+2026-11-13 15:53:06,177 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:06,281 INFO: X_006_00047 relative_chain lag=1.65s
+2026-11-13 15:53:06,619 INFO: Planning to use 826.7414062500001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:06,619 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:06,619 INFO: Expecting to queue at most 28 images while parallel processing of 1 images.
+2026-11-13 15:53:06,620 INFO: Reading data for image X_006_00048.JPG (queue-size=0)
+2026-11-13 15:53:06,650 INFO: Finished reading images
+2026-11-13 15:53:06,651 INFO: Extracting ROOT_AKAZE features for image X_006_00048.JPG
+2026-11-13 15:53:06,674 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:06,900 DEBUG: Found 1362 points in 0.223191499710083s
+2026-11-13 15:53:06,937 INFO: Matching 1 image pairs
+2026-11-13 15:53:06,937 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:06,993 DEBUG: Matching X_006_00048.JPG and X_006_00047.JPG.  Matcher: FLANN (symmetric) T-desc: 0.054 T-robust: 0.001 T-total: 0.055 Matches: 164 Robust: 154 Success: True
+2026-11-13 15:53:06,995 INFO: Matched 1 pairs (brown-brown: 1) in 0.05779810000240104 seconds (0.05779850000180886 seconds/pair).
+2026-11-13 15:53:07,040 INFO: Two-view 5-points reconstruction inliers (transposed=False): 154 / 154
+2026-11-13 15:53:07,045 INFO: reading features
+2026-11-13 15:53:07,076 DEBUG: Merging features onto tracks
+2026-11-13 15:53:07,077 DEBUG: Good tracks: 154
+2026-11-13 15:53:07,078 INFO: Starting incremental reconstruction
+2026-11-13 15:53:07,086 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:07,192 INFO: X_006_00048 relative_chain lag=1.32s
+2026-11-13 15:53:07,835 INFO: Planning to use 797.4140625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:07,836 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:07,836 INFO: Expecting to queue at most 27 images while parallel processing of 1 images.
+2026-11-13 15:53:07,837 INFO: Reading data for image X_006_00049.JPG (queue-size=0)
+2026-11-13 15:53:07,870 INFO: Finished reading images
+2026-11-13 15:53:07,871 INFO: Extracting ROOT_AKAZE features for image X_006_00049.JPG
+2026-11-13 15:53:07,895 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:08,171 DEBUG: Found 2033 points in 0.2768428325653076s
+2026-11-13 15:53:08,237 INFO: Matching 1 image pairs
+2026-11-13 15:53:08,237 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:08,304 DEBUG: Matching X_006_00049.JPG and X_006_00048.JPG.  Matcher: FLANN (symmetric) T-desc: 0.066 T-robust: 0.000 T-total: 0.067 Matches: 184 Robust: 178 Success: True
+2026-11-13 15:53:08,305 INFO: Matched 1 pairs (brown-brown: 1) in 0.06835489999866695 seconds (0.06835519999731332 seconds/pair).
+2026-11-13 15:53:08,383 INFO: Two-view 5-points reconstruction inliers (transposed=False): 176 / 178
+2026-11-13 15:53:08,386 INFO: reading features
+2026-11-13 15:53:08,411 DEBUG: Merging features onto tracks
+2026-11-13 15:53:08,412 DEBUG: Good tracks: 178
+2026-11-13 15:53:08,413 INFO: Starting incremental reconstruction
+2026-11-13 15:53:08,419 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:08,511 INFO: X_006_00049 relative_chain lag=1.42s
+2026-11-13 15:53:08,656 INFO: Planning to use 765.4816406250001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:08,657 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:08,657 INFO: Expecting to queue at most 26 images while parallel processing of 1 images.
+2026-11-13 15:53:08,657 INFO: Reading data for image X_006_00050.JPG (queue-size=0)
+2026-11-13 15:53:08,690 INFO: Finished reading images
+2026-11-13 15:53:08,691 INFO: Extracting ROOT_AKAZE features for image X_006_00050.JPG
+2026-11-13 15:53:08,713 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:09,011 DEBUG: Found 3829 points in 0.2970266342163086s
+2026-11-13 15:53:09,107 INFO: Matching 1 image pairs
+2026-11-13 15:53:09,107 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:09,196 DEBUG: Matching X_006_00050.JPG and X_006_00049.JPG.  Matcher: FLANN (symmetric) T-desc: 0.087 T-robust: 0.001 T-total: 0.089 Matches: 589 Robust: 582 Success: True
+2026-11-13 15:53:09,198 INFO: Matched 1 pairs (brown-brown: 1) in 0.09100110000144923 seconds (0.0910014000000956 seconds/pair).
+2026-11-13 15:53:09,225 INFO: Two-view 5-points reconstruction inliers (transposed=False): 582 / 582
+2026-11-13 15:53:09,230 INFO: reading features
+2026-11-13 15:53:09,256 DEBUG: Merging features onto tracks
+2026-11-13 15:53:09,259 DEBUG: Good tracks: 582
+2026-11-13 15:53:09,263 INFO: Starting incremental reconstruction
+2026-11-13 15:53:09,270 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:09,363 INFO: X_006_00050 relative_chain lag=1.69s
+2026-11-13 15:53:09,708 INFO: Planning to use 792.52734375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:09,709 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:09,709 INFO: Expecting to queue at most 27 images while parallel processing of 1 images.
+2026-11-13 15:53:09,709 INFO: Reading data for image X_006_00051.JPG (queue-size=0)
+2026-11-13 15:53:09,744 INFO: Finished reading images
+2026-11-13 15:53:09,745 INFO: Extracting ROOT_AKAZE features for image X_006_00051.JPG
+2026-11-13 15:53:09,765 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:10,069 DEBUG: Found 3279 points in 0.30449342727661133s
+2026-11-13 15:53:10,152 INFO: Matching 1 image pairs
+2026-11-13 15:53:10,153 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:10,252 DEBUG: Matching X_006_00051.JPG and X_006_00050.JPG.  Matcher: FLANN (symmetric) T-desc: 0.097 T-robust: 0.001 T-total: 0.098 Matches: 707 Robust: 694 Success: True
+2026-11-13 15:53:10,253 INFO: Matched 1 pairs (brown-brown: 1) in 0.10050559999945108 seconds (0.10050580000097398 seconds/pair).
+2026-11-13 15:53:10,280 INFO: Two-view 5-points reconstruction inliers (transposed=False): 694 / 694
+2026-11-13 15:53:10,287 INFO: reading features
+2026-11-13 15:53:10,322 DEBUG: Merging features onto tracks
+2026-11-13 15:53:10,326 DEBUG: Good tracks: 694
+2026-11-13 15:53:10,331 INFO: Starting incremental reconstruction
+2026-11-13 15:53:10,345 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:10,449 INFO: X_006_00051 relative_chain lag=1.53s
+2026-11-13 15:53:10,614 INFO: Planning to use 732.07265625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:10,615 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:10,615 INFO: Expecting to queue at most 25 images while parallel processing of 1 images.
+2026-11-13 15:53:10,615 INFO: Reading data for image X_006_00052.JPG (queue-size=0)
+2026-11-13 15:53:10,651 INFO: Finished reading images
+2026-11-13 15:53:10,651 INFO: Extracting ROOT_AKAZE features for image X_006_00052.JPG
+2026-11-13 15:53:10,671 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:10,971 DEBUG: Found 3219 points in 0.30005908012390137s
+2026-11-13 15:53:11,056 INFO: Matching 1 image pairs
+2026-11-13 15:53:11,056 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:11,152 DEBUG: Matching X_006_00052.JPG and X_006_00051.JPG.  Matcher: FLANN (symmetric) T-desc: 0.093 T-robust: 0.001 T-total: 0.094 Matches: 840 Robust: 830 Success: True
+2026-11-13 15:53:11,152 INFO: Matched 1 pairs (brown-brown: 1) in 0.09555990000080783 seconds (0.09556020000309218 seconds/pair).
+2026-11-13 15:53:11,183 INFO: Two-view 5-points reconstruction inliers (transposed=False): 829 / 830
+2026-11-13 15:53:11,193 INFO: reading features
+2026-11-13 15:53:11,222 DEBUG: Merging features onto tracks
+2026-11-13 15:53:11,226 DEBUG: Good tracks: 830
+2026-11-13 15:53:11,233 INFO: Starting incremental reconstruction
+2026-11-13 15:53:11,247 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:11,358 INFO: X_006_00052 relative_chain lag=1.86s
+2026-11-13 15:53:11,533 INFO: Planning to use 740.69296875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:11,533 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:11,534 INFO: Expecting to queue at most 25 images while parallel processing of 1 images.
+2026-11-13 15:53:11,534 INFO: Reading data for image X_006_00053.JPG (queue-size=0)
+2026-11-13 15:53:11,572 INFO: Finished reading images
+2026-11-13 15:53:11,573 INFO: Extracting ROOT_AKAZE features for image X_006_00053.JPG
+2026-11-13 15:53:11,608 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:11,911 DEBUG: Found 2426 points in 0.30240488052368164s
+2026-11-13 15:53:11,985 INFO: Matching 1 image pairs
+2026-11-13 15:53:11,985 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:12,078 DEBUG: Matching X_006_00053.JPG and X_006_00052.JPG.  Matcher: FLANN (symmetric) T-desc: 0.089 T-robust: 0.001 T-total: 0.091 Matches: 696 Robust: 684 Success: True
+2026-11-13 15:53:12,078 INFO: Matched 1 pairs (brown-brown: 1) in 0.09223489999931189 seconds (0.09223510000083479 seconds/pair).
+2026-11-13 15:53:12,117 INFO: Two-view 5-points reconstruction inliers (transposed=False): 684 / 684
+2026-11-13 15:53:12,125 INFO: reading features
+2026-11-13 15:53:12,157 DEBUG: Merging features onto tracks
+2026-11-13 15:53:12,160 DEBUG: Good tracks: 684
+2026-11-13 15:53:12,165 INFO: Starting incremental reconstruction
+2026-11-13 15:53:12,174 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:12,279 INFO: X_006_00053 relative_chain lag=1.57s
+2026-11-13 15:53:12,736 INFO: Planning to use 801.37265625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:12,737 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:12,737 INFO: Expecting to queue at most 27 images while parallel processing of 1 images.
+2026-11-13 15:53:12,737 INFO: Reading data for image X_006_00054.JPG (queue-size=0)
+2026-11-13 15:53:12,766 INFO: Finished reading images
+2026-11-13 15:53:12,768 INFO: Extracting ROOT_AKAZE features for image X_006_00054.JPG
+2026-11-13 15:53:12,777 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:13,017 DEBUG: Found 1751 points in 0.23943519592285156s
+2026-11-13 15:53:13,076 INFO: Matching 1 image pairs
+2026-11-13 15:53:13,077 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:13,167 DEBUG: Matching X_006_00054.JPG and X_006_00053.JPG.  Matcher: FLANN (symmetric) T-desc: 0.088 T-robust: 0.001 T-total: 0.090 Matches: 660 Robust: 651 Success: True
+2026-11-13 15:53:13,169 INFO: Matched 1 pairs (brown-brown: 1) in 0.09263089999876684 seconds (0.09263110000028973 seconds/pair).
+2026-11-13 15:53:13,202 INFO: Two-view 5-points reconstruction inliers (transposed=False): 650 / 651
+2026-11-13 15:53:13,209 INFO: reading features
+2026-11-13 15:53:13,231 DEBUG: Merging features onto tracks
+2026-11-13 15:53:13,234 DEBUG: Good tracks: 651
+2026-11-13 15:53:13,239 INFO: Starting incremental reconstruction
+2026-11-13 15:53:13,249 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:13,351 INFO: X_006_00054 prior_bias lag=1.38s
+2026-11-13 15:53:13,513 INFO: Planning to use 762.92578125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:13,514 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:13,514 INFO: Expecting to queue at most 26 images while parallel processing of 1 images.
+2026-11-13 15:53:13,514 INFO: Reading data for image X_006_00055.JPG (queue-size=0)
+2026-11-13 15:53:13,549 INFO: Finished reading images
+2026-11-13 15:53:13,551 INFO: Extracting ROOT_AKAZE features for image X_006_00055.JPG
+2026-11-13 15:53:13,575 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:13,859 DEBUG: Found 1026 points in 0.2827131748199463s
+2026-11-13 15:53:13,895 INFO: Matching 1 image pairs
+2026-11-13 15:53:13,895 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:13,949 DEBUG: Matching X_006_00055.JPG and X_006_00054.JPG.  Matcher: FLANN (symmetric) T-desc: 0.052 T-robust: 0.001 T-total: 0.053 Matches: 287 Robust: 282 Success: True
+2026-11-13 15:53:13,950 INFO: Matched 1 pairs (brown-brown: 1) in 0.055559899999934714 seconds (0.055560099997819634 seconds/pair).
+2026-11-13 15:53:13,984 INFO: Two-view 5-points reconstruction inliers (transposed=False): 281 / 282
+2026-11-13 15:53:13,989 INFO: reading features
+2026-11-13 15:53:14,023 DEBUG: Merging features onto tracks
+2026-11-13 15:53:14,025 DEBUG: Good tracks: 282
+2026-11-13 15:53:14,026 INFO: Starting incremental reconstruction
+2026-11-13 15:53:14,035 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:14,134 INFO: X_006_00055 relative_chain lag=1.58s
+2026-11-13 15:53:14,516 INFO: Planning to use 800.131640625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:14,516 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:14,517 INFO: Expecting to queue at most 27 images while parallel processing of 1 images.
+2026-11-13 15:53:14,517 INFO: Reading data for image X_006_00056.JPG (queue-size=0)
+2026-11-13 15:53:14,546 INFO: Finished reading images
+2026-11-13 15:53:14,547 INFO: Extracting ROOT_AKAZE features for image X_006_00056.JPG
+2026-11-13 15:53:14,568 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:14,812 DEBUG: Found 1001 points in 0.24353528022766113s
+2026-11-13 15:53:14,841 INFO: Matching 1 image pairs
+2026-11-13 15:53:14,842 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:14,890 DEBUG: Matching X_006_00056.JPG and X_006_00055.JPG.  Matcher: FLANN (symmetric) T-desc: 0.046 T-robust: 0.001 T-total: 0.048 Matches: 178 Robust: 170 Success: True
+2026-11-13 15:53:14,891 INFO: Matched 1 pairs (brown-brown: 1) in 0.049963299999944866 seconds (0.049963699999352684 seconds/pair).
+2026-11-13 15:53:14,942 INFO: Two-view 5-points reconstruction inliers (transposed=False): 169 / 170
+2026-11-13 15:53:14,947 INFO: reading features
+2026-11-13 15:53:14,969 DEBUG: Merging features onto tracks
+2026-11-13 15:53:14,970 DEBUG: Good tracks: 170
+2026-11-13 15:53:14,972 INFO: Starting incremental reconstruction
+2026-11-13 15:53:14,984 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:15,098 INFO: X_006_00056 relative_chain lag=1.28s
+2026-11-13 15:53:15,784 INFO: Planning to use 738.221484375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:15,785 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:15,785 INFO: Expecting to queue at most 25 images while parallel processing of 1 images.
+2026-11-13 15:53:15,785 INFO: Reading data for image X_006_00057.JPG (queue-size=0)
+2026-11-13 15:53:15,815 INFO: Finished reading images
+2026-11-13 15:53:15,816 INFO: Extracting ROOT_AKAZE features for image X_006_00057.JPG
+2026-11-13 15:53:15,838 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:16,091 DEBUG: Found 1359 points in 0.25226473808288574s
+2026-11-13 15:53:16,135 INFO: Matching 1 image pairs
+2026-11-13 15:53:16,136 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:16,184 DEBUG: Matching X_006_00057.JPG and X_006_00056.JPG.  Matcher: FLANN (symmetric) T-desc: 0.046 T-robust: 0.001 T-total: 0.047 Matches: 184 Robust: 175 Success: True
+2026-11-13 15:53:16,184 INFO: Matched 1 pairs (brown-brown: 1) in 0.04920690000290051 seconds (0.04920720000154688 seconds/pair).
+2026-11-13 15:53:16,197 INFO: Two-view 5-points reconstruction inliers (transposed=False): 173 / 175
+2026-11-13 15:53:16,200 INFO: reading features
+2026-11-13 15:53:16,226 DEBUG: Merging features onto tracks
+2026-11-13 15:53:16,228 DEBUG: Good tracks: 175
+2026-11-13 15:53:16,230 INFO: Starting incremental reconstruction
+2026-11-13 15:53:16,238 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:16,344 INFO: X_006_00057 relative_chain lag=1.32s
+2026-11-13 15:53:16,495 INFO: Planning to use 758.471484375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:16,496 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:16,496 INFO: Expecting to queue at most 26 images while parallel processing of 1 images.
+2026-11-13 15:53:16,496 INFO: Reading data for image X_006_00058.JPG (queue-size=0)
+2026-11-13 15:53:16,527 INFO: Finished reading images
+2026-11-13 15:53:16,527 INFO: Extracting ROOT_AKAZE features for image X_006_00058.JPG
+2026-11-13 15:53:16,546 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:16,830 DEBUG: Found 1511 points in 0.28328609466552734s
+2026-11-13 15:53:16,881 INFO: Matching 1 image pairs
+2026-11-13 15:53:16,881 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:16,941 DEBUG: Matching X_006_00058.JPG and X_006_00057.JPG.  Matcher: FLANN (symmetric) T-desc: 0.058 T-robust: 0.001 T-total: 0.059 Matches: 398 Robust: 395 Success: True
+2026-11-13 15:53:16,942 INFO: Matched 1 pairs (brown-brown: 1) in 0.061114899999665795 seconds (0.061115199998312164 seconds/pair).
+2026-11-13 15:53:16,970 INFO: Two-view 5-points reconstruction inliers (transposed=False): 395 / 395
+2026-11-13 15:53:16,977 INFO: reading features
+2026-11-13 15:53:16,995 DEBUG: Merging features onto tracks
+2026-11-13 15:53:16,997 DEBUG: Good tracks: 395
+2026-11-13 15:53:17,000 INFO: Starting incremental reconstruction
+2026-11-13 15:53:17,011 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:17,124 INFO: X_006_00058 relative_chain lag=1.52s
+2026-11-13 15:53:17,630 INFO: Planning to use 673.55859375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:17,631 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:17,631 INFO: Expecting to queue at most 23 images while parallel processing of 1 images.
+2026-11-13 15:53:17,631 INFO: Reading data for image X_006_00059.JPG (queue-size=0)
+2026-11-13 15:53:17,665 INFO: Finished reading images
+2026-11-13 15:53:17,666 INFO: Extracting ROOT_AKAZE features for image X_006_00059.JPG
+2026-11-13 15:53:17,693 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:18,007 DEBUG: Found 3141 points in 0.3140876293182373s
+2026-11-13 15:53:18,096 INFO: Matching 1 image pairs
+2026-11-13 15:53:18,096 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:18,177 DEBUG: Matching X_006_00059.JPG and X_006_00058.JPG.  Matcher: FLANN (symmetric) T-desc: 0.080 T-robust: 0.001 T-total: 0.081 Matches: 272 Robust: 263 Success: True
+2026-11-13 15:53:18,178 INFO: Matched 1 pairs (brown-brown: 1) in 0.08180590000119992 seconds (0.08180670000001555 seconds/pair).
+2026-11-13 15:53:18,205 INFO: Two-view 5-points reconstruction inliers (transposed=False): 263 / 263
+2026-11-13 15:53:18,209 INFO: reading features
+2026-11-13 15:53:18,241 DEBUG: Merging features onto tracks
+2026-11-13 15:53:18,243 DEBUG: Good tracks: 263
+2026-11-13 15:53:18,245 INFO: Starting incremental reconstruction
+2026-11-13 15:53:18,253 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:18,352 INFO: X_006_00059 relative_chain lag=1.45s
+2026-11-13 15:53:18,521 INFO: Planning to use 692.5359375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:18,522 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:18,522 INFO: Expecting to queue at most 23 images while parallel processing of 1 images.
+2026-11-13 15:53:18,523 INFO: Reading data for image X_006_00060.JPG (queue-size=0)
+2026-11-13 15:53:18,558 INFO: Finished reading images
+2026-11-13 15:53:18,559 INFO: Extracting ROOT_AKAZE features for image X_006_00060.JPG
+2026-11-13 15:53:18,588 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:18,966 DEBUG: Found 3999 points in 0.3775768280029297s
+2026-11-13 15:53:19,070 INFO: Matching 1 image pairs
+2026-11-13 15:53:19,071 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:19,179 DEBUG: Matching X_006_00060.JPG and X_006_00059.JPG.  Matcher: FLANN (symmetric) T-desc: 0.106 T-robust: 0.001 T-total: 0.108 Matches: 991 Robust: 977 Success: True
+2026-11-13 15:53:19,180 INFO: Matched 1 pairs (brown-brown: 1) in 0.10969420000037644 seconds (0.10969440000189934 seconds/pair).
+2026-11-13 15:53:19,215 INFO: Two-view 5-points reconstruction inliers (transposed=False): 977 / 977
+2026-11-13 15:53:19,224 INFO: reading features
+2026-11-13 15:53:19,260 DEBUG: Merging features onto tracks
+2026-11-13 15:53:19,264 DEBUG: Good tracks: 977
+2026-11-13 15:53:19,271 INFO: Starting incremental reconstruction
+2026-11-13 15:53:19,282 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:19,376 INFO: X_006_00060 relative_chain lag=1.90s
+2026-11-13 15:53:19,522 INFO: Planning to use 658.276171875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:19,523 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:19,523 INFO: Expecting to queue at most 22 images while parallel processing of 1 images.
+2026-11-13 15:53:19,524 INFO: Reading data for image X_006_00061.JPG (queue-size=0)
+2026-11-13 15:53:19,553 INFO: Finished reading images
+2026-11-13 15:53:19,554 INFO: Extracting ROOT_AKAZE features for image X_006_00061.JPG
+2026-11-13 15:53:19,569 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:19,832 DEBUG: Found 2515 points in 0.26171278953552246s
+2026-11-13 15:53:19,902 INFO: Matching 1 image pairs
+2026-11-13 15:53:19,902 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:20,000 DEBUG: Matching X_006_00061.JPG and X_006_00060.JPG.  Matcher: FLANN (symmetric) T-desc: 0.094 T-robust: 0.002 T-total: 0.096 Matches: 1009 Robust: 1001 Success: True
+2026-11-13 15:53:20,001 INFO: Matched 1 pairs (brown-brown: 1) in 0.09862309999880381 seconds (0.09862340000108816 seconds/pair).
+2026-11-13 15:53:20,035 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1001 / 1001
+2026-11-13 15:53:20,045 INFO: reading features
+2026-11-13 15:53:20,077 DEBUG: Merging features onto tracks
+2026-11-13 15:53:20,080 DEBUG: Good tracks: 1001
+2026-11-13 15:53:20,087 INFO: Starting incremental reconstruction
+2026-11-13 15:53:20,096 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:20,188 INFO: X_006_00061 relative_chain lag=1.44s
+2026-11-13 15:53:20,792 INFO: Planning to use 569.334375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:20,792 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:20,793 INFO: Expecting to queue at most 19 images while parallel processing of 1 images.
+2026-11-13 15:53:20,793 INFO: Reading data for image X_006_00062.JPG (queue-size=0)
+2026-11-13 15:53:20,824 INFO: Finished reading images
+2026-11-13 15:53:20,825 INFO: Extracting ROOT_AKAZE features for image X_006_00062.JPG
+2026-11-13 15:53:20,856 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:21,093 DEBUG: Found 1380 points in 0.23584818840026855s
+2026-11-13 15:53:21,134 INFO: Matching 1 image pairs
+2026-11-13 15:53:21,134 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:21,191 DEBUG: Matching X_006_00062.JPG and X_006_00061.JPG.  Matcher: FLANN (symmetric) T-desc: 0.055 T-robust: 0.001 T-total: 0.056 Matches: 438 Robust: 433 Success: True
+2026-11-13 15:53:21,193 INFO: Matched 1 pairs (brown-brown: 1) in 0.05847150000045076 seconds (0.05847189999985858 seconds/pair).
+2026-11-13 15:53:21,214 INFO: Two-view 5-points reconstruction inliers (transposed=False): 433 / 433
+2026-11-13 15:53:21,220 INFO: reading features
+2026-11-13 15:53:21,253 DEBUG: Merging features onto tracks
+2026-11-13 15:53:21,254 DEBUG: Good tracks: 433
+2026-11-13 15:53:21,258 INFO: Starting incremental reconstruction
+2026-11-13 15:53:21,268 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:21,373 INFO: X_006_00062 relative_chain lag=1.39s
+2026-11-13 15:53:21,559 INFO: Planning to use 577.775390625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:21,559 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:21,560 INFO: Expecting to queue at most 19 images while parallel processing of 1 images.
+2026-11-13 15:53:21,560 INFO: Reading data for image X_006_00063.JPG (queue-size=0)
+2026-11-13 15:53:21,594 INFO: Finished reading images
+2026-11-13 15:53:21,596 INFO: Extracting ROOT_AKAZE features for image X_006_00063.JPG
+2026-11-13 15:53:21,609 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:21,881 DEBUG: Found 891 points in 0.2710878849029541s
+2026-11-13 15:53:21,915 INFO: Matching 1 image pairs
+2026-11-13 15:53:21,916 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:21,961 DEBUG: Matching X_006_00063.JPG and X_006_00062.JPG.  Matcher: FLANN (symmetric) T-desc: 0.043 T-robust: 0.001 T-total: 0.044 Matches: 299 Robust: 293 Success: True
+2026-11-13 15:53:21,962 INFO: Matched 1 pairs (brown-brown: 1) in 0.04679309999846737 seconds (0.04679340000075172 seconds/pair).
+2026-11-13 15:53:22,046 INFO: Two-view 5-points reconstruction inliers (transposed=False): 293 / 293
+2026-11-13 15:53:22,052 INFO: reading features
+2026-11-13 15:53:22,070 DEBUG: Merging features onto tracks
+2026-11-13 15:53:22,072 DEBUG: Good tracks: 293
+2026-11-13 15:53:22,075 INFO: Starting incremental reconstruction
+2026-11-13 15:53:22,085 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:22,196 INFO: X_006_00063 prior_bias lag=1.61s
+2026-11-13 15:53:22,659 INFO: Planning to use 548.0578125000001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:22,659 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:22,659 INFO: Expecting to queue at most 18 images while parallel processing of 1 images.
+2026-11-13 15:53:22,659 INFO: Reading data for image X_006_00064.JPG (queue-size=0)
+2026-11-13 15:53:22,688 INFO: Finished reading images
+2026-11-13 15:53:22,690 INFO: Extracting ROOT_AKAZE features for image X_006_00064.JPG
+2026-11-13 15:53:22,702 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:22,954 DEBUG: Found 853 points in 0.2513427734375s
+2026-11-13 15:53:22,986 INFO: Matching 1 image pairs
+2026-11-13 15:53:22,987 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:23,027 DEBUG: Matching X_006_00064.JPG and X_006_00063.JPG.  Matcher: FLANN (symmetric) T-desc: 0.039 T-robust: 0.000 T-total: 0.040 Matches: 69 Robust: 66 Success: True
+2026-11-13 15:53:23,028 INFO: Matched 1 pairs (brown-brown: 1) in 0.04208730000027572 seconds (0.042087600002560066 seconds/pair).
+2026-11-13 15:53:23,040 INFO: Two-view 5-points reconstruction inliers (transposed=False): 65 / 66
+2026-11-13 15:53:23,043 INFO: reading features
+2026-11-13 15:53:23,066 DEBUG: Merging features onto tracks
+2026-11-13 15:53:23,066 DEBUG: Good tracks: 66
+2026-11-13 15:53:23,067 INFO: Starting incremental reconstruction
+2026-11-13 15:53:23,080 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:23,194 INFO: X_006_00064 relative_chain lag=1.30s
+2026-11-13 15:53:23,355 INFO: Planning to use 615.2414062500001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:23,356 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:23,356 INFO: Expecting to queue at most 21 images while parallel processing of 1 images.
+2026-11-13 15:53:23,356 INFO: Reading data for image X_006_00065.JPG (queue-size=0)
+2026-11-13 15:53:23,385 INFO: Finished reading images
+2026-11-13 15:53:23,385 INFO: Extracting ROOT_AKAZE features for image X_006_00065.JPG
+2026-11-13 15:53:23,407 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:23,657 DEBUG: Found 783 points in 0.24976420402526855s
+2026-11-13 15:53:23,687 INFO: Matching 1 image pairs
+2026-11-13 15:53:23,687 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:23,733 DEBUG: Matching X_006_00065.JPG and X_006_00064.JPG.  Matcher: FLANN (symmetric) T-desc: 0.043 T-robust: 0.001 T-total: 0.045 Matches: 283 Robust: 280 Success: True
+2026-11-13 15:53:23,733 INFO: Matched 1 pairs (brown-brown: 1) in 0.046407099998759804 seconds (0.04640749999816762 seconds/pair).
+2026-11-13 15:53:23,754 INFO: Two-view 5-points reconstruction inliers (transposed=False): 280 / 280
+2026-11-13 15:53:23,763 INFO: reading features
+2026-11-13 15:53:23,792 DEBUG: Merging features onto tracks
+2026-11-13 15:53:23,793 DEBUG: Good tracks: 280
+2026-11-13 15:53:23,797 INFO: Starting incremental reconstruction
+2026-11-13 15:53:23,812 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:23,954 INFO: X_006_00065 prior_bias lag=1.45s
+2026-11-13 15:53:24,655 INFO: Planning to use 1062.355078125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:24,656 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:24,656 INFO: Expecting to queue at most 36 images while parallel processing of 1 images.
+2026-11-13 15:53:24,656 INFO: Reading data for image X_006_00066.JPG (queue-size=0)
+2026-11-13 15:53:24,702 INFO: Finished reading images
+2026-11-13 15:53:24,703 INFO: Extracting ROOT_AKAZE features for image X_006_00066.JPG
+2026-11-13 15:53:24,727 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:25,060 DEBUG: Found 203 points in 0.33181190490722656s
+2026-11-13 15:53:25,078 INFO: Matching 1 image pairs
+2026-11-13 15:53:25,078 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:25,114 DEBUG: Matching X_006_00066.JPG and X_006_00065.JPG.  Matcher: FLANN (symmetric) T-desc: 0.035 T-robust: 0.000 T-total: 0.036 Matches: 28 Robust: 28 Success: True
+2026-11-13 15:53:25,115 INFO: Matched 1 pairs (brown-brown: 1) in 0.03780380000171135 seconds (0.03780410000035772 seconds/pair).
+2026-11-13 15:53:25,134 INFO: Two-view 5-points reconstruction inliers (transposed=False): 28 / 28
+2026-11-13 15:53:25,265 INFO: X_006_00066 prior_bias lag=1.45s
+2026-11-13 15:53:25,998 INFO: Planning to use 1218.1605468750001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:25,999 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:25,999 INFO: Expecting to queue at most 41 images while parallel processing of 1 images.
+2026-11-13 15:53:25,999 INFO: Reading data for image X_006_00067.JPG (queue-size=0)
+2026-11-13 15:53:26,037 INFO: Finished reading images
+2026-11-13 15:53:26,038 INFO: Extracting ROOT_AKAZE features for image X_006_00067.JPG
+2026-11-13 15:53:26,064 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:26,369 DEBUG: Found 252 points in 0.30367469787597656s
+2026-11-13 15:53:26,385 INFO: Matching 1 image pairs
+2026-11-13 15:53:26,385 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:26,416 DEBUG: Matching X_006_00067.JPG and X_006_00066.JPG.  Matcher: FLANN (symmetric) T-desc: 0.029 T-robust: 0.001 T-total: 0.029 Matches: 62 Robust: 62 Success: True
+2026-11-13 15:53:26,417 INFO: Matched 1 pairs (brown-brown: 1) in 0.031116399997699773 seconds (0.03111699999863049 seconds/pair).
+2026-11-13 15:53:26,509 INFO: Two-view 5-points reconstruction inliers (transposed=False): 62 / 62
+2026-11-13 15:53:26,511 INFO: reading features
+2026-11-13 15:53:26,541 DEBUG: Merging features onto tracks
+2026-11-13 15:53:26,542 DEBUG: Good tracks: 62
+2026-11-13 15:53:26,543 INFO: Starting incremental reconstruction
+2026-11-13 15:53:26,551 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:26,668 INFO: X_006_00067 relative_chain lag=1.52s
+2026-11-13 15:53:26,853 INFO: Planning to use 1244.373046875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:26,854 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:26,854 INFO: Expecting to queue at most 42 images while parallel processing of 1 images.
+2026-11-13 15:53:26,855 INFO: Reading data for image X_006_00068.JPG (queue-size=0)
+2026-11-13 15:53:26,890 INFO: Finished reading images
+2026-11-13 15:53:26,892 INFO: Extracting ROOT_AKAZE features for image X_006_00068.JPG
+2026-11-13 15:53:26,904 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:27,210 DEBUG: Found 945 points in 0.30438923835754395s
+2026-11-13 15:53:27,241 INFO: Matching 1 image pairs
+2026-11-13 15:53:27,241 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:27,281 DEBUG: Matching X_006_00068.JPG and X_006_00067.JPG.  Matcher: FLANN (symmetric) T-desc: 0.038 T-robust: 0.000 T-total: 0.038 Matches: 43 Robust: 43 Success: True
+2026-11-13 15:53:27,281 INFO: Matched 1 pairs (brown-brown: 1) in 0.04023439999946277 seconds (0.040234700001747115 seconds/pair).
+2026-11-13 15:53:27,358 INFO: Two-view 5-points reconstruction inliers (transposed=False): 43 / 43
+2026-11-13 15:53:27,359 INFO: reading features
+2026-11-13 15:53:27,379 DEBUG: Merging features onto tracks
+2026-11-13 15:53:27,379 DEBUG: Good tracks: 43
+2026-11-13 15:53:27,380 INFO: Starting incremental reconstruction
+2026-11-13 15:53:27,389 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:27,500 INFO: X_006_00068 relative_chain lag=1.73s
+2026-11-13 15:53:28,017 INFO: Planning to use 1573.435546875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:28,017 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:28,018 INFO: Expecting to queue at most 54 images while parallel processing of 1 images.
+2026-11-13 15:53:28,018 INFO: Reading data for image X_006_00069.JPG (queue-size=0)
+2026-11-13 15:53:28,048 INFO: Finished reading images
+2026-11-13 15:53:28,049 INFO: Extracting ROOT_AKAZE features for image X_006_00069.JPG
+2026-11-13 15:53:28,071 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:28,307 DEBUG: Found 1028 points in 0.23635601997375488s
+2026-11-13 15:53:28,335 INFO: Matching 1 image pairs
+2026-11-13 15:53:28,336 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:28,375 DEBUG: Matching X_006_00069.JPG and X_006_00068.JPG.  Matcher: FLANN (symmetric) T-desc: 0.037 T-robust: 0.001 T-total: 0.038 Matches: 136 Robust: 128 Success: True
+2026-11-13 15:53:28,375 INFO: Matched 1 pairs (brown-brown: 1) in 0.040004400001635076 seconds (0.040004700000281446 seconds/pair).
+2026-11-13 15:53:28,389 INFO: Two-view 5-points reconstruction inliers (transposed=False): 128 / 128
+2026-11-13 15:53:28,392 INFO: reading features
+2026-11-13 15:53:28,422 DEBUG: Merging features onto tracks
+2026-11-13 15:53:28,424 DEBUG: Good tracks: 128
+2026-11-13 15:53:28,425 INFO: Starting incremental reconstruction
+2026-11-13 15:53:28,437 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:28,544 INFO: X_006_00069 relative_chain lag=1.33s
+2026-11-13 15:53:28,712 INFO: Planning to use 1817.184375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:28,713 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:28,713 INFO: Expecting to queue at most 62 images while parallel processing of 1 images.
+2026-11-13 15:53:28,713 INFO: Reading data for image X_006_00070.JPG (queue-size=0)
+2026-11-13 15:53:28,743 INFO: Finished reading images
+2026-11-13 15:53:28,745 INFO: Extracting ROOT_AKAZE features for image X_006_00070.JPG
+2026-11-13 15:53:28,771 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:29,011 DEBUG: Found 1238 points in 0.24062752723693848s
+2026-11-13 15:53:29,061 INFO: Matching 1 image pairs
+2026-11-13 15:53:29,061 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:29,107 DEBUG: Matching X_006_00070.JPG and X_006_00069.JPG.  Matcher: FLANN (symmetric) T-desc: 0.044 T-robust: 0.001 T-total: 0.045 Matches: 190 Robust: 179 Success: True
+2026-11-13 15:53:29,107 INFO: Matched 1 pairs (brown-brown: 1) in 0.0466645000014978 seconds (0.04666480000014417 seconds/pair).
+2026-11-13 15:53:29,199 INFO: Two-view 5-points reconstruction inliers (transposed=False): 178 / 179
+2026-11-13 15:53:29,204 INFO: reading features
+2026-11-13 15:53:29,220 DEBUG: Merging features onto tracks
+2026-11-13 15:53:29,221 DEBUG: Good tracks: 179
+2026-11-13 15:53:29,223 INFO: Starting incremental reconstruction
+2026-11-13 15:53:29,232 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:29,341 INFO: X_006_00070 relative_chain lag=1.51s
+2026-11-13 15:53:29,988 INFO: Planning to use 1832.5335937500001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:29,989 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:29,989 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:53:29,989 INFO: Reading data for image X_006_00071.JPG (queue-size=0)
+2026-11-13 15:53:30,019 INFO: Finished reading images
+2026-11-13 15:53:30,020 INFO: Extracting ROOT_AKAZE features for image X_006_00071.JPG
+2026-11-13 15:53:30,030 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:30,287 DEBUG: Found 1311 points in 0.2573845386505127s
+2026-11-13 15:53:30,331 INFO: Matching 1 image pairs
+2026-11-13 15:53:30,331 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:30,387 DEBUG: Matching X_006_00071.JPG and X_006_00070.JPG.  Matcher: FLANN (symmetric) T-desc: 0.054 T-robust: 0.001 T-total: 0.055 Matches: 101 Robust: 98 Success: True
+2026-11-13 15:53:30,388 INFO: Matched 1 pairs (brown-brown: 1) in 0.057270599998446414 seconds (0.05727109999861568 seconds/pair).
+2026-11-13 15:53:30,402 INFO: Two-view 5-points reconstruction inliers (transposed=False): 97 / 98
+2026-11-13 15:53:30,406 INFO: reading features
+2026-11-13 15:53:30,435 DEBUG: Merging features onto tracks
+2026-11-13 15:53:30,437 DEBUG: Good tracks: 98
+2026-11-13 15:53:30,438 INFO: Starting incremental reconstruction
+2026-11-13 15:53:30,453 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:30,565 INFO: X_006_00071 relative_chain lag=1.33s
+2026-11-13 15:53:30,724 INFO: Planning to use 1777.482421875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:30,724 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:30,725 INFO: Expecting to queue at most 61 images while parallel processing of 1 images.
+2026-11-13 15:53:30,725 INFO: Reading data for image X_006_00072.JPG (queue-size=0)
+2026-11-13 15:53:30,759 INFO: Finished reading images
+2026-11-13 15:53:30,760 INFO: Extracting ROOT_AKAZE features for image X_006_00072.JPG
+2026-11-13 15:53:30,770 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:31,013 DEBUG: Found 1443 points in 0.24241113662719727s
+2026-11-13 15:53:31,065 INFO: Matching 1 image pairs
+2026-11-13 15:53:31,065 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:31,119 DEBUG: Matching X_006_00072.JPG and X_006_00071.JPG.  Matcher: FLANN (symmetric) T-desc: 0.053 T-robust: 0.001 T-total: 0.054 Matches: 154 Robust: 148 Success: True
+2026-11-13 15:53:31,120 INFO: Matched 1 pairs (brown-brown: 1) in 0.0559482000026037 seconds (0.05594860000201152 seconds/pair).
+2026-11-13 15:53:31,147 INFO: Two-view 5-points reconstruction inliers (transposed=False): 148 / 148
+2026-11-13 15:53:31,152 INFO: reading features
+2026-11-13 15:53:31,171 DEBUG: Merging features onto tracks
+2026-11-13 15:53:31,172 DEBUG: Good tracks: 148
+2026-11-13 15:53:31,173 INFO: Starting incremental reconstruction
+2026-11-13 15:53:31,185 INFO: Starting reconstruction with X_006_00071.JPG and X_006_00072.JPG
+2026-11-13 15:53:31,191 INFO: Two-view 5-points reconstruction inliers (transposed=False): 148 / 148
+2026-11-13 15:53:31,221 INFO: Triangulated: 148
+2026-11-13 15:53:31,257 DEBUG: Ceres Solver Report: Iterations: 17, Initial cost: 9.463697e+00, Final cost: 2.184894e+00, Termination: CONVERGENCE
+2026-11-13 15:53:31,260 INFO: Removed outliers: 3
+2026-11-13 15:53:31,261 INFO: -------------------------------------------------------
+2026-11-13 15:53:31,269 DEBUG: Ceres Solver Report: Iterations: 14, Initial cost: 1.028959e+01, Final cost: 1.767262e+00, Termination: CONVERGENCE
+2026-11-13 15:53:31,271 INFO: Removed outliers: 5
+2026-11-13 15:53:31,272 INFO: Reconstruction 0: 2 images, 142 points
+2026-11-13 15:53:31,273 INFO: 1 partial reconstructions in total.
+2026-11-13 15:53:31,380 INFO: X_006_00072 sfm_window lag=1.56s
+2026-11-13 15:53:31,952 INFO: Planning to use 1766.710546875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:31,952 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:31,954 INFO: Expecting to queue at most 60 images while parallel processing of 1 images.
+2026-11-13 15:53:31,954 INFO: Reading data for image X_006_00073.JPG (queue-size=0)
+2026-11-13 15:53:31,981 INFO: Finished reading images
+2026-11-13 15:53:31,982 INFO: Extracting ROOT_AKAZE features for image X_006_00073.JPG
+2026-11-13 15:53:31,996 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:32,216 DEBUG: Found 1703 points in 0.21858668327331543s
+2026-11-13 15:53:32,261 INFO: Matching 1 image pairs
+2026-11-13 15:53:32,262 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:32,322 DEBUG: Matching X_006_00073.JPG and X_006_00072.JPG.  Matcher: FLANN (symmetric) T-desc: 0.059 T-robust: 0.000 T-total: 0.060 Matches: 156 Robust: 149 Success: True
+2026-11-13 15:53:32,323 INFO: Matched 1 pairs (brown-brown: 1) in 0.06258139999772538 seconds (0.06258159999924828 seconds/pair).
+2026-11-13 15:53:32,354 INFO: Two-view 5-points reconstruction inliers (transposed=False): 148 / 149
+2026-11-13 15:53:32,358 INFO: reading features
+2026-11-13 15:53:32,380 DEBUG: Merging features onto tracks
+2026-11-13 15:53:32,380 DEBUG: Good tracks: 149
+2026-11-13 15:53:32,382 INFO: Starting incremental reconstruction
+2026-11-13 15:53:32,394 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:32,497 INFO: X_006_00073 relative_chain lag=1.31s
+2026-11-13 15:53:32,654 INFO: Planning to use 2441.358984375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:32,655 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:32,655 INFO: Expecting to queue at most 84 images while parallel processing of 1 images.
+2026-11-13 15:53:32,655 INFO: Reading data for image X_006_00074.JPG (queue-size=0)
+2026-11-13 15:53:32,687 INFO: Finished reading images
+2026-11-13 15:53:32,689 INFO: Extracting ROOT_AKAZE features for image X_006_00074.JPG
+2026-11-13 15:53:32,708 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:32,977 DEBUG: Found 2678 points in 0.26938962936401367s
+2026-11-13 15:53:33,048 INFO: Matching 1 image pairs
+2026-11-13 15:53:33,048 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:33,123 DEBUG: Matching X_006_00074.JPG and X_006_00073.JPG.  Matcher: FLANN (symmetric) T-desc: 0.072 T-robust: 0.001 T-total: 0.073 Matches: 358 Robust: 346 Success: True
+2026-11-13 15:53:33,124 INFO: Matched 1 pairs (brown-brown: 1) in 0.07519520000278135 seconds (0.07519540000066627 seconds/pair).
+2026-11-13 15:53:33,151 INFO: Two-view 5-points reconstruction inliers (transposed=False): 346 / 346
+2026-11-13 15:53:33,156 INFO: reading features
+2026-11-13 15:53:33,182 DEBUG: Merging features onto tracks
+2026-11-13 15:53:33,184 DEBUG: Good tracks: 346
+2026-11-13 15:53:33,188 INFO: Starting incremental reconstruction
+2026-11-13 15:53:33,200 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:33,307 INFO: X_006_00074 relative_chain lag=1.53s
+2026-11-13 15:53:33,904 INFO: Planning to use 2429.300390625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:33,904 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:33,905 INFO: Expecting to queue at most 83 images while parallel processing of 1 images.
+2026-11-13 15:53:33,905 INFO: Reading data for image X_006_00075.JPG (queue-size=0)
+2026-11-13 15:53:33,938 INFO: Finished reading images
+2026-11-13 15:53:33,939 INFO: Extracting ROOT_AKAZE features for image X_006_00075.JPG
+2026-11-13 15:53:33,963 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:34,246 DEBUG: Found 3470 points in 0.28242921829223633s
+2026-11-13 15:53:34,328 INFO: Matching 1 image pairs
+2026-11-13 15:53:34,328 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:34,420 DEBUG: Matching X_006_00075.JPG and X_006_00074.JPG.  Matcher: FLANN (symmetric) T-desc: 0.089 T-robust: 0.001 T-total: 0.091 Matches: 573 Robust: 535 Success: True
+2026-11-13 15:53:34,421 INFO: Matched 1 pairs (brown-brown: 1) in 0.09241509999992559 seconds (0.09241530000144849 seconds/pair).
+2026-11-13 15:53:34,449 INFO: Two-view 5-points reconstruction inliers (transposed=False): 535 / 535
+2026-11-13 15:53:34,456 INFO: reading features
+2026-11-13 15:53:34,487 DEBUG: Merging features onto tracks
+2026-11-13 15:53:34,489 DEBUG: Good tracks: 535
+2026-11-13 15:53:34,494 INFO: Starting incremental reconstruction
+2026-11-13 15:53:34,505 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:34,610 INFO: X_006_00075 relative_chain lag=1.48s
+2026-11-13 15:53:34,781 INFO: Planning to use 2436.0222656250003 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:34,782 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:34,782 INFO: Expecting to queue at most 83 images while parallel processing of 1 images.
+2026-11-13 15:53:34,782 INFO: Reading data for image X_006_00076.JPG (queue-size=0)
+2026-11-13 15:53:34,816 INFO: Finished reading images
+2026-11-13 15:53:34,818 INFO: Extracting ROOT_AKAZE features for image X_006_00076.JPG
+2026-11-13 15:53:34,838 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:35,105 DEBUG: Found 1817 points in 0.26712942123413086s
+2026-11-13 15:53:35,163 INFO: Matching 1 image pairs
+2026-11-13 15:53:35,164 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:35,233 DEBUG: Matching X_006_00076.JPG and X_006_00075.JPG.  Matcher: FLANN (symmetric) T-desc: 0.068 T-robust: 0.001 T-total: 0.069 Matches: 183 Robust: 161 Success: True
+2026-11-13 15:53:35,235 INFO: Matched 1 pairs (brown-brown: 1) in 0.0711687000002712 seconds (0.07116899999891757 seconds/pair).
+2026-11-13 15:53:35,259 INFO: Two-view 5-points reconstruction inliers (transposed=False): 160 / 161
+2026-11-13 15:53:35,263 INFO: reading features
+2026-11-13 15:53:35,284 DEBUG: Merging features onto tracks
+2026-11-13 15:53:35,285 DEBUG: Good tracks: 161
+2026-11-13 15:53:35,287 INFO: Starting incremental reconstruction
+2026-11-13 15:53:35,297 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:35,401 INFO: X_006_00076 relative_chain lag=1.67s
+2026-11-13 15:53:35,859 INFO: Planning to use 2426.034375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:35,859 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:35,860 INFO: Expecting to queue at most 83 images while parallel processing of 1 images.
+2026-11-13 15:53:35,860 INFO: Reading data for image X_006_00077.JPG (queue-size=0)
+2026-11-13 15:53:35,890 INFO: Finished reading images
+2026-11-13 15:53:35,891 INFO: Extracting ROOT_AKAZE features for image X_006_00077.JPG
+2026-11-13 15:53:35,915 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:36,123 DEBUG: Found 1536 points in 0.20746445655822754s
+2026-11-13 15:53:36,165 INFO: Matching 1 image pairs
+2026-11-13 15:53:36,165 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:36,224 DEBUG: Matching X_006_00077.JPG and X_006_00076.JPG.  Matcher: FLANN (symmetric) T-desc: 0.056 T-robust: 0.001 T-total: 0.057 Matches: 315 Robust: 309 Success: True
+2026-11-13 15:53:36,224 INFO: Matched 1 pairs (brown-brown: 1) in 0.05905890000212821 seconds (0.05905920000077458 seconds/pair).
+2026-11-13 15:53:36,279 INFO: Two-view 5-points reconstruction inliers (transposed=False): 309 / 309
+2026-11-13 15:53:36,285 INFO: reading features
+2026-11-13 15:53:36,317 DEBUG: Merging features onto tracks
+2026-11-13 15:53:36,319 DEBUG: Good tracks: 309
+2026-11-13 15:53:36,322 INFO: Starting incremental reconstruction
+2026-11-13 15:53:36,337 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:36,446 INFO: X_006_00077 relative_chain lag=1.39s
+2026-11-13 15:53:36,600 INFO: Planning to use 2399.84296875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:36,600 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:36,601 INFO: Expecting to queue at most 82 images while parallel processing of 1 images.
+2026-11-13 15:53:36,601 INFO: Reading data for image X_006_00078.JPG (queue-size=0)
+2026-11-13 15:53:36,636 INFO: Finished reading images
+2026-11-13 15:53:36,637 INFO: Extracting ROOT_AKAZE features for image X_006_00078.JPG
+2026-11-13 15:53:36,651 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:36,902 DEBUG: Found 1207 points in 0.2516353130340576s
+2026-11-13 15:53:36,946 INFO: Matching 1 image pairs
+2026-11-13 15:53:36,946 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:37,001 DEBUG: Matching X_006_00078.JPG and X_006_00077.JPG.  Matcher: FLANN (symmetric) T-desc: 0.053 T-robust: 0.001 T-total: 0.054 Matches: 175 Robust: 169 Success: True
+2026-11-13 15:53:37,002 INFO: Matched 1 pairs (brown-brown: 1) in 0.05668420000074548 seconds (0.056684499999391846 seconds/pair).
+2026-11-13 15:53:37,043 INFO: Two-view 5-points reconstruction inliers (transposed=False): 167 / 169
+2026-11-13 15:53:37,047 INFO: reading features
+2026-11-13 15:53:37,075 DEBUG: Merging features onto tracks
+2026-11-13 15:53:37,076 DEBUG: Good tracks: 169
+2026-11-13 15:53:37,078 INFO: Starting incremental reconstruction
+2026-11-13 15:53:37,088 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:37,208 INFO: X_006_00078 relative_chain lag=1.52s
+2026-11-13 15:53:37,811 INFO: Planning to use 2431.10390625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:37,812 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:37,812 INFO: Expecting to queue at most 83 images while parallel processing of 1 images.
+2026-11-13 15:53:37,812 INFO: Reading data for image X_006_00079.JPG (queue-size=0)
+2026-11-13 15:53:37,838 INFO: Finished reading images
+2026-11-13 15:53:37,840 INFO: Extracting ROOT_AKAZE features for image X_006_00079.JPG
+2026-11-13 15:53:37,863 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:38,067 DEBUG: Found 895 points in 0.2030959129333496s
+2026-11-13 15:53:38,093 INFO: Matching 1 image pairs
+2026-11-13 15:53:38,094 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:38,143 DEBUG: Matching X_006_00079.JPG and X_006_00078.JPG.  Matcher: FLANN (symmetric) T-desc: 0.047 T-robust: 0.001 T-total: 0.047 Matches: 141 Robust: 140 Success: True
+2026-11-13 15:53:38,144 INFO: Matched 1 pairs (brown-brown: 1) in 0.050350400000752416 seconds (0.050350700003036764 seconds/pair).
+2026-11-13 15:53:38,167 INFO: Two-view 5-points reconstruction inliers (transposed=False): 140 / 140
+2026-11-13 15:53:38,172 INFO: reading features
+2026-11-13 15:53:38,189 DEBUG: Merging features onto tracks
+2026-11-13 15:53:38,190 DEBUG: Good tracks: 140
+2026-11-13 15:53:38,192 INFO: Starting incremental reconstruction
+2026-11-13 15:53:38,206 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:38,326 INFO: X_006_00079 relative_chain lag=1.25s
+2026-11-13 15:53:38,507 INFO: Planning to use 2406.955078125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:38,507 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:38,508 INFO: Expecting to queue at most 82 images while parallel processing of 1 images.
+2026-11-13 15:53:38,508 INFO: Reading data for image X_006_00080.JPG (queue-size=0)
+2026-11-13 15:53:38,542 INFO: Finished reading images
+2026-11-13 15:53:38,542 INFO: Extracting ROOT_AKAZE features for image X_006_00080.JPG
+2026-11-13 15:53:38,562 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:38,824 DEBUG: Found 1210 points in 0.26050806045532227s
+2026-11-13 15:53:38,868 INFO: Matching 1 image pairs
+2026-11-13 15:53:38,869 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:38,922 DEBUG: Matching X_006_00080.JPG and X_006_00079.JPG.  Matcher: FLANN (symmetric) T-desc: 0.050 T-robust: 0.000 T-total: 0.051 Matches: 112 Robust: 108 Success: True
+2026-11-13 15:53:38,922 INFO: Matched 1 pairs (brown-brown: 1) in 0.05386279999947874 seconds (0.05386309999812511 seconds/pair).
+2026-11-13 15:53:38,951 INFO: Two-view 5-points reconstruction inliers (transposed=False): 108 / 108
+2026-11-13 15:53:38,955 INFO: reading features
+2026-11-13 15:53:38,982 DEBUG: Merging features onto tracks
+2026-11-13 15:53:38,983 DEBUG: Good tracks: 108
+2026-11-13 15:53:38,984 INFO: Starting incremental reconstruction
+2026-11-13 15:53:38,993 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:39,098 INFO: X_006_00080 relative_chain lag=1.42s
+2026-11-13 15:53:39,784 INFO: Planning to use 2405.58046875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:39,785 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:39,785 INFO: Expecting to queue at most 82 images while parallel processing of 1 images.
+2026-11-13 15:53:39,786 INFO: Reading data for image X_006_00081.JPG (queue-size=0)
+2026-11-13 15:53:39,813 INFO: Finished reading images
+2026-11-13 15:53:39,813 INFO: Extracting ROOT_AKAZE features for image X_006_00081.JPG
+2026-11-13 15:53:39,834 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:40,076 DEBUG: Found 1135 points in 0.24158763885498047s
+2026-11-13 15:53:40,117 INFO: Matching 1 image pairs
+2026-11-13 15:53:40,117 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:40,174 DEBUG: Matching X_006_00081.JPG and X_006_00080.JPG.  Matcher: FLANN (symmetric) T-desc: 0.054 T-robust: 0.001 T-total: 0.055 Matches: 346 Robust: 338 Success: True
+2026-11-13 15:53:40,175 INFO: Matched 1 pairs (brown-brown: 1) in 0.05778700000155368 seconds (0.05778730000020005 seconds/pair).
+2026-11-13 15:53:40,208 INFO: Two-view 5-points reconstruction inliers (transposed=False): 338 / 338
+2026-11-13 15:53:40,215 INFO: reading features
+2026-11-13 15:53:40,244 DEBUG: Merging features onto tracks
+2026-11-13 15:53:40,246 DEBUG: Good tracks: 338
+2026-11-13 15:53:40,249 INFO: Starting incremental reconstruction
+2026-11-13 15:53:40,271 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:40,386 INFO: X_006_00081 relative_chain lag=1.37s
+2026-11-13 15:53:40,554 INFO: Planning to use 2383.01015625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:40,554 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:40,555 INFO: Expecting to queue at most 82 images while parallel processing of 1 images.
+2026-11-13 15:53:40,555 INFO: Reading data for image X_006_00082.JPG (queue-size=0)
+2026-11-13 15:53:40,590 INFO: Finished reading images
+2026-11-13 15:53:40,591 INFO: Extracting ROOT_AKAZE features for image X_006_00082.JPG
+2026-11-13 15:53:40,605 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:40,865 DEBUG: Found 1334 points in 0.25923895835876465s
+2026-11-13 15:53:40,905 INFO: Matching 1 image pairs
+2026-11-13 15:53:40,906 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:40,958 DEBUG: Matching X_006_00082.JPG and X_006_00081.JPG.  Matcher: FLANN (symmetric) T-desc: 0.049 T-robust: 0.001 T-total: 0.050 Matches: 157 Robust: 150 Success: True
+2026-11-13 15:53:40,959 INFO: Matched 1 pairs (brown-brown: 1) in 0.05296679999810294 seconds (0.05296710000038729 seconds/pair).
+2026-11-13 15:53:40,981 INFO: Two-view 5-points reconstruction inliers (transposed=False): 150 / 150
+2026-11-13 15:53:40,985 INFO: reading features
+2026-11-13 15:53:41,020 DEBUG: Merging features onto tracks
+2026-11-13 15:53:41,021 DEBUG: Good tracks: 150
+2026-11-13 15:53:41,023 INFO: Starting incremental reconstruction
+2026-11-13 15:53:41,034 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:41,147 INFO: X_006_00082 relative_chain lag=1.53s
+2026-11-13 15:53:41,788 INFO: Planning to use 2506.4015625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:41,788 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:41,789 INFO: Expecting to queue at most 86 images while parallel processing of 1 images.
+2026-11-13 15:53:41,789 INFO: Reading data for image X_006_00083.JPG (queue-size=0)
+2026-11-13 15:53:41,821 INFO: Finished reading images
+2026-11-13 15:53:41,822 INFO: Extracting ROOT_AKAZE features for image X_006_00083.JPG
+2026-11-13 15:53:41,844 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:42,096 DEBUG: Found 184 points in 0.2523007392883301s
+2026-11-13 15:53:42,112 INFO: Matching 1 image pairs
+2026-11-13 15:53:42,112 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:42,146 DEBUG: Matching X_006_00083.JPG and X_006_00082.JPG.  Matcher: FLANN (symmetric) T-desc: 0.032 T-robust: 0.000 T-total: 0.032 Matches: 26 Robust: 25 Success: True
+2026-11-13 15:53:42,147 INFO: Matched 1 pairs (brown-brown: 1) in 0.03503439999985858 seconds (0.0350347999992664 seconds/pair).
+2026-11-13 15:53:42,165 INFO: Two-view 5-points reconstruction inliers (transposed=False): 25 / 25
+2026-11-13 15:53:42,306 INFO: X_006_00083 prior_bias lag=1.30s
+2026-11-13 15:53:42,486 INFO: Planning to use 2513.9988281250003 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:42,486 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:42,486 INFO: Expecting to queue at most 86 images while parallel processing of 1 images.
+2026-11-13 15:53:42,486 INFO: Reading data for image X_006_00084.JPG (queue-size=0)
+2026-11-13 15:53:42,519 INFO: Finished reading images
+2026-11-13 15:53:42,519 INFO: Extracting ROOT_AKAZE features for image X_006_00084.JPG
+2026-11-13 15:53:42,540 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:42,755 DEBUG: Found 124 points in 0.21518850326538086s
+2026-11-13 15:53:42,767 INFO: Matching 1 image pairs
+2026-11-13 15:53:42,767 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:42,787 DEBUG: Matching X_006_00084.JPG and X_006_00083.JPG.  Matcher: FLANN (symmetric) T-desc: 0.019 Matches: FAILED
+2026-11-13 15:53:42,788 INFO: Matched 1 pairs (brown-brown: 1) in 0.021057400001154747 seconds (0.021057699999801116 seconds/pair).
+2026-11-13 15:53:42,946 INFO: X_006_00084 prior_bias lag=1.33s
+2026-11-13 15:53:43,772 INFO: Planning to use 2512.13203125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:43,773 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:43,773 INFO: Expecting to queue at most 86 images while parallel processing of 1 images.
+2026-11-13 15:53:43,773 INFO: Reading data for image X_006_00085.JPG (queue-size=0)
+2026-11-13 15:53:43,800 INFO: Finished reading images
+2026-11-13 15:53:43,801 INFO: Extracting ROOT_AKAZE features for image X_006_00085.JPG
+2026-11-13 15:53:43,823 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:44,046 DEBUG: Found 261 points in 0.2227160930633545s
+2026-11-13 15:53:44,058 INFO: Matching 1 image pairs
+2026-11-13 15:53:44,059 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:44,088 DEBUG: Matching X_006_00085.JPG and X_006_00084.JPG.  Matcher: FLANN (symmetric) T-desc: 0.028 Matches: FAILED
+2026-11-13 15:53:44,089 INFO: Matched 1 pairs (brown-brown: 1) in 0.030556199999409728 seconds (0.030556899997463915 seconds/pair).
+2026-11-13 15:53:44,248 INFO: X_006_00085 prior_bias lag=1.25s
+2026-11-13 15:53:44,475 INFO: Planning to use 2439.038671875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:44,476 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:44,476 INFO: Expecting to queue at most 84 images while parallel processing of 1 images.
+2026-11-13 15:53:44,477 INFO: Reading data for image X_006_00086.JPG (queue-size=0)
+2026-11-13 15:53:44,512 INFO: Finished reading images
+2026-11-13 15:53:44,513 INFO: Extracting ROOT_AKAZE features for image X_006_00086.JPG
+2026-11-13 15:53:44,542 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:44,804 DEBUG: Found 1688 points in 0.26072072982788086s
+2026-11-13 15:53:44,857 INFO: Matching 1 image pairs
+2026-11-13 15:53:44,858 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:44,913 DEBUG: Matching X_006_00086.JPG and X_006_00085.JPG.  Matcher: FLANN (symmetric) T-desc: 0.053 T-robust: 0.001 T-total: 0.054 Matches: 28 Robust: 24 Success: True
+2026-11-13 15:53:44,914 INFO: Matched 1 pairs (brown-brown: 1) in 0.05594659999769647 seconds (0.055946899999980815 seconds/pair).
+2026-11-13 15:53:45,007 INFO: Two-view 5-points reconstruction inliers (transposed=False): 24 / 24
+2026-11-13 15:53:45,136 INFO: X_006_00086 prior_bias lag=1.54s
+2026-11-13 15:53:45,929 INFO: Planning to use 1969.8890625000001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:45,930 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:45,930 INFO: Expecting to queue at most 67 images while parallel processing of 1 images.
+2026-11-13 15:53:45,931 INFO: Reading data for image X_006_00087.JPG (queue-size=0)
+2026-11-13 15:53:45,966 INFO: Finished reading images
+2026-11-13 15:53:45,967 INFO: Extracting ROOT_AKAZE features for image X_006_00087.JPG
+2026-11-13 15:53:45,979 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:46,343 DEBUG: Found 647 points in 0.3629000186920166s
+2026-11-13 15:53:46,375 INFO: Matching 1 image pairs
+2026-11-13 15:53:46,375 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:46,426 DEBUG: Matching X_006_00087.JPG and X_006_00086.JPG.  Matcher: FLANN (symmetric) T-desc: 0.049 Matches: FAILED
+2026-11-13 15:53:46,427 INFO: Matched 1 pairs (brown-brown: 1) in 0.051782800001092255 seconds (0.051783099999738624 seconds/pair).
+2026-11-13 15:53:46,564 INFO: X_006_00087 prior_bias lag=1.48s
+2026-11-13 15:53:46,780 INFO: Planning to use 1702.529296875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:46,780 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:46,780 INFO: Expecting to queue at most 58 images while parallel processing of 1 images.
+2026-11-13 15:53:46,780 INFO: Reading data for image X_006_00088.JPG (queue-size=0)
+2026-11-13 15:53:46,821 INFO: Finished reading images
+2026-11-13 15:53:46,822 INFO: Extracting ROOT_AKAZE features for image X_006_00088.JPG
+2026-11-13 15:53:46,854 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:47,189 DEBUG: Found 848 points in 0.33385658264160156s
+2026-11-13 15:53:47,224 INFO: Matching 1 image pairs
+2026-11-13 15:53:47,225 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:47,271 DEBUG: Matching X_006_00088.JPG and X_006_00087.JPG.  Matcher: FLANN (symmetric) T-desc: 0.045 Matches: FAILED
+2026-11-13 15:53:47,272 INFO: Matched 1 pairs (brown-brown: 1) in 0.047560799997881986 seconds (0.047561199997289805 seconds/pair).
+2026-11-13 15:53:47,397 INFO: X_006_00088 prior_bias lag=1.67s
+2026-11-13 15:53:48,140 INFO: Planning to use 1406.851171875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:48,141 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:48,141 INFO: Expecting to queue at most 48 images while parallel processing of 1 images.
+2026-11-13 15:53:48,141 INFO: Reading data for image X_006_00089.JPG (queue-size=0)
+2026-11-13 15:53:48,177 INFO: Finished reading images
+2026-11-13 15:53:48,178 INFO: Extracting ROOT_AKAZE features for image X_006_00089.JPG
+2026-11-13 15:53:48,210 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:48,525 DEBUG: Found 855 points in 0.31469249725341797s
+2026-11-13 15:53:48,558 INFO: Matching 1 image pairs
+2026-11-13 15:53:48,559 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:48,604 DEBUG: Matching X_006_00089.JPG and X_006_00088.JPG.  Matcher: FLANN (symmetric) T-desc: 0.043 T-robust: 0.001 T-total: 0.044 Matches: 235 Robust: 234 Success: True
+2026-11-13 15:53:48,605 INFO: Matched 1 pairs (brown-brown: 1) in 0.04709839999850374 seconds (0.047098699997150106 seconds/pair).
+2026-11-13 15:53:48,618 INFO: Two-view 5-points reconstruction inliers (transposed=False): 234 / 234
+2026-11-13 15:53:48,623 INFO: reading features
+2026-11-13 15:53:48,674 DEBUG: Merging features onto tracks
+2026-11-13 15:53:48,675 DEBUG: Good tracks: 234
+2026-11-13 15:53:48,678 INFO: Starting incremental reconstruction
+2026-11-13 15:53:48,690 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:48,799 INFO: X_006_00089 prior_bias lag=1.54s
+2026-11-13 15:53:48,967 INFO: Planning to use 1272.4593750000001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:48,968 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:48,968 INFO: Expecting to queue at most 43 images while parallel processing of 1 images.
+2026-11-13 15:53:48,968 INFO: Reading data for image X_006_00090.JPG (queue-size=0)
+2026-11-13 15:53:49,004 INFO: Finished reading images
+2026-11-13 15:53:49,005 INFO: Extracting ROOT_AKAZE features for image X_006_00090.JPG
+2026-11-13 15:53:49,034 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:49,357 DEBUG: Found 754 points in 0.32170724868774414s
+2026-11-13 15:53:49,384 INFO: Matching 1 image pairs
+2026-11-13 15:53:49,385 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:49,422 DEBUG: Matching X_006_00090.JPG and X_006_00089.JPG.  Matcher: FLANN (symmetric) T-desc: 0.035 T-robust: 0.001 T-total: 0.036 Matches: 30 Robust: 26 Success: True
+2026-11-13 15:53:49,422 INFO: Matched 1 pairs (brown-brown: 1) in 0.038037900001654634 seconds (0.038038200000301 seconds/pair).
+2026-11-13 15:53:49,511 INFO: Two-view 5-points reconstruction inliers (transposed=False): 25 / 26
+2026-11-13 15:53:49,633 INFO: X_006_00090 prior_bias lag=1.73s
+2026-11-13 15:53:49,841 INFO: Planning to use 1486.8246093750001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:49,842 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:49,842 INFO: Expecting to queue at most 51 images while parallel processing of 1 images.
+2026-11-13 15:53:49,842 INFO: Reading data for image X_006_00091.JPG (queue-size=0)
+2026-11-13 15:53:49,877 INFO: Finished reading images
+2026-11-13 15:53:49,878 INFO: Extracting ROOT_AKAZE features for image X_006_00091.JPG
+2026-11-13 15:53:49,891 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:50,169 DEBUG: Found 775 points in 0.27814722061157227s
+2026-11-13 15:53:50,195 INFO: Matching 1 image pairs
+2026-11-13 15:53:50,195 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:50,234 DEBUG: Matching X_006_00091.JPG and X_006_00090.JPG.  Matcher: FLANN (symmetric) T-desc: 0.037 T-robust: 0.000 T-total: 0.037 Matches: 173 Robust: 170 Success: True
+2026-11-13 15:53:50,236 INFO: Matched 1 pairs (brown-brown: 1) in 0.04018200000064098 seconds (0.0401824000000488 seconds/pair).
+2026-11-13 15:53:50,287 INFO: Two-view 5-points reconstruction inliers (transposed=False): 170 / 170
+2026-11-13 15:53:50,291 INFO: reading features
+2026-11-13 15:53:50,324 DEBUG: Merging features onto tracks
+2026-11-13 15:53:50,325 DEBUG: Good tracks: 170
+2026-11-13 15:53:50,326 INFO: Starting incremental reconstruction
+2026-11-13 15:53:50,338 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:50,456 INFO: X_006_00091 prior_bias lag=1.81s
+2026-11-13 15:53:50,861 INFO: Planning to use 1692.028125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:50,861 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:50,862 INFO: Expecting to queue at most 58 images while parallel processing of 1 images.
+2026-11-13 15:53:50,862 INFO: Reading data for image X_006_00092.JPG (queue-size=0)
+2026-11-13 15:53:50,893 INFO: Finished reading images
+2026-11-13 15:53:50,894 INFO: Extracting ROOT_AKAZE features for image X_006_00092.JPG
+2026-11-13 15:53:50,918 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:51,182 DEBUG: Found 1246 points in 0.26256561279296875s
+2026-11-13 15:53:51,224 INFO: Matching 1 image pairs
+2026-11-13 15:53:51,225 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:51,273 DEBUG: Matching X_006_00092.JPG and X_006_00091.JPG.  Matcher: FLANN (symmetric) T-desc: 0.046 T-robust: 0.001 T-total: 0.047 Matches: 247 Robust: 244 Success: True
+2026-11-13 15:53:51,273 INFO: Matched 1 pairs (brown-brown: 1) in 0.049171999999089167 seconds (0.049172400002134964 seconds/pair).
+2026-11-13 15:53:51,288 INFO: Two-view 5-points reconstruction inliers (transposed=False): 244 / 244
+2026-11-13 15:53:51,294 INFO: reading features
+2026-11-13 15:53:51,320 DEBUG: Merging features onto tracks
+2026-11-13 15:53:51,323 DEBUG: Good tracks: 244
+2026-11-13 15:53:51,326 INFO: Starting incremental reconstruction
+2026-11-13 15:53:51,343 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:51,476 INFO: X_006_00092 relative_chain lag=1.43s
+2026-11-13 15:53:51,677 INFO: Planning to use 1655.859375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:51,677 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:51,678 INFO: Expecting to queue at most 57 images while parallel processing of 1 images.
+2026-11-13 15:53:51,678 INFO: Reading data for image X_006_00093.JPG (queue-size=0)
+2026-11-13 15:53:51,715 INFO: Finished reading images
+2026-11-13 15:53:51,716 INFO: Extracting ROOT_AKAZE features for image X_006_00093.JPG
+2026-11-13 15:53:51,738 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:51,976 DEBUG: Found 1458 points in 0.2380051612854004s
+2026-11-13 15:53:52,022 INFO: Matching 1 image pairs
+2026-11-13 15:53:52,023 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:52,100 DEBUG: Matching X_006_00093.JPG and X_006_00092.JPG.  Matcher: FLANN (symmetric) T-desc: 0.074 T-robust: 0.001 T-total: 0.076 Matches: 564 Robust: 562 Success: True
+2026-11-13 15:53:52,101 INFO: Matched 1 pairs (brown-brown: 1) in 0.07812990000093123 seconds (0.07813030000033905 seconds/pair).
+2026-11-13 15:53:52,155 INFO: Two-view 5-points reconstruction inliers (transposed=False): 562 / 562
+2026-11-13 15:53:52,162 INFO: reading features
+2026-11-13 15:53:52,185 DEBUG: Merging features onto tracks
+2026-11-13 15:53:52,188 DEBUG: Good tracks: 562
+2026-11-13 15:53:52,192 INFO: Starting incremental reconstruction
+2026-11-13 15:53:52,204 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:52,310 INFO: X_006_00093 prior_bias lag=1.62s
+2026-11-13 15:53:52,887 INFO: Planning to use 1691.342578125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:52,887 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:52,887 INFO: Expecting to queue at most 58 images while parallel processing of 1 images.
+2026-11-13 15:53:52,888 INFO: Reading data for image X_006_00094.JPG (queue-size=0)
+2026-11-13 15:53:52,919 INFO: Finished reading images
+2026-11-13 15:53:52,919 INFO: Extracting ROOT_AKAZE features for image X_006_00094.JPG
+2026-11-13 15:53:52,943 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:53,186 DEBUG: Found 1414 points in 0.24345159530639648s
+2026-11-13 15:53:53,228 INFO: Matching 1 image pairs
+2026-11-13 15:53:53,229 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:53,286 DEBUG: Matching X_006_00094.JPG and X_006_00093.JPG.  Matcher: FLANN (symmetric) T-desc: 0.056 T-robust: 0.001 T-total: 0.057 Matches: 225 Robust: 217 Success: True
+2026-11-13 15:53:53,287 INFO: Matched 1 pairs (brown-brown: 1) in 0.059345999998186016 seconds (0.059346300000470364 seconds/pair).
+2026-11-13 15:53:53,337 INFO: Two-view 5-points reconstruction inliers (transposed=False): 217 / 217
+2026-11-13 15:53:53,343 INFO: reading features
+2026-11-13 15:53:53,360 DEBUG: Merging features onto tracks
+2026-11-13 15:53:53,362 DEBUG: Good tracks: 217
+2026-11-13 15:53:53,364 INFO: Starting incremental reconstruction
+2026-11-13 15:53:53,383 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:53,511 INFO: X_006_00094 relative_chain lag=1.39s
+2026-11-13 15:53:53,670 INFO: Planning to use 1854.333984375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:53,671 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:53,671 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:53:53,671 INFO: Reading data for image X_006_00095.JPG (queue-size=0)
+2026-11-13 15:53:53,703 INFO: Finished reading images
+2026-11-13 15:53:53,703 INFO: Extracting ROOT_AKAZE features for image X_006_00095.JPG
+2026-11-13 15:53:53,732 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:53,985 DEBUG: Found 1577 points in 0.2520298957824707s
+2026-11-13 15:53:54,036 INFO: Matching 1 image pairs
+2026-11-13 15:53:54,037 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:54,094 DEBUG: Matching X_006_00095.JPG and X_006_00094.JPG.  Matcher: FLANN (symmetric) T-desc: 0.056 T-robust: 0.001 T-total: 0.057 Matches: 208 Robust: 198 Success: True
+2026-11-13 15:53:54,095 INFO: Matched 1 pairs (brown-brown: 1) in 0.05967130000135512 seconds (0.05967170000076294 seconds/pair).
+2026-11-13 15:53:54,179 INFO: Two-view 5-points reconstruction inliers (transposed=False): 198 / 198
+2026-11-13 15:53:54,184 INFO: reading features
+2026-11-13 15:53:54,211 DEBUG: Merging features onto tracks
+2026-11-13 15:53:54,213 DEBUG: Good tracks: 198
+2026-11-13 15:53:54,215 INFO: Starting incremental reconstruction
+2026-11-13 15:53:54,227 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:54,337 INFO: X_006_00095 prior_bias lag=1.61s
+2026-11-13 15:53:55,068 INFO: Planning to use 1804.359375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:55,068 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:55,068 INFO: Expecting to queue at most 62 images while parallel processing of 1 images.
+2026-11-13 15:53:55,068 INFO: Reading data for image X_006_00096.JPG (queue-size=0)
+2026-11-13 15:53:55,099 INFO: Finished reading images
+2026-11-13 15:53:55,100 INFO: Extracting ROOT_AKAZE features for image X_006_00096.JPG
+2026-11-13 15:53:55,130 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:55,366 DEBUG: Found 1257 points in 0.23395395278930664s
+2026-11-13 15:53:55,408 INFO: Matching 1 image pairs
+2026-11-13 15:53:55,408 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:55,470 DEBUG: Matching X_006_00096.JPG and X_006_00095.JPG.  Matcher: FLANN (symmetric) T-desc: 0.059 T-robust: 0.001 T-total: 0.061 Matches: 537 Robust: 533 Success: True
+2026-11-13 15:53:55,470 INFO: Matched 1 pairs (brown-brown: 1) in 0.06304090000048745 seconds (0.06304110000201035 seconds/pair).
+2026-11-13 15:53:55,507 INFO: Two-view 5-points reconstruction inliers (transposed=False): 533 / 533
+2026-11-13 15:53:55,516 INFO: reading features
+2026-11-13 15:53:55,546 DEBUG: Merging features onto tracks
+2026-11-13 15:53:55,550 DEBUG: Good tracks: 533
+2026-11-13 15:53:55,555 INFO: Starting incremental reconstruction
+2026-11-13 15:53:55,574 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:55,707 INFO: X_006_00096 relative_chain lag=1.47s
+2026-11-13 15:53:55,905 INFO: Planning to use 1572.7921875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:55,905 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:55,906 INFO: Expecting to queue at most 54 images while parallel processing of 1 images.
+2026-11-13 15:53:55,906 INFO: Reading data for image X_006_00097.JPG (queue-size=0)
+2026-11-13 15:53:55,943 INFO: Finished reading images
+2026-11-13 15:53:55,944 INFO: Extracting ROOT_AKAZE features for image X_006_00097.JPG
+2026-11-13 15:53:55,976 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:56,315 DEBUG: Found 948 points in 0.33792591094970703s
+2026-11-13 15:53:56,352 INFO: Matching 1 image pairs
+2026-11-13 15:53:56,352 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:56,404 DEBUG: Matching X_006_00097.JPG and X_006_00096.JPG.  Matcher: FLANN (symmetric) T-desc: 0.051 T-robust: 0.001 T-total: 0.052 Matches: 320 Robust: 312 Success: True
+2026-11-13 15:53:56,405 INFO: Matched 1 pairs (brown-brown: 1) in 0.053318900001613656 seconds (0.053319200000260025 seconds/pair).
+2026-11-13 15:53:56,454 INFO: Two-view 5-points reconstruction inliers (transposed=False): 312 / 312
+2026-11-13 15:53:56,459 INFO: reading features
+2026-11-13 15:53:56,489 DEBUG: Merging features onto tracks
+2026-11-13 15:53:56,491 DEBUG: Good tracks: 312
+2026-11-13 15:53:56,494 INFO: Starting incremental reconstruction
+2026-11-13 15:53:56,508 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:56,639 INFO: X_006_00097 relative_chain lag=1.76s
+2026-11-13 15:53:57,226 INFO: Planning to use 1299.526171875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:57,227 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:57,228 INFO: Expecting to queue at most 44 images while parallel processing of 1 images.
+2026-11-13 15:53:57,228 INFO: Reading data for image X_006_00098.JPG (queue-size=0)
+2026-11-13 15:53:57,261 INFO: Finished reading images
+2026-11-13 15:53:57,262 INFO: Extracting ROOT_AKAZE features for image X_006_00098.JPG
+2026-11-13 15:53:57,293 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:57,581 DEBUG: Found 985 points in 0.28602004051208496s
+2026-11-13 15:53:57,616 INFO: Matching 1 image pairs
+2026-11-13 15:53:57,617 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:57,659 DEBUG: Matching X_006_00098.JPG and X_006_00097.JPG.  Matcher: FLANN (symmetric) T-desc: 0.040 T-robust: 0.001 T-total: 0.041 Matches: 412 Robust: 407 Success: True
+2026-11-13 15:53:57,660 INFO: Matched 1 pairs (brown-brown: 1) in 0.04418860000077984 seconds (0.04418880000230274 seconds/pair).
+2026-11-13 15:53:57,742 INFO: Two-view 5-points reconstruction inliers (transposed=False): 403 / 407
+2026-11-13 15:53:57,750 INFO: reading features
+2026-11-13 15:53:57,776 DEBUG: Merging features onto tracks
+2026-11-13 15:53:57,778 DEBUG: Good tracks: 407
+2026-11-13 15:53:57,781 INFO: Starting incremental reconstruction
+2026-11-13 15:53:57,800 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:57,912 INFO: X_006_00098 relative_chain lag=1.50s
+2026-11-13 15:53:58,079 INFO: Planning to use 1258.618359375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:58,079 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:58,079 INFO: Expecting to queue at most 43 images while parallel processing of 1 images.
+2026-11-13 15:53:58,081 INFO: Reading data for image X_006_00099.JPG (queue-size=0)
+2026-11-13 15:53:58,116 INFO: Finished reading images
+2026-11-13 15:53:58,117 INFO: Extracting ROOT_AKAZE features for image X_006_00099.JPG
+2026-11-13 15:53:58,144 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:58,422 DEBUG: Found 1208 points in 0.27797603607177734s
+2026-11-13 15:53:58,466 INFO: Matching 1 image pairs
+2026-11-13 15:53:58,467 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:58,516 DEBUG: Matching X_006_00099.JPG and X_006_00098.JPG.  Matcher: FLANN (symmetric) T-desc: 0.047 T-robust: 0.001 T-total: 0.049 Matches: 347 Robust: 345 Success: True
+2026-11-13 15:53:58,517 INFO: Matched 1 pairs (brown-brown: 1) in 0.05077040000105626 seconds (0.05077069999970263 seconds/pair).
+2026-11-13 15:53:58,536 INFO: Two-view 5-points reconstruction inliers (transposed=False): 345 / 345
+2026-11-13 15:53:58,544 INFO: reading features
+2026-11-13 15:53:58,570 DEBUG: Merging features onto tracks
+2026-11-13 15:53:58,572 DEBUG: Good tracks: 345
+2026-11-13 15:53:58,576 INFO: Starting incremental reconstruction
+2026-11-13 15:53:58,597 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:58,731 INFO: X_006_00099 relative_chain lag=1.67s
+2026-11-13 15:53:58,914 INFO: Planning to use 1286.9789062500001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:53:58,915 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:53:58,915 INFO: Expecting to queue at most 44 images while parallel processing of 1 images.
+2026-11-13 15:53:58,915 INFO: Reading data for image X_006_00100.JPG (queue-size=0)
+2026-11-13 15:53:58,947 INFO: Finished reading images
+2026-11-13 15:53:58,948 INFO: Extracting ROOT_AKAZE features for image X_006_00100.JPG
+2026-11-13 15:53:58,981 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:53:59,235 DEBUG: Found 1587 points in 0.2531557083129883s
+2026-11-13 15:53:59,288 INFO: Matching 1 image pairs
+2026-11-13 15:53:59,288 INFO: Computing pair matching with 1 processes
+2026-11-13 15:53:59,348 DEBUG: Matching X_006_00100.JPG and X_006_00099.JPG.  Matcher: FLANN (symmetric) T-desc: 0.058 T-robust: 0.001 T-total: 0.059 Matches: 637 Robust: 633 Success: True
+2026-11-13 15:53:59,349 INFO: Matched 1 pairs (brown-brown: 1) in 0.0614605999980995 seconds (0.061460799999622395 seconds/pair).
+2026-11-13 15:53:59,416 INFO: Two-view 5-points reconstruction inliers (transposed=False): 633 / 633
+2026-11-13 15:53:59,424 INFO: reading features
+2026-11-13 15:53:59,451 DEBUG: Merging features onto tracks
+2026-11-13 15:53:59,453 DEBUG: Good tracks: 633
+2026-11-13 15:53:59,458 INFO: Starting incremental reconstruction
+2026-11-13 15:53:59,471 INFO: 0 partial reconstructions in total.
+2026-11-13 15:53:59,571 INFO: X_006_00100 relative_chain lag=1.72s
+2026-11-13 15:54:00,160 INFO: Planning to use 1213.53046875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:54:00,160 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:54:00,161 INFO: Expecting to queue at most 41 images while parallel processing of 1 images.
+2026-11-13 15:54:00,161 INFO: Reading data for image X_006_00101.JPG (queue-size=0)
+2026-11-13 15:54:00,196 INFO: Finished reading images
+2026-11-13 15:54:00,197 INFO: Extracting ROOT_AKAZE features for image X_006_00101.JPG
+2026-11-13 15:54:00,220 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:54:00,510 DEBUG: Found 1384 points in 0.2901613712310791s
+2026-11-13 15:54:00,557 INFO: Matching 1 image pairs
+2026-11-13 15:54:00,557 INFO: Computing pair matching with 1 processes
+2026-11-13 15:54:00,629 DEBUG: Matching X_006_00101.JPG and X_006_00100.JPG.  Matcher: FLANN (symmetric) T-desc: 0.070 T-robust: 0.001 T-total: 0.072 Matches: 639 Robust: 633 Success: True
+2026-11-13 15:54:00,629 INFO: Matched 1 pairs (brown-brown: 1) in 0.07384939999974449 seconds (0.07384970000202884 seconds/pair).
+2026-11-13 15:54:00,661 INFO: Two-view 5-points reconstruction inliers (transposed=False): 632 / 633
+2026-11-13 15:54:00,674 INFO: reading features
+2026-11-13 15:54:00,709 DEBUG: Merging features onto tracks
+2026-11-13 15:54:00,712 DEBUG: Good tracks: 633
+2026-11-13 15:54:00,719 INFO: Starting incremental reconstruction
+2026-11-13 15:54:00,737 INFO: 0 partial reconstructions in total.
+2026-11-13 15:54:00,854 INFO: X_006_00101 relative_chain lag=1.50s
+2026-11-13 15:54:01,026 INFO: Planning to use 1307.6332031250001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:54:01,027 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:54:01,027 INFO: Expecting to queue at most 45 images while parallel processing of 1 images.
+2026-11-13 15:54:01,027 INFO: Reading data for image X_006_00102.JPG (queue-size=0)
+2026-11-13 15:54:01,060 INFO: Finished reading images
+2026-11-13 15:54:01,061 INFO: Extracting ROOT_AKAZE features for image X_006_00102.JPG
+2026-11-13 15:54:01,082 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:54:01,349 DEBUG: Found 1700 points in 0.2671351432800293s
+2026-11-13 15:54:01,401 INFO: Matching 1 image pairs
+2026-11-13 15:54:01,402 INFO: Computing pair matching with 1 processes
+2026-11-13 15:54:01,469 DEBUG: Matching X_006_00102.JPG and X_006_00101.JPG.  Matcher: FLANN (symmetric) T-desc: 0.065 T-robust: 0.001 T-total: 0.066 Matches: 730 Robust: 725 Success: True
+2026-11-13 15:54:01,469 INFO: Matched 1 pairs (brown-brown: 1) in 0.06845390000307816 seconds (0.06845430000248598 seconds/pair).
+2026-11-13 15:54:01,499 INFO: Two-view 5-points reconstruction inliers (transposed=False): 725 / 725
+2026-11-13 15:54:01,509 INFO: reading features
+2026-11-13 15:54:01,536 DEBUG: Merging features onto tracks
+2026-11-13 15:54:01,539 DEBUG: Good tracks: 725
+2026-11-13 15:54:01,547 INFO: Starting incremental reconstruction
+2026-11-13 15:54:01,563 INFO: 0 partial reconstructions in total.
+2026-11-13 15:54:01,690 INFO: X_006_00102 relative_chain lag=1.71s
+2026-11-13 15:54:01,906 INFO: Planning to use 1313.73984375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:54:01,907 INFO: Scale-space expected size of a single image : 58.135986328125 MB
+2026-11-13 15:54:01,908 INFO: Expecting to queue at most 45 images while parallel processing of 1 images.
+2026-11-13 15:54:01,908 INFO: Reading data for image X_006_00103.JPG (queue-size=0)
+2026-11-13 15:54:01,949 INFO: Finished reading images
+2026-11-13 15:54:01,950 INFO: Extracting ROOT_AKAZE features for image X_006_00103.JPG
+2026-11-13 15:54:01,979 DEBUG: Computing AKAZE with threshold 0.0010000000474974513
+2026-11-13 15:54:02,297 DEBUG: Found 1705 points in 0.3170301914215088s
+2026-11-13 15:54:02,349 INFO: Matching 1 image pairs
+2026-11-13 15:54:02,350 INFO: Computing pair matching with 1 processes
+2026-11-13 15:54:02,428 DEBUG: Matching X_006_00103.JPG and X_006_00102.JPG.  Matcher: FLANN (symmetric) T-desc: 0.075 T-robust: 0.001 T-total: 0.077 Matches: 515 Robust: 503 Success: True
+2026-11-13 15:54:02,430 INFO: Matched 1 pairs (brown-brown: 1) in 0.07933760000014445 seconds (0.07933799999955227 seconds/pair).
+2026-11-13 15:54:02,462 INFO: Two-view 5-points reconstruction inliers (transposed=False): 503 / 503
+2026-11-13 15:54:02,471 INFO: reading features
+2026-11-13 15:54:02,498 DEBUG: Merging features onto tracks
+2026-11-13 15:54:02,502 DEBUG: Good tracks: 503
+2026-11-13 15:54:02,509 INFO: Starting incremental reconstruction
+2026-11-13 15:54:02,531 INFO: 0 partial reconstructions in total.
+2026-11-13 15:54:02,690 INFO: X_006_00103 relative_chain lag=1.93s

@@ -1,0 +1,5 @@
+D:\opendronemap\cesium\.test-artifacts\features_1794556000\SIFT_1600\image_0000.JPG
+D:\opendronemap\cesium\.test-artifacts\features_1794556000\SIFT_1600\image_0001.JPG
+D:\opendronemap\cesium\.test-artifacts\features_1794556000\SIFT_1600\image_0002.JPG
+D:\opendronemap\cesium\.test-artifacts\features_1794556000\SIFT_1600\image_0003.JPG
+D:\opendronemap\cesium\.test-artifacts\features_1794556000\SIFT_1600\image_0004.JPG

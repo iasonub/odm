@@ -1,0 +1,1485 @@
+2026-11-13 15:44:57,132 INFO session=smoke10 浏览器 http://127.0.0.1:8088/output/viewer.html?live=1
+2026-11-13 15:45:14,478 INFO Planning to use 1198.4027343750001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:14,503 INFO Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:14,503 INFO Expecting to queue at most 41 images while parallel processing of 1 images.
+2026-11-13 15:45:14,504 INFO Reading data for image X_006_00004.JPG (queue-size=0)
+2026-11-13 15:45:14,669 INFO Finished reading images
+2026-11-13 15:45:14,670 INFO: Extracting ROOT_HAHOG features for image X_006_00004.JPG
+2026-11-13 15:45:16,831 DEBUG: Found 5197 points in 2.147597074508667s
+2026-11-13 15:45:16,970 INFO: X_006_00004 prior lag=4.01s
+2026-11-13 15:45:17,028 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:17,029 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:17,029 DEBUG:  Segment base 0x2
+2026-11-13 15:45:17,030 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:17,030 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:17,030 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:17,031 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:17,031 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:17,031 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:17,031 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:17,031 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:17,032 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:17,032 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:17,032 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:17,032 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:17,032 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:17,033 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:17,033 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:40 @ 256
+2026-11-13 15:45:17,033 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:17,033 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:17,033 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:17,033 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:17,034 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:17,034 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 60054/3125] @ 1600
+2026-11-13 15:45:17,034 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:17,034 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 1270617/25000] @ 1624
+2026-11-13 15:45:17,034 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:17,034 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:17,035 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:17,035 DEBUG:  GPSAltitude: (0x0006) Ratio=3586/25 @ 1648
+2026-11-13 15:45:17,035 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:17,035 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:17,035 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:17,035 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:17,036 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:17,036 DEBUG:  ISOSpeedRatings: (0x8827) Short=308 @ 354
+2026-11-13 15:45:17,036 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:17,037 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:40 @ 810
+2026-11-13 15:45:17,037 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:17,037 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:17,037 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:17,037 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:17,037 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:17,038 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:17,038 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:17,038 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:17,038 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:17,038 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:17,038 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:17,039 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:17,039 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:17,039 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:17,039 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:17,039 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:17,039 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:17,039 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:17,039 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:17,039 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:17,039 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:17,040 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:17,040 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:17,040 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:17,040 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:17,040 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:17,040 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:17,041 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:17,041 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:17,041 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:17,041 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:17,041 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:17,041 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:17,041 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:17,042 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:17,081 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:17,082 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:17,082 DEBUG:  Segment base 0x2
+2026-11-13 15:45:17,082 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:17,082 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:17,082 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:17,082 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:17,082 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:17,083 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:17,084 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:17,084 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:17,085 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:17,085 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:17,085 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:17,085 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:17,085 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:17,086 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:17,086 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:40 @ 256
+2026-11-13 15:45:17,086 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:17,086 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:17,087 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:17,087 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:17,087 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:17,087 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 60054/3125] @ 1600
+2026-11-13 15:45:17,087 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:17,088 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 1270617/25000] @ 1624
+2026-11-13 15:45:17,088 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:17,088 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:17,088 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:17,088 DEBUG:  GPSAltitude: (0x0006) Ratio=3586/25 @ 1648
+2026-11-13 15:45:17,089 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:17,089 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:17,089 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:17,090 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:17,090 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:17,090 DEBUG:  ISOSpeedRatings: (0x8827) Short=308 @ 354
+2026-11-13 15:45:17,091 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:17,091 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:40 @ 810
+2026-11-13 15:45:17,091 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:17,092 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:17,092 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:17,092 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:17,092 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:17,093 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:17,093 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:17,093 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:17,094 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:17,094 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:17,094 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:17,094 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:17,095 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:17,095 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:17,095 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:17,095 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:17,095 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:17,095 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:17,096 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:17,096 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:17,096 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:17,096 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:17,096 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:17,096 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:17,097 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:17,097 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:17,097 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:17,097 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:17,098 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:17,098 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:17,098 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:17,098 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:17,098 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:17,098 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:17,100 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:17,602 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:17,602 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:17,602 DEBUG:  Segment base 0x2
+2026-11-13 15:45:17,602 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:17,603 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:17,603 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:17,603 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:17,603 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:17,603 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:17,604 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:17,604 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:17,604 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:17,604 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:17,604 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:17,605 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:17,605 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:17,605 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:17,605 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:41 @ 256
+2026-11-13 15:45:17,605 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:17,605 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:17,606 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:17,606 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:17,606 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:17,606 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 186103199/10000000] @ 1600
+2026-11-13 15:45:17,606 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:17,606 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 500859599/10000000] @ 1624
+2026-11-13 15:45:17,607 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:17,607 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:17,607 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:17,607 DEBUG:  GPSAltitude: (0x0006) Ratio=71257/500 @ 1648
+2026-11-13 15:45:17,607 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:17,607 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:17,608 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:17,608 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:17,608 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:17,608 DEBUG:  ISOSpeedRatings: (0x8827) Short=305 @ 354
+2026-11-13 15:45:17,608 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:17,608 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:41 @ 810
+2026-11-13 15:45:17,608 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:17,608 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:17,608 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:17,610 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:17,610 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:17,610 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:17,610 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:17,610 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:17,610 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:17,610 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:17,611 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:17,612 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:17,612 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:17,612 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:17,612 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:17,612 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:17,613 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:17,613 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:17,613 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:17,613 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:17,613 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:17,613 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:17,614 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:17,614 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:17,614 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:17,614 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:17,614 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:17,614 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:17,614 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:17,615 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:17,615 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:17,615 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:17,615 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:17,616 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:17,616 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:17,654 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:17,654 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:17,654 DEBUG:  Segment base 0x2
+2026-11-13 15:45:17,654 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:17,654 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:17,655 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:17,655 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:17,655 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:17,655 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:17,655 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:17,655 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:17,655 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:17,656 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:17,656 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:17,656 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:17,656 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:17,656 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:17,656 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:41 @ 256
+2026-11-13 15:45:17,657 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:17,657 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:17,658 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:17,658 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:17,658 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:17,658 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 186103199/10000000] @ 1600
+2026-11-13 15:45:17,658 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:17,658 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 500859599/10000000] @ 1624
+2026-11-13 15:45:17,658 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:17,658 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:17,660 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:17,660 DEBUG:  GPSAltitude: (0x0006) Ratio=71257/500 @ 1648
+2026-11-13 15:45:17,660 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:17,660 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:17,661 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:17,661 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:17,661 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:17,661 DEBUG:  ISOSpeedRatings: (0x8827) Short=305 @ 354
+2026-11-13 15:45:17,661 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:17,662 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:41 @ 810
+2026-11-13 15:45:17,662 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:17,662 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:17,662 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:17,662 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:17,663 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:17,663 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:17,663 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:17,663 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:17,663 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:17,663 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:17,663 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:17,664 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:17,664 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:17,664 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:17,664 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:17,664 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:17,664 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:17,665 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:17,665 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:17,665 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:17,665 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:17,665 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:17,666 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:17,666 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:17,666 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:17,666 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:17,667 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:17,667 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:17,667 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:17,667 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:17,667 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:17,667 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:17,668 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:17,668 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:17,668 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:18,144 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:18,144 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:18,144 DEBUG:  Segment base 0x2
+2026-11-13 15:45:18,145 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:18,145 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:18,145 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:18,145 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:18,145 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:18,145 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:18,145 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:18,146 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:18,146 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:18,146 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:18,146 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:18,146 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:18,146 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:18,147 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:18,147 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:43 @ 256
+2026-11-13 15:45:18,147 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:18,147 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:18,147 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:18,147 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:18,147 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:18,148 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 177473999/10000000] @ 1600
+2026-11-13 15:45:18,148 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:18,148 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 489080399/10000000] @ 1624
+2026-11-13 15:45:18,148 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:18,148 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:18,148 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:18,148 DEBUG:  GPSAltitude: (0x0006) Ratio=28403/200 @ 1648
+2026-11-13 15:45:18,148 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:18,148 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:18,150 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:18,150 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:18,150 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:18,150 DEBUG:  ISOSpeedRatings: (0x8827) Short=305 @ 354
+2026-11-13 15:45:18,150 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:18,150 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:43 @ 810
+2026-11-13 15:45:18,151 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:18,151 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:18,151 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:18,151 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:18,151 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:18,151 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:18,152 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:18,152 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:18,152 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:18,152 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:18,152 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:18,152 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:18,153 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:18,153 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:18,153 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:18,153 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:18,154 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:18,154 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:18,154 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:18,154 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:18,154 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:18,154 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:18,154 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:18,155 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:18,155 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:18,155 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:18,155 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:18,155 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:18,156 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:18,156 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:18,156 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:18,156 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:18,157 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:18,157 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:18,157 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:18,195 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:18,195 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:18,195 DEBUG:  Segment base 0x2
+2026-11-13 15:45:18,195 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:18,196 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:18,196 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:18,196 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:18,196 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:18,196 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:18,196 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:18,196 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:18,197 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:18,197 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:18,197 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:18,197 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:18,197 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:18,197 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:18,197 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:43 @ 256
+2026-11-13 15:45:18,198 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:18,198 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:18,198 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:18,198 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:18,198 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:18,199 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 177473999/10000000] @ 1600
+2026-11-13 15:45:18,199 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:18,199 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 489080399/10000000] @ 1624
+2026-11-13 15:45:18,199 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:18,199 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:18,199 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:18,199 DEBUG:  GPSAltitude: (0x0006) Ratio=28403/200 @ 1648
+2026-11-13 15:45:18,200 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:18,200 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:18,200 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:18,200 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:18,201 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:18,201 DEBUG:  ISOSpeedRatings: (0x8827) Short=305 @ 354
+2026-11-13 15:45:18,201 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:18,201 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:43 @ 810
+2026-11-13 15:45:18,201 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:18,201 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:18,201 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:18,201 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:18,202 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:18,202 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:18,202 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:18,202 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:18,202 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:18,202 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:18,202 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:18,203 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:18,203 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:18,203 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:18,203 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:18,203 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:18,203 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:18,204 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:18,212 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:18,212 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:18,212 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:18,212 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:18,213 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:18,213 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:18,213 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:18,213 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:18,213 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:18,214 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:18,214 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:18,214 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:18,214 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:18,214 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:18,214 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:18,215 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:18,215 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:18,698 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:18,700 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:18,700 DEBUG:  Segment base 0x2
+2026-11-13 15:45:18,700 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:18,701 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:18,701 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:18,702 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:18,702 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:18,702 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:18,702 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:18,703 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:18,703 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:18,703 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:18,704 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:18,704 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:18,704 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:18,704 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:18,705 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:45 @ 256
+2026-11-13 15:45:18,705 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:18,705 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:18,705 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:18,705 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:18,706 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:18,706 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 168581999/10000000] @ 1600
+2026-11-13 15:45:18,706 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:18,707 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 594453/12500] @ 1624
+2026-11-13 15:45:18,707 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:18,707 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:18,707 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:18,707 DEBUG:  GPSAltitude: (0x0006) Ratio=35451/250 @ 1648
+2026-11-13 15:45:18,708 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:18,708 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:18,708 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:18,708 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:18,708 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:18,708 DEBUG:  ISOSpeedRatings: (0x8827) Short=330 @ 354
+2026-11-13 15:45:18,709 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:18,710 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:45 @ 810
+2026-11-13 15:45:18,710 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:18,710 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:18,710 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:18,710 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:18,710 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:18,711 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:18,711 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:18,711 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:18,711 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:18,712 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:18,712 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:18,712 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:18,712 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:18,712 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:18,713 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:18,713 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:18,713 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:18,713 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:18,713 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:18,713 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:18,713 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:18,713 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:18,713 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:18,715 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:18,715 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:18,715 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:18,715 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:18,715 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:18,715 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:18,716 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:18,716 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:18,716 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:18,716 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:18,716 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:18,716 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:18,752 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:18,752 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:18,752 DEBUG:  Segment base 0x2
+2026-11-13 15:45:18,753 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:18,753 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:18,753 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:18,753 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:18,753 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:18,753 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:18,754 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:18,754 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:18,754 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:18,754 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:18,754 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:18,754 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:18,755 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:18,755 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:18,755 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:45 @ 256
+2026-11-13 15:45:18,755 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:18,756 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:18,756 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:18,756 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:18,756 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:18,756 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 168581999/10000000] @ 1600
+2026-11-13 15:45:18,757 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:18,757 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 594453/12500] @ 1624
+2026-11-13 15:45:18,757 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:18,757 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:18,757 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:18,758 DEBUG:  GPSAltitude: (0x0006) Ratio=35451/250 @ 1648
+2026-11-13 15:45:18,758 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:18,758 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:18,758 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:18,758 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:18,758 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:18,758 DEBUG:  ISOSpeedRatings: (0x8827) Short=330 @ 354
+2026-11-13 15:45:18,758 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:18,758 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:45 @ 810
+2026-11-13 15:45:18,760 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:18,760 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:18,760 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:18,760 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:18,760 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:18,760 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:18,761 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:18,761 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:18,761 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:18,761 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:18,761 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:18,762 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:18,762 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:18,762 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:18,762 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:18,762 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:18,762 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:18,762 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:18,763 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:18,763 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:18,763 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:18,763 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:18,763 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:18,763 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:18,764 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:18,764 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:18,764 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:18,764 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:18,764 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:18,764 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:18,765 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:18,765 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:18,765 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:18,765 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:18,765 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:19,226 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:19,226 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:19,226 DEBUG:  Segment base 0x2
+2026-11-13 15:45:19,226 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:19,227 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:19,227 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:19,227 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:19,227 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:19,227 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:19,227 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:19,227 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:19,228 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:19,228 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:19,228 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:19,228 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:19,228 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:19,228 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:19,228 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:46 @ 256
+2026-11-13 15:45:19,228 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:19,228 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:19,228 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:19,230 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:19,230 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:19,230 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 164279999/10000000] @ 1600
+2026-11-13 15:45:19,230 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:19,230 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 1171779/25000] @ 1624
+2026-11-13 15:45:19,231 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:19,231 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:19,231 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:19,231 DEBUG:  GPSAltitude: (0x0006) Ratio=17627/125 @ 1648
+2026-11-13 15:45:19,231 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:19,231 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:19,231 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:19,232 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:19,232 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:19,232 DEBUG:  ISOSpeedRatings: (0x8827) Short=330 @ 354
+2026-11-13 15:45:19,232 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:19,232 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:46 @ 810
+2026-11-13 15:45:19,232 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:19,233 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:19,233 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:19,233 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:19,233 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:19,233 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:19,233 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:19,233 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:19,233 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:19,233 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:19,234 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:19,234 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:19,234 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:19,234 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:19,234 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:19,234 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:19,235 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:19,235 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:19,235 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:19,235 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:19,235 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:19,236 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:19,236 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:19,237 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:19,237 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:19,237 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:19,237 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:19,237 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:19,237 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:19,238 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:19,238 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:19,238 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:19,238 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:19,238 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:19,238 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:19,276 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:19,276 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:19,276 DEBUG:  Segment base 0x2
+2026-11-13 15:45:19,276 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:19,277 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:19,277 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:19,277 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:19,277 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:19,277 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:19,278 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:19,278 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:19,278 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:19,278 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:19,278 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:19,278 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:19,278 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:19,278 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:19,278 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:46 @ 256
+2026-11-13 15:45:19,280 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:19,280 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:19,280 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:19,280 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:19,280 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:19,280 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 164279999/10000000] @ 1600
+2026-11-13 15:45:19,283 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:19,283 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 1171779/25000] @ 1624
+2026-11-13 15:45:19,283 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:19,284 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:19,284 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:19,284 DEBUG:  GPSAltitude: (0x0006) Ratio=17627/125 @ 1648
+2026-11-13 15:45:19,284 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:19,284 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:19,284 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:19,285 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:19,285 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:19,285 DEBUG:  ISOSpeedRatings: (0x8827) Short=330 @ 354
+2026-11-13 15:45:19,285 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:19,285 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:46 @ 810
+2026-11-13 15:45:19,285 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:19,286 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:19,286 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:19,286 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:19,286 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:19,286 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:19,286 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:19,286 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:19,287 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:19,287 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:19,287 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:19,287 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:19,287 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:19,287 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:19,288 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:19,288 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:19,288 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:19,288 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:19,288 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:19,288 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:19,288 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:19,289 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:19,289 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:19,289 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:19,289 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:19,289 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:19,289 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:19,290 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:19,290 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:19,290 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:19,290 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:19,290 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:19,290 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:19,290 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:19,290 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:19,735 INFO: Planning to use 1242.052734375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:19,738 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:19,738 INFO: Expecting to queue at most 42 images while parallel processing of 1 images.
+2026-11-13 15:45:19,739 INFO: Reading data for image X_006_00005.JPG (queue-size=0)
+2026-11-13 15:45:19,901 INFO: Finished reading images
+2026-11-13 15:45:19,904 INFO: Extracting ROOT_HAHOG features for image X_006_00005.JPG
+2026-11-13 15:45:22,060 DEBUG: Found 5080 points in 2.1249496936798096s
+2026-11-13 15:45:22,183 INFO: Matching 1 image pairs
+2026-11-13 15:45:22,184 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:22,864 DEBUG: Matching X_006_00005.JPG and X_006_00004.JPG.  Matcher: FLANN (symmetric) T-desc: 0.660 T-robust: 0.015 T-total: 0.677 Matches: 1094 Robust: 1078 Success: True
+2026-11-13 15:45:22,867 INFO: Matched 1 pairs (brown-brown: 1) in 0.6829632000008132 seconds (0.682964899999206 seconds/pair).
+2026-11-13 15:45:23,052 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1078 / 1078
+2026-11-13 15:45:23,131 INFO: reading features
+2026-11-13 15:45:23,201 DEBUG: Merging features onto tracks
+2026-11-13 15:45:23,219 DEBUG: Good tracks: 1078
+2026-11-13 15:45:23,280 INFO: Starting incremental reconstruction
+2026-11-13 15:45:23,386 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:23,399 INFO: X_006_00005 prior lag=9.07s
+2026-11-13 15:45:23,453 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:23,454 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:23,454 DEBUG:  Segment base 0x2
+2026-11-13 15:45:23,454 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:23,454 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:23,454 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:23,454 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:23,455 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:23,456 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:23,456 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:23,456 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:23,456 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:23,457 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:23,457 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:23,457 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:23,457 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:23,458 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:23,458 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:48 @ 256
+2026-11-13 15:45:23,458 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:23,459 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:23,459 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:23,459 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:23,460 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:23,460 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 156813599/10000000] @ 1600
+2026-11-13 15:45:23,460 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:23,460 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 456064799/10000000] @ 1624
+2026-11-13 15:45:23,460 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:23,460 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:23,461 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:23,461 DEBUG:  GPSAltitude: (0x0006) Ratio=69487/500 @ 1648
+2026-11-13 15:45:23,462 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:23,462 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:23,462 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:23,462 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:23,462 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:23,463 DEBUG:  ISOSpeedRatings: (0x8827) Short=386 @ 354
+2026-11-13 15:45:23,463 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:23,463 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:48 @ 810
+2026-11-13 15:45:23,463 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:23,463 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:23,463 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:23,464 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:23,464 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:23,464 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:23,464 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:23,464 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:23,464 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:23,465 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:23,465 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:23,465 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:23,465 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:23,465 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:23,466 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:23,466 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:23,466 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:23,466 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:23,466 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:23,466 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:23,466 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:23,467 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:23,467 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:23,467 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:23,467 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:23,467 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:23,468 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:23,468 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:23,468 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:23,468 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:23,468 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:23,468 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:23,468 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:23,469 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:23,469 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:23,510 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:23,511 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:23,511 DEBUG:  Segment base 0x2
+2026-11-13 15:45:23,511 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:23,511 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:23,511 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:23,511 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:23,511 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:23,512 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:23,512 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:23,512 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:23,512 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:23,512 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:23,513 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:23,513 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:23,513 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:23,513 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:23,513 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:48 @ 256
+2026-11-13 15:45:23,513 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:23,513 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:23,514 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:23,514 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:23,515 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:23,515 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 156813599/10000000] @ 1600
+2026-11-13 15:45:23,515 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:23,515 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 456064799/10000000] @ 1624
+2026-11-13 15:45:23,515 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:23,515 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:23,515 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:23,515 DEBUG:  GPSAltitude: (0x0006) Ratio=69487/500 @ 1648
+2026-11-13 15:45:23,515 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:23,515 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:23,516 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:23,516 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:23,516 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:23,517 DEBUG:  ISOSpeedRatings: (0x8827) Short=386 @ 354
+2026-11-13 15:45:23,517 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:23,517 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:48 @ 810
+2026-11-13 15:45:23,517 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:23,518 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:23,518 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:23,518 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:23,518 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:23,518 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:23,518 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:23,518 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:23,518 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:23,518 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:23,520 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:23,520 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:23,520 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:23,520 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:23,520 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:23,520 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:23,521 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:23,521 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:23,521 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:23,521 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:23,521 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:23,521 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:23,522 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:23,522 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:23,522 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:23,522 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:23,522 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:23,523 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:23,523 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:23,523 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:23,523 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:23,523 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:23,523 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:23,524 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:23,524 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:24,026 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:24,026 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:24,027 DEBUG:  Segment base 0x2
+2026-11-13 15:45:24,027 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:24,027 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:24,027 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:24,027 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:24,027 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:24,027 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:24,027 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:24,027 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:24,029 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:24,029 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:24,029 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:24,029 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:24,029 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:24,030 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:24,030 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:49 @ 256
+2026-11-13 15:45:24,030 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:24,030 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:24,030 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:24,030 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:24,030 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:24,030 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 148753199/10000000] @ 1600
+2026-11-13 15:45:24,030 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:24,031 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 441736799/10000000] @ 1624
+2026-11-13 15:45:24,031 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:24,031 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:24,032 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:24,032 DEBUG:  GPSAltitude: (0x0006) Ratio=3463/25 @ 1648
+2026-11-13 15:45:24,032 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:24,032 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:24,032 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:24,032 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:24,032 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:24,033 DEBUG:  ISOSpeedRatings: (0x8827) Short=385 @ 354
+2026-11-13 15:45:24,033 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:24,033 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:49 @ 810
+2026-11-13 15:45:24,033 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:24,033 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:24,033 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:24,034 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:24,034 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:24,034 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:24,034 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:24,034 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:24,034 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:24,035 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:24,035 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:24,035 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:24,035 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:24,035 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:24,035 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:24,036 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:24,036 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:24,036 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:24,036 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:24,036 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:24,036 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:24,037 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:24,037 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:24,037 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:24,037 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:24,037 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:24,037 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:24,037 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:24,038 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:24,038 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:24,038 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:24,038 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:24,039 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:24,039 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:24,039 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:24,075 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:24,076 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:24,076 DEBUG:  Segment base 0x2
+2026-11-13 15:45:24,076 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:24,076 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:24,076 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:24,076 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:24,077 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:24,077 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:24,077 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:24,077 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:24,077 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:24,077 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:24,078 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:24,078 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:24,078 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:24,078 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:24,078 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:49 @ 256
+2026-11-13 15:45:24,078 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:24,078 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:24,078 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:24,078 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:24,080 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:24,080 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 148753199/10000000] @ 1600
+2026-11-13 15:45:24,080 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:24,080 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 441736799/10000000] @ 1624
+2026-11-13 15:45:24,080 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:24,081 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:24,081 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:24,081 DEBUG:  GPSAltitude: (0x0006) Ratio=3463/25 @ 1648
+2026-11-13 15:45:24,081 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:24,081 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:24,081 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:24,082 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:24,082 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:24,082 DEBUG:  ISOSpeedRatings: (0x8827) Short=385 @ 354
+2026-11-13 15:45:24,082 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:24,083 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:49 @ 810
+2026-11-13 15:45:24,083 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:24,083 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:24,083 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:24,083 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:24,083 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:24,083 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:24,084 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:24,084 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:24,084 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:24,084 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:24,084 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:24,084 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:24,084 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:24,084 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:24,084 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:24,084 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:24,085 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:24,085 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:24,085 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:24,085 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:24,086 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:24,086 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:24,086 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:24,086 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:24,086 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:24,086 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:24,086 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:24,087 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:24,087 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:24,087 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:24,088 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:24,088 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:24,088 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:24,088 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:24,088 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:24,605 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:24,605 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:24,605 DEBUG:  Segment base 0x2
+2026-11-13 15:45:24,605 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:24,606 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:24,606 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:24,606 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:24,606 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:24,606 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:24,606 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:24,607 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:24,607 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:24,607 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:24,607 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:24,608 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:24,608 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:24,608 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:24,608 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:51 @ 256
+2026-11-13 15:45:24,608 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:24,609 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:24,609 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:24,609 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:24,609 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:24,610 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 141578399/10000000] @ 1600
+2026-11-13 15:45:24,610 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:24,610 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 42873/1000] @ 1624
+2026-11-13 15:45:24,611 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:24,611 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:24,611 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:24,611 DEBUG:  GPSAltitude: (0x0006) Ratio=17456/125 @ 1648
+2026-11-13 15:45:24,611 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:24,611 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:24,612 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:24,612 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:24,612 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:24,612 DEBUG:  ISOSpeedRatings: (0x8827) Short=419 @ 354
+2026-11-13 15:45:24,612 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:24,612 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:51 @ 810
+2026-11-13 15:45:24,613 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:24,613 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:24,613 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:24,613 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:24,613 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:24,614 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:24,614 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:24,614 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:24,614 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:24,614 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:24,615 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:24,615 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:24,615 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:24,615 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:24,615 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:24,615 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:24,615 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:24,615 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:24,615 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:24,616 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:24,616 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:24,616 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:24,616 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:24,616 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:24,616 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:24,616 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:24,617 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:24,617 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:24,617 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:24,617 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:24,617 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:24,617 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:24,618 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:24,618 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:24,618 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:24,657 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:24,657 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:24,657 DEBUG:  Segment base 0x2
+2026-11-13 15:45:24,658 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:24,658 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:24,658 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:24,658 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:24,658 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:24,658 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:24,659 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:24,659 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:24,659 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:24,659 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:24,659 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:24,659 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:24,659 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:24,659 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:24,659 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:51 @ 256
+2026-11-13 15:45:24,659 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:24,659 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:24,660 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:24,660 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:24,660 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:24,660 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 141578399/10000000] @ 1600
+2026-11-13 15:45:24,660 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:24,660 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 42873/1000] @ 1624
+2026-11-13 15:45:24,660 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:24,660 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:24,660 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:24,661 DEBUG:  GPSAltitude: (0x0006) Ratio=17456/125 @ 1648
+2026-11-13 15:45:24,661 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:24,661 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:24,661 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:24,661 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:24,661 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:24,661 DEBUG:  ISOSpeedRatings: (0x8827) Short=419 @ 354
+2026-11-13 15:45:24,661 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:24,661 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:51 @ 810
+2026-11-13 15:45:24,661 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:24,661 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:24,661 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:24,661 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:24,662 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:24,662 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:24,662 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:24,662 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:24,662 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:24,662 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:24,663 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:24,663 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:24,663 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:24,663 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:24,663 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:24,663 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:24,664 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:24,664 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:24,664 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:24,664 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:24,664 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:24,664 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:24,664 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:24,665 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:24,665 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:24,665 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:24,665 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:24,665 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:24,665 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:24,666 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:24,666 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:24,666 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:24,666 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:24,666 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:24,666 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:25,146 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:25,147 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:25,147 DEBUG:  Segment base 0x2
+2026-11-13 15:45:25,147 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:25,147 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:25,147 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:25,148 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:25,148 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:25,148 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:25,148 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:25,148 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:25,148 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:25,149 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:25,149 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:25,149 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:25,149 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:25,149 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:25,150 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:52 @ 256
+2026-11-13 15:45:25,150 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:25,150 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:25,151 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:25,151 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:25,151 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:25,151 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 34221/2500] @ 1600
+2026-11-13 15:45:25,151 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:25,151 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 1050279/25000] @ 1624
+2026-11-13 15:45:25,152 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:25,152 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:25,152 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:25,152 DEBUG:  GPSAltitude: (0x0006) Ratio=17591/125 @ 1648
+2026-11-13 15:45:25,152 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:25,152 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:25,152 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:25,152 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:25,153 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:25,153 DEBUG:  ISOSpeedRatings: (0x8827) Short=406 @ 354
+2026-11-13 15:45:25,153 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:25,153 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:52 @ 810
+2026-11-13 15:45:25,153 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:25,153 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:25,153 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:25,153 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:25,154 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:25,154 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:25,154 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:25,154 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:25,154 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:25,154 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:25,155 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:25,155 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:25,155 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:25,155 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:25,155 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:25,155 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:25,156 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:25,156 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:25,156 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:25,156 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:25,156 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:25,156 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:25,156 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:25,157 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:25,157 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:25,157 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:25,157 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:25,157 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:25,157 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:25,158 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:25,158 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:25,158 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:25,158 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:25,158 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:25,158 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:25,197 DEBUG: JPEG format recognized data[0:2]=0xFFD8
+2026-11-13 15:45:25,197 DEBUG: data[2]=0xFF data[3]=0xE1 data[6:10]=b'Exif'
+2026-11-13 15:45:25,197 DEBUG:  Segment base 0x2
+2026-11-13 15:45:25,197 DEBUG:   APP1 at base 0x2
+2026-11-13 15:45:25,197 DEBUG:   Length: 0xF 0xFC
+2026-11-13 15:45:25,198 DEBUG:   Code: b'Exif'
+2026-11-13 15:45:25,198 DEBUG:   Decrement base by 2 to get to pre-segment header (for compatibility with later code)
+2026-11-13 15:45:25,198 DEBUG: Endian format is I (Intel)
+2026-11-13 15:45:25,198 DEBUG: IFD 0 (Image) at offset 8:
+2026-11-13 15:45:25,198 DEBUG:  ImageDescription: (0x010E) ASCII=Share Pictures @ 170
+2026-11-13 15:45:25,198 DEBUG:  Make: (0x010F) ASCII=ShareUAV @ 192
+2026-11-13 15:45:25,198 DEBUG:  Model: (0x0110) ASCII=S6100_X_40 @ 216
+2026-11-13 15:45:25,198 DEBUG:  Orientation: (0x0112) Short=Horizontal (normal) @ 54
+2026-11-13 15:45:25,198 DEBUG:  XResolution: (0x011A) Ratio=72 @ 232
+2026-11-13 15:45:25,200 DEBUG:  YResolution: (0x011B) Ratio=72 @ 240
+2026-11-13 15:45:25,200 DEBUG:  ResolutionUnit: (0x0128) Short=Pixels/Inch @ 90
+2026-11-13 15:45:25,200 DEBUG:  Software: (0x0131) ASCII=1.0.50 @ 248
+2026-11-13 15:45:25,200 DEBUG:  DateTime: (0x0132) ASCII=2025:04:11 10:06:52 @ 256
+2026-11-13 15:45:25,200 DEBUG:  YCbCrPositioning: (0x0213) Short=Co-sited @ 126
+2026-11-13 15:45:25,201 DEBUG:  Copyright: (0x8298) ASCII=Copyright 2022 @ 276
+2026-11-13 15:45:25,201 DEBUG:  ExifOffset: (0x8769) Long=308 @ 150
+2026-11-13 15:45:25,201 DEBUG: GPS SubIFD at offset 1498:
+2026-11-13 15:45:25,201 DEBUG:  GPSLatitudeRef: (0x0001) ASCII=N @ 1508
+2026-11-13 15:45:25,201 DEBUG:  GPSLatitude: (0x0002) Ratio=[33, 19, 34221/2500] @ 1600
+2026-11-13 15:45:25,201 DEBUG:  GPSLongitudeRef: (0x0003) ASCII=E @ 1532
+2026-11-13 15:45:25,202 DEBUG:  GPSLongitude: (0x0004) Ratio=[120, 17, 1050279/25000] @ 1624
+2026-11-13 15:45:25,202 DEBUG:  GPSImgDirectionRef: (0x0010) ASCII= @ 1556
+2026-11-13 15:45:25,202 DEBUG:  GPSImgDirection: (0x0011) Ratio=0/0 @ 1656
+2026-11-13 15:45:25,202 DEBUG:  GPSAltitudeRef: (0x0005) ASCII= @ 1580
+2026-11-13 15:45:25,202 DEBUG:  GPSAltitude: (0x0006) Ratio=17591/125 @ 1648
+2026-11-13 15:45:25,202 DEBUG:  GPSInfo: (0x8825) Long=1498 @ 162
+2026-11-13 15:45:25,202 DEBUG: Exif SubIFD at offset 308:
+2026-11-13 15:45:25,202 DEBUG:  ExposureTime: (0x829A) Ratio=1/800 @ 794
+2026-11-13 15:45:25,203 DEBUG:  FNumber: (0x829D) Ratio=28/5 @ 802
+2026-11-13 15:45:25,203 DEBUG:  ExposureProgram: (0x8822) Short=Program Normal @ 342
+2026-11-13 15:45:25,203 DEBUG:  ISOSpeedRatings: (0x8827) Short=406 @ 354
+2026-11-13 15:45:25,203 DEBUG:  ExifVersion: (0x9000) Undefined=0221 @ 366
+2026-11-13 15:45:25,204 DEBUG:  DateTimeOriginal: (0x9003) ASCII=2025:04:11 10:06:52 @ 810
+2026-11-13 15:45:25,204 DEBUG:  DateTimeDigitized: (0x9004) ASCII= @ 830
+2026-11-13 15:45:25,204 DEBUG:  ComponentsConfiguration: (0x9101) Undefined=YCbCr @ 402
+2026-11-13 15:45:25,204 DEBUG:  ShutterSpeedValue: (0x9201) Signed Ratio=48219/5000 @ 850
+2026-11-13 15:45:25,204 DEBUG:  ApertureValue: (0x9202) Ratio=49/10 @ 858
+2026-11-13 15:45:25,204 DEBUG:  BrightnessValue: (0x9203) Signed Ratio=1 @ 866
+2026-11-13 15:45:25,204 DEBUG:  ExposureBiasValue: (0x9204) Signed Ratio=0 @ 874
+2026-11-13 15:45:25,204 DEBUG:  MaxApertureValue: (0x9205) Ratio=6 @ 882
+2026-11-13 15:45:25,204 DEBUG:  MeteringMode: (0x9207) Short=Average @ 474
+2026-11-13 15:45:25,205 DEBUG:  LightSource: (0x9208) Short=Unknown @ 486
+2026-11-13 15:45:25,205 DEBUG:  Flash: (0x9209) Short=Flash did not fire, compulsory flash mode @ 498
+2026-11-13 15:45:25,205 DEBUG:  FocalLength: (0x920A) Ratio=40 @ 890
+2026-11-13 15:45:25,205 DEBUG:  FlashPixVersion: (0xA000) Undefined=0100 @ 546
+2026-11-13 15:45:25,205 DEBUG:  ColorSpace: (0xA001) Short=sRGB @ 558
+2026-11-13 15:45:25,205 DEBUG:  ExifImageWidth: (0xA002) Short=9552 @ 570
+2026-11-13 15:45:25,206 DEBUG:  ExifImageLength: (0xA003) Short=6368 @ 582
+2026-11-13 15:45:25,206 DEBUG: Interoperability SubIFD at offset 1664:
+2026-11-13 15:45:25,206 DEBUG:  InteroperabilityIndex: (0x0001) ASCII=R98 @ 1674
+2026-11-13 15:45:25,206 DEBUG:  InteroperabilityVersion: (0x0002) Undefined=[48, 49, 48, 48] @ 1686
+2026-11-13 15:45:25,206 DEBUG:  InteroperabilityOffset: (0xA005) Long=1664 @ 594
+2026-11-13 15:45:25,206 DEBUG:  SensingMethod: (0xA217) Short=One-chip color area @ 606
+2026-11-13 15:45:25,206 DEBUG:  FileSource: (0xA300) Undefined=Digital Camera @ 618
+2026-11-13 15:45:25,207 DEBUG:  SceneType: (0xA301) Undefined=Directly Photographed @ 630
+2026-11-13 15:45:25,207 DEBUG:  CustomRendered: (0xA401) Short=Normal @ 642
+2026-11-13 15:45:25,207 DEBUG:  ExposureMode: (0xA402) Short=Auto Exposure @ 654
+2026-11-13 15:45:25,207 DEBUG:  WhiteBalance: (0xA403) Short=Auto @ 666
+2026-11-13 15:45:25,207 DEBUG:  DigitalZoomRatio: (0xA404) Ratio=1 @ 1394
+2026-11-13 15:45:25,207 DEBUG:  FocalLengthIn35mmFilm: (0xA405) Short=40 @ 690
+2026-11-13 15:45:25,208 DEBUG:  SceneCaptureType: (0xA406) Short=Standard @ 702
+2026-11-13 15:45:25,208 DEBUG:  Contrast: (0xA408) Short=Normal @ 714
+2026-11-13 15:45:25,208 DEBUG:  Saturation: (0xA409) Short=Normal @ 726
+2026-11-13 15:45:25,208 DEBUG:  Sharpness: (0xA40A) Short=Normal @ 738
+2026-11-13 15:45:25,208 DEBUG:  BodySerialNumber: (0xA431) ASCII=S6100K230521 @ 1402
+2026-11-13 15:45:25,208 DEBUG:  LensMake: (0xA433) ASCII=ShareUAV @ 1434
+2026-11-13 15:45:25,208 DEBUG:  LensModel: (0xA434) ASCII=1 @ 1450
+2026-11-13 15:45:25,208 DEBUG:  LensSerialNumber: (0xA435) ASCII=9E @ 1466
+2026-11-13 15:45:25,653 INFO: Planning to use 1109.886328125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:25,655 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:25,655 INFO: Expecting to queue at most 38 images while parallel processing of 1 images.
+2026-11-13 15:45:25,656 INFO: Reading data for image X_006_00006.JPG (queue-size=0)
+2026-11-13 15:45:25,824 INFO: Finished reading images
+2026-11-13 15:45:25,825 INFO: Extracting ROOT_HAHOG features for image X_006_00006.JPG
+2026-11-13 15:45:28,037 DEBUG: Found 5104 points in 2.1969056129455566s
+2026-11-13 15:45:28,162 INFO: Matching 1 image pairs
+2026-11-13 15:45:28,163 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:28,673 DEBUG: Matching X_006_00006.JPG and X_006_00005.JPG.  Matcher: FLANN (symmetric) T-desc: 0.498 T-robust: 0.007 T-total: 0.509 Matches: 1607 Robust: 1596 Success: True
+2026-11-13 15:45:28,674 INFO: Matched 1 pairs (brown-brown: 1) in 0.5107170999981463 seconds (0.5107181999992463 seconds/pair).
+2026-11-13 15:45:28,862 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1596 / 1596
+2026-11-13 15:45:28,940 INFO: reading features
+2026-11-13 15:45:28,998 DEBUG: Merging features onto tracks
+2026-11-13 15:45:29,028 DEBUG: Good tracks: 1596
+2026-11-13 15:45:29,114 INFO: Starting incremental reconstruction
+2026-11-13 15:45:29,228 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:29,670 INFO: X_006_00006 relative_chain lag=14.22s
+2026-11-13 15:45:29,672 INFO: Planning to use 1954.96875 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:29,676 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:29,676 INFO: Expecting to queue at most 67 images while parallel processing of 1 images.
+2026-11-13 15:45:29,676 INFO: Reading data for image X_006_00007.JPG (queue-size=0)
+2026-11-13 15:45:29,835 INFO: Finished reading images
+2026-11-13 15:45:29,836 INFO: Extracting ROOT_HAHOG features for image X_006_00007.JPG
+2026-11-13 15:45:31,962 DEBUG: Found 5085 points in 2.1133296489715576s
+2026-11-13 15:45:32,077 INFO: Matching 1 image pairs
+2026-11-13 15:45:32,078 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:32,559 DEBUG: Matching X_006_00007.JPG and X_006_00006.JPG.  Matcher: FLANN (symmetric) T-desc: 0.471 T-robust: 0.006 T-total: 0.480 Matches: 1302 Robust: 1298 Success: True
+2026-11-13 15:45:32,560 INFO: Matched 1 pairs (brown-brown: 1) in 0.4830873999999312 seconds (0.48308840000026976 seconds/pair).
+2026-11-13 15:45:32,845 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1298 / 1298
+2026-11-13 15:45:32,927 INFO: reading features
+2026-11-13 15:45:32,994 DEBUG: Merging features onto tracks
+2026-11-13 15:45:33,075 DEBUG: Good tracks: 1298
+2026-11-13 15:45:33,141 INFO: Starting incremental reconstruction
+2026-11-13 15:45:33,180 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:33,609 INFO: X_006_00007 relative_chain lag=17.58s
+2026-11-13 15:45:33,611 INFO: Planning to use 1949.839453125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:33,613 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:33,613 INFO: Expecting to queue at most 67 images while parallel processing of 1 images.
+2026-11-13 15:45:33,613 INFO: Reading data for image X_006_00008.JPG (queue-size=0)
+2026-11-13 15:45:33,762 INFO: Finished reading images
+2026-11-13 15:45:33,763 INFO: Extracting ROOT_HAHOG features for image X_006_00008.JPG
+2026-11-13 15:45:35,920 DEBUG: Found 5213 points in 2.1446096897125244s
+2026-11-13 15:45:36,021 INFO: Matching 1 image pairs
+2026-11-13 15:45:36,022 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:36,502 DEBUG: Matching X_006_00008.JPG and X_006_00007.JPG.  Matcher: FLANN (symmetric) T-desc: 0.471 T-robust: 0.005 T-total: 0.479 Matches: 1149 Robust: 1141 Success: True
+2026-11-13 15:45:36,503 INFO: Matched 1 pairs (brown-brown: 1) in 0.481383199999982 seconds (0.481384300001082 seconds/pair).
+2026-11-13 15:45:36,633 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1141 / 1141
+2026-11-13 15:45:36,682 INFO: reading features
+2026-11-13 15:45:36,746 DEBUG: Merging features onto tracks
+2026-11-13 15:45:36,765 DEBUG: Good tracks: 1141
+2026-11-13 15:45:36,824 INFO: Starting incremental reconstruction
+2026-11-13 15:45:36,867 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:37,278 INFO: X_006_00008 relative_chain lag=20.08s
+2026-11-13 15:45:37,279 INFO: Planning to use 1843.358203125 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:37,281 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:37,281 INFO: Expecting to queue at most 63 images while parallel processing of 1 images.
+2026-11-13 15:45:37,281 INFO: Reading data for image X_006_00009.JPG (queue-size=0)
+2026-11-13 15:45:37,436 INFO: Finished reading images
+2026-11-13 15:45:37,438 INFO: Extracting ROOT_HAHOG features for image X_006_00009.JPG
+2026-11-13 15:45:39,506 DEBUG: Found 5325 points in 2.051304340362549s
+2026-11-13 15:45:39,630 INFO: Matching 1 image pairs
+2026-11-13 15:45:39,631 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:40,131 DEBUG: Matching X_006_00009.JPG and X_006_00008.JPG.  Matcher: FLANN (symmetric) T-desc: 0.486 T-robust: 0.008 T-total: 0.498 Matches: 1830 Robust: 1821 Success: True
+2026-11-13 15:45:40,132 INFO: Matched 1 pairs (brown-brown: 1) in 0.501283900000999 seconds (0.501284999998461 seconds/pair).
+2026-11-13 15:45:40,437 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1821 / 1821
+2026-11-13 15:45:40,517 INFO: reading features
+2026-11-13 15:45:40,585 DEBUG: Merging features onto tracks
+2026-11-13 15:45:40,617 DEBUG: Good tracks: 1821
+2026-11-13 15:45:40,719 INFO: Starting incremental reconstruction
+2026-11-13 15:45:40,769 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:41,191 INFO: X_006_00009 relative_chain lag=22.85s
+2026-11-13 15:45:41,192 INFO: Planning to use 1886.291015625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:41,194 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:41,194 INFO: Expecting to queue at most 65 images while parallel processing of 1 images.
+2026-11-13 15:45:41,194 INFO: Reading data for image X_006_00010.JPG (queue-size=0)
+2026-11-13 15:45:41,348 INFO: Finished reading images
+2026-11-13 15:45:41,349 INFO: Extracting ROOT_HAHOG features for image X_006_00010.JPG
+2026-11-13 15:45:43,587 DEBUG: Found 5397 points in 2.2237884998321533s
+2026-11-13 15:45:43,733 INFO: Matching 1 image pairs
+2026-11-13 15:45:43,733 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:44,263 DEBUG: Matching X_006_00010.JPG and X_006_00009.JPG.  Matcher: FLANN (symmetric) T-desc: 0.518 T-robust: 0.006 T-total: 0.527 Matches: 1100 Robust: 1096 Success: True
+2026-11-13 15:45:44,263 INFO: Matched 1 pairs (brown-brown: 1) in 0.5302778000004764 seconds (0.5302787000000535 seconds/pair).
+2026-11-13 15:45:44,405 INFO: Two-view 5-points reconstruction inliers (transposed=False): 1096 / 1096
+2026-11-13 15:45:44,452 INFO: reading features
+2026-11-13 15:45:44,512 DEBUG: Merging features onto tracks
+2026-11-13 15:45:44,532 DEBUG: Good tracks: 1096
+2026-11-13 15:45:44,587 INFO: Starting incremental reconstruction
+2026-11-13 15:45:44,622 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:45,033 INFO: X_006_00010 relative_chain lag=25.52s
+2026-11-13 15:45:45,035 INFO: Planning to use 1896.7992187500001 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:45,037 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:45,037 INFO: Expecting to queue at most 65 images while parallel processing of 1 images.
+2026-11-13 15:45:45,037 INFO: Reading data for image X_006_00011.JPG (queue-size=0)
+2026-11-13 15:45:45,196 INFO: Finished reading images
+2026-11-13 15:45:45,197 INFO: Extracting ROOT_HAHOG features for image X_006_00011.JPG
+2026-11-13 15:45:47,418 DEBUG: Found 5289 points in 2.2072834968566895s
+2026-11-13 15:45:47,540 INFO: Matching 1 image pairs
+2026-11-13 15:45:47,541 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:48,015 DEBUG: Matching X_006_00011.JPG and X_006_00010.JPG.  Matcher: FLANN (symmetric) T-desc: 0.466 T-robust: 0.004 T-total: 0.474 Matches: 946 Robust: 945 Success: True
+2026-11-13 15:45:48,015 INFO: Matched 1 pairs (brown-brown: 1) in 0.4757884999999078 seconds (0.47578950000024633 seconds/pair).
+2026-11-13 15:45:48,162 INFO: Two-view 5-points reconstruction inliers (transposed=False): 945 / 945
+2026-11-13 15:45:48,221 INFO: reading features
+2026-11-13 15:45:48,304 DEBUG: Merging features onto tracks
+2026-11-13 15:45:48,318 DEBUG: Good tracks: 945
+2026-11-13 15:45:48,363 INFO: Starting incremental reconstruction
+2026-11-13 15:45:48,396 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:48,803 INFO: X_006_00011 relative_chain lag=28.68s
+2026-11-13 15:45:48,805 INFO: Planning to use 1891.2515625 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:48,806 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:48,806 INFO: Expecting to queue at most 65 images while parallel processing of 1 images.
+2026-11-13 15:45:48,806 INFO: Reading data for image X_006_00012.JPG (queue-size=0)
+2026-11-13 15:45:48,959 INFO: Finished reading images
+2026-11-13 15:45:48,960 INFO: Extracting ROOT_HAHOG features for image X_006_00012.JPG
+2026-11-13 15:45:51,188 DEBUG: Found 5330 points in 2.2154064178466797s
+2026-11-13 15:45:51,316 INFO: Matching 1 image pairs
+2026-11-13 15:45:51,316 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:51,835 DEBUG: Matching X_006_00012.JPG and X_006_00011.JPG.  Matcher: FLANN (symmetric) T-desc: 0.508 T-robust: 0.006 T-total: 0.516 Matches: 939 Robust: 931 Success: True
+2026-11-13 15:45:51,835 INFO: Matched 1 pairs (brown-brown: 1) in 0.5187804999986838 seconds (0.5187813999982609 seconds/pair).
+2026-11-13 15:45:51,983 INFO: Two-view 5-points reconstruction inliers (transposed=False): 931 / 931
+2026-11-13 15:45:52,032 INFO: reading features
+2026-11-13 15:45:52,101 DEBUG: Merging features onto tracks
+2026-11-13 15:45:52,127 DEBUG: Good tracks: 931
+2026-11-13 15:45:52,178 INFO: Starting incremental reconstruction
+2026-11-13 15:45:52,219 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:52,630 INFO: X_006_00012 relative_chain lag=31.34s
+2026-11-13 15:45:52,631 INFO: Planning to use 1866.540234375 MB of RAM for both processing queue and parallel processing.
+2026-11-13 15:45:52,633 INFO: Scale-space expected size of a single image : 23.8125 MB
+2026-11-13 15:45:52,634 INFO: Expecting to queue at most 64 images while parallel processing of 1 images.
+2026-11-13 15:45:52,634 INFO: Reading data for image X_006_00013.JPG (queue-size=0)
+2026-11-13 15:45:52,789 INFO: Finished reading images
+2026-11-13 15:45:52,791 INFO: Extracting ROOT_HAHOG features for image X_006_00013.JPG
+2026-11-13 15:45:54,924 DEBUG: Found 5333 points in 2.1185519695281982s
+2026-11-13 15:45:55,053 INFO: Matching 1 image pairs
+2026-11-13 15:45:55,053 INFO: Computing pair matching with 1 processes
+2026-11-13 15:45:55,572 DEBUG: Matching X_006_00013.JPG and X_006_00012.JPG.  Matcher: FLANN (symmetric) T-desc: 0.496 T-robust: 0.014 T-total: 0.518 Matches: 2533 Robust: 2530 Success: True
+2026-11-13 15:45:55,573 INFO: Matched 1 pairs (brown-brown: 1) in 0.5203580999987025 seconds (0.5203589000011561 seconds/pair).
+2026-11-13 15:45:55,797 INFO: Two-view 5-points reconstruction inliers (transposed=False): 2530 / 2530
+2026-11-13 15:45:55,922 INFO: reading features
+2026-11-13 15:45:55,992 DEBUG: Merging features onto tracks
+2026-11-13 15:45:56,037 DEBUG: Good tracks: 2530
+2026-11-13 15:45:56,184 INFO: Starting incremental reconstruction
+2026-11-13 15:45:56,274 INFO: 0 partial reconstructions in total.
+2026-11-13 15:45:56,677 INFO: X_006_00013 relative_chain lag=34.22s

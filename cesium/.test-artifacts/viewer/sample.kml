@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"
+     xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>sample</name>
+    <GroundOverlay>
+      <Icon>
+        <href>sample.JPG</href>
+      </Icon>
+      <gx:LatLonQuad>
+        <coordinates>
+          120.0,30.0,0
+          120.003,30.0,0
+          120.003,30.002,0
+          120.0,30.002,0
+        </coordinates>
+      </gx:LatLonQuad>
+    </GroundOverlay>
+    <ExtendedData>
+      <Data name="rotation_deg">
+        <value>0</value>
+      </Data>
+      <Data name="image_size">
+        <value>2388x1592</value>
+      </Data>
+    </ExtendedData>
+  </Document>
+</kml>

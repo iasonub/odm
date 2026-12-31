@@ -1,0 +1,1907 @@
+{
+  "session": "viewer-fixture-1794555815",
+  "server_seq": 101,
+  "items": [
+    {
+      "id": "photo1",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 1,
+      "updated_at": 1794555815.8714004,
+      "complete": true
+    },
+    {
+      "id": "photo2",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 2,
+      "updated_at": 1794555815.87359,
+      "complete": true
+    },
+    {
+      "id": "photo3",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 3,
+      "updated_at": 1794555815.8745995,
+      "complete": true
+    },
+    {
+      "id": "photo4",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 4,
+      "updated_at": 1794555815.8759446,
+      "complete": true
+    },
+    {
+      "id": "photo5",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 5,
+      "updated_at": 1794555815.8769522,
+      "complete": true
+    },
+    {
+      "id": "photo6",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 6,
+      "updated_at": 1794555815.8779554,
+      "complete": true
+    },
+    {
+      "id": "photo7",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 7,
+      "updated_at": 1794555815.8789546,
+      "complete": true
+    },
+    {
+      "id": "photo8",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 8,
+      "updated_at": 1794555815.8804626,
+      "complete": true
+    },
+    {
+      "id": "photo9",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 9,
+      "updated_at": 1794555815.8814692,
+      "complete": true
+    },
+    {
+      "id": "photo10",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 10,
+      "updated_at": 1794555815.8824766,
+      "complete": true
+    },
+    {
+      "id": "photo11",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 11,
+      "updated_at": 1794555815.8834763,
+      "complete": true
+    },
+    {
+      "id": "photo12",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 12,
+      "updated_at": 1794555815.884487,
+      "complete": true
+    },
+    {
+      "id": "photo13",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 13,
+      "updated_at": 1794555815.8854694,
+      "complete": true
+    },
+    {
+      "id": "photo14",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 14,
+      "updated_at": 1794555815.8864713,
+      "complete": true
+    },
+    {
+      "id": "photo15",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 15,
+      "updated_at": 1794555815.8874717,
+      "complete": true
+    },
+    {
+      "id": "photo16",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 16,
+      "updated_at": 1794555815.8889017,
+      "complete": true
+    },
+    {
+      "id": "photo17",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 17,
+      "updated_at": 1794555815.89042,
+      "complete": true
+    },
+    {
+      "id": "photo18",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 18,
+      "updated_at": 1794555815.8916976,
+      "complete": true
+    },
+    {
+      "id": "photo19",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 19,
+      "updated_at": 1794555815.8928027,
+      "complete": true
+    },
+    {
+      "id": "photo20",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 20,
+      "updated_at": 1794555815.893924,
+      "complete": true
+    },
+    {
+      "id": "photo21",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 21,
+      "updated_at": 1794555815.8950436,
+      "complete": true
+    },
+    {
+      "id": "photo22",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 22,
+      "updated_at": 1794555815.8962653,
+      "complete": true
+    },
+    {
+      "id": "photo23",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 23,
+      "updated_at": 1794555815.897425,
+      "complete": true
+    },
+    {
+      "id": "photo24",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 24,
+      "updated_at": 1794555815.8985574,
+      "complete": true
+    },
+    {
+      "id": "photo25",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 25,
+      "updated_at": 1794555815.8996775,
+      "complete": true
+    },
+    {
+      "id": "photo26",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 26,
+      "updated_at": 1794555815.9011984,
+      "complete": true
+    },
+    {
+      "id": "photo27",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 27,
+      "updated_at": 1794555815.902199,
+      "complete": true
+    },
+    {
+      "id": "photo28",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 28,
+      "updated_at": 1794555815.9031987,
+      "complete": true
+    },
+    {
+      "id": "photo29",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 29,
+      "updated_at": 1794555815.9041996,
+      "complete": true
+    },
+    {
+      "id": "photo30",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 30,
+      "updated_at": 1794555815.9062264,
+      "complete": true
+    },
+    {
+      "id": "photo31",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 31,
+      "updated_at": 1794555815.907232,
+      "complete": true
+    },
+    {
+      "id": "photo32",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 32,
+      "updated_at": 1794555815.909232,
+      "complete": true
+    },
+    {
+      "id": "photo33",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 33,
+      "updated_at": 1794555815.9102302,
+      "complete": true
+    },
+    {
+      "id": "photo34",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 34,
+      "updated_at": 1794555815.9117413,
+      "complete": true
+    },
+    {
+      "id": "photo35",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 35,
+      "updated_at": 1794555815.9127412,
+      "complete": true
+    },
+    {
+      "id": "photo36",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 36,
+      "updated_at": 1794555815.9147403,
+      "complete": true
+    },
+    {
+      "id": "photo37",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 37,
+      "updated_at": 1794555815.9157417,
+      "complete": true
+    },
+    {
+      "id": "photo38",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 38,
+      "updated_at": 1794555815.9177413,
+      "complete": true
+    },
+    {
+      "id": "photo39",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 39,
+      "updated_at": 1794555815.9192293,
+      "complete": true
+    },
+    {
+      "id": "photo40",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 40,
+      "updated_at": 1794555815.920371,
+      "complete": true
+    },
+    {
+      "id": "photo41",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 41,
+      "updated_at": 1794555815.9223788,
+      "complete": true
+    },
+    {
+      "id": "photo42",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 42,
+      "updated_at": 1794555815.9233797,
+      "complete": true
+    },
+    {
+      "id": "photo43",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 43,
+      "updated_at": 1794555815.9253964,
+      "complete": true
+    },
+    {
+      "id": "photo44",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 44,
+      "updated_at": 1794555815.9263763,
+      "complete": true
+    },
+    {
+      "id": "photo45",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 45,
+      "updated_at": 1794555815.929378,
+      "complete": true
+    },
+    {
+      "id": "photo46",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 46,
+      "updated_at": 1794555815.9308968,
+      "complete": true
+    },
+    {
+      "id": "photo47",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 47,
+      "updated_at": 1794555815.9319053,
+      "complete": true
+    },
+    {
+      "id": "photo48",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 48,
+      "updated_at": 1794555815.9349053,
+      "complete": true
+    },
+    {
+      "id": "photo49",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 49,
+      "updated_at": 1794555815.9359064,
+      "complete": true
+    },
+    {
+      "id": "photo50",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 50,
+      "updated_at": 1794555815.9379017,
+      "complete": true
+    },
+    {
+      "id": "photo51",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 51,
+      "updated_at": 1794555815.938902,
+      "complete": true
+    },
+    {
+      "id": "photo52",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 52,
+      "updated_at": 1794555815.9414172,
+      "complete": true
+    },
+    {
+      "id": "photo53",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 53,
+      "updated_at": 1794555815.9434183,
+      "complete": true
+    },
+    {
+      "id": "photo54",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 54,
+      "updated_at": 1794555815.9454195,
+      "complete": true
+    },
+    {
+      "id": "photo55",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 55,
+      "updated_at": 1794555815.9464176,
+      "complete": true
+    },
+    {
+      "id": "photo56",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 56,
+      "updated_at": 1794555815.9484181,
+      "complete": true
+    },
+    {
+      "id": "photo57",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 57,
+      "updated_at": 1794555815.9504228,
+      "complete": true
+    },
+    {
+      "id": "photo58",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 58,
+      "updated_at": 1794555815.9519439,
+      "complete": true
+    },
+    {
+      "id": "photo59",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 59,
+      "updated_at": 1794555815.9529548,
+      "complete": true
+    },
+    {
+      "id": "photo60",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 60,
+      "updated_at": 1794555815.9549472,
+      "complete": true
+    },
+    {
+      "id": "photo61",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 61,
+      "updated_at": 1794555815.9564605,
+      "complete": true
+    },
+    {
+      "id": "photo62",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 62,
+      "updated_at": 1794555815.958469,
+      "complete": true
+    },
+    {
+      "id": "photo63",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 63,
+      "updated_at": 1794555815.9594758,
+      "complete": true
+    },
+    {
+      "id": "photo64",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 64,
+      "updated_at": 1794555815.9619944,
+      "complete": true
+    },
+    {
+      "id": "photo65",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 65,
+      "updated_at": 1794555815.9630005,
+      "complete": true
+    },
+    {
+      "id": "photo66",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 66,
+      "updated_at": 1794555815.965992,
+      "complete": true
+    },
+    {
+      "id": "photo67",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 67,
+      "updated_at": 1794555815.9679947,
+      "complete": true
+    },
+    {
+      "id": "photo68",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 68,
+      "updated_at": 1794555815.9690015,
+      "complete": true
+    },
+    {
+      "id": "photo69",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 69,
+      "updated_at": 1794555815.9715204,
+      "complete": true
+    },
+    {
+      "id": "photo70",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 70,
+      "updated_at": 1794555815.973526,
+      "complete": true
+    },
+    {
+      "id": "photo71",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 71,
+      "updated_at": 1794555815.9755182,
+      "complete": true
+    },
+    {
+      "id": "photo72",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 72,
+      "updated_at": 1794555815.9765177,
+      "complete": true
+    },
+    {
+      "id": "photo73",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 73,
+      "updated_at": 1794555815.9785268,
+      "complete": true
+    },
+    {
+      "id": "photo74",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 74,
+      "updated_at": 1794555815.9805307,
+      "complete": true
+    },
+    {
+      "id": "photo75",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 75,
+      "updated_at": 1794555815.982045,
+      "complete": true
+    },
+    {
+      "id": "photo76",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 76,
+      "updated_at": 1794555815.98405,
+      "complete": true
+    },
+    {
+      "id": "photo77",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 77,
+      "updated_at": 1794555815.986041,
+      "complete": true
+    },
+    {
+      "id": "photo78",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 78,
+      "updated_at": 1794555815.9870474,
+      "complete": true
+    },
+    {
+      "id": "photo79",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 79,
+      "updated_at": 1794555815.989041,
+      "complete": true
+    },
+    {
+      "id": "photo80",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 80,
+      "updated_at": 1794555815.9905531,
+      "complete": true
+    },
+    {
+      "id": "photo81",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 81,
+      "updated_at": 1794555815.9925697,
+      "complete": true
+    },
+    {
+      "id": "photo82",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 82,
+      "updated_at": 1794555815.9945612,
+      "complete": true
+    },
+    {
+      "id": "photo83",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 83,
+      "updated_at": 1794555815.996563,
+      "complete": true
+    },
+    {
+      "id": "photo84",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 84,
+      "updated_at": 1794555815.9987066,
+      "complete": true
+    },
+    {
+      "id": "photo85",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 85,
+      "updated_at": 1794555816.0002384,
+      "complete": true
+    },
+    {
+      "id": "photo86",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 86,
+      "updated_at": 1794555816.002255,
+      "complete": true
+    },
+    {
+      "id": "photo87",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 87,
+      "updated_at": 1794555816.0032494,
+      "complete": true
+    },
+    {
+      "id": "photo88",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 88,
+      "updated_at": 1794555816.0052502,
+      "complete": true
+    },
+    {
+      "id": "photo89",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 89,
+      "updated_at": 1794555816.007258,
+      "complete": true
+    },
+    {
+      "id": "photo90",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 90,
+      "updated_at": 1794555816.0092514,
+      "complete": true
+    },
+    {
+      "id": "photo91",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 91,
+      "updated_at": 1794555816.0107563,
+      "complete": true
+    },
+    {
+      "id": "photo92",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 92,
+      "updated_at": 1794555816.0127654,
+      "complete": true
+    },
+    {
+      "id": "photo93",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 93,
+      "updated_at": 1794555816.0147653,
+      "complete": true
+    },
+    {
+      "id": "photo94",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 94,
+      "updated_at": 1794555816.016761,
+      "complete": true
+    },
+    {
+      "id": "photo95",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 95,
+      "updated_at": 1794555816.0192652,
+      "complete": true
+    },
+    {
+      "id": "photo96",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 96,
+      "updated_at": 1794555816.02078,
+      "complete": true
+    },
+    {
+      "id": "photo97",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 97,
+      "updated_at": 1794555816.0227911,
+      "complete": true
+    },
+    {
+      "id": "photo98",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 98,
+      "updated_at": 1794555816.0247848,
+      "complete": true
+    },
+    {
+      "id": "photo99",
+      "status": "prior",
+      "rev": 0,
+      "png": "/.test-artifacts/viewer/sample.JPG",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 99,
+      "updated_at": 1794555816.026795,
+      "complete": true
+    },
+    {
+      "id": "photo100",
+      "status": "sfm_window",
+      "rev": 1,
+      "png": "/.test-artifacts/viewer/sample.JPG?revision=1",
+      "rect": [
+        120.0,
+        30.0,
+        120.003,
+        30.002
+      ],
+      "tile_size": [
+        2388,
+        1592
+      ],
+      "seq": 101,
+      "updated_at": 1794555816.0287843,
+      "complete": true
+    }
+  ],
+  "sources": {}
+}
