@@ -1,0 +1,20 @@
+{
+    "make": "ShareUAV",
+    "model": "1",
+    "width": 2388,
+    "height": 1592,
+    "projection_type": "brown",
+    "focal_ratio": 1.1111111111111112,
+    "orientation": 1,
+    "capture_time": 1744366180.0,
+    "gps": {
+        "latitude": 33.3234307,
+        "longitude": 120.30147139997221,
+        "altitude": 143.042,
+        "dop": 3.0
+    },
+    "camera": "v2 shareuav 1 2388 1592 brown 1.1111",
+    "metadata_extensions": {
+        "GPSAltitudeRef": "normalized_ascii_nul"
+    }
+}
